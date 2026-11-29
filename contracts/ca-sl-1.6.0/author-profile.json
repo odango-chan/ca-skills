@@ -1,0 +1,174 @@
+{
+  "profileVersion": "1.6.0",
+  "languageTarget": "connectionagent.io/v1.6.0",
+  "status": "CANDIDATE_NOT_RELEASED",
+  "authority": {
+    "designRepository": "odango-chan/ca-agent-next",
+    "designCommit": "40466652cfe6a0fe27275d10b25c72c3bab792c5",
+    "designDocument": "docs/规范/CA-SL 1.6.0完整语言规范.md",
+    "designReview": "https://github.com/odango-chan/ca-agent-next/pull/158",
+    "publicationIssue": "https://github.com/odango-chan/ca-skills/issues/90"
+  },
+  "versionPolicy": {
+    "only": "1.6.0",
+    "legacyCompatibility": false,
+    "migration": false,
+    "fallback": false
+  },
+  "author": {
+    "skillFile": "SKILL.md",
+    "assuranceOptional": true,
+    "whenLocation": "assurance/contract.yaml",
+    "whenOptional": true,
+    "whenWithoutAssurance": false,
+    "skillFrontMatterWhenAllowed": false,
+    "capabilityOnly": true,
+    "publicCapabilityToCallableCardinality": "one-to-one"
+  },
+  "when": {
+    "resultType": "bool",
+    "bindings": {
+      "event": {
+        "kind": "object",
+        "readOnly": true,
+        "requiredFields": [
+          "type"
+        ],
+        "exposedFields": {
+          "type": {
+            "type": "string",
+            "required": true,
+            "nullable": false,
+            "minLength": 1,
+            "origin": "host-validated-normalized-plugin-event"
+          }
+        }
+      },
+      "input": {
+        "kind": "object",
+        "typeFrom": "contract.requestSchema",
+        "availableOnlyWithRequestSchema": true
+      }
+    },
+    "allowedSyntax": [
+      "bool-literal",
+      "scalar-literal",
+      "static-field-access",
+      "parentheses",
+      "!",
+      "&&",
+      "||",
+      "==",
+      "!=",
+      "same-numeric-type-comparison",
+      "has(static-field)",
+      "size(string-or-array)"
+    ],
+    "optionalFieldRequiresHasGuard": true,
+    "nullableFieldRequiresNonNullGuard": true,
+    "pathSensitiveShortCircuit": true,
+    "deniedSyntax": [
+      "macro",
+      "comprehension",
+      "dynamic-index",
+      "slice",
+      "object-constructor",
+      "dynamic-member",
+      "reflection",
+      "user-function",
+      "time",
+      "random",
+      "external-state"
+    ],
+    "unknownEventMemberDiagnostic": "CEL_INVALID",
+    "missingOrInvalidEventTypeBehavior": "REJECT_BEFORE_SELECTION",
+    "whenRuntimeErrorBehavior": "EXCLUDE_CANDIDATE_NO_FALLBACK"
+  },
+  "schema": {
+    "local": {
+      "dialect": "JSON-Schema-Draft-2020-12-G4-subset",
+      "sourceExtension": ".schema.yaml",
+      "allowedAssertions": [
+        "$ref",
+        "type",
+        "properties",
+        "required",
+        "additionalProperties",
+        "items",
+        "minItems",
+        "maxItems",
+        "minLength",
+        "maxLength",
+        "minimum",
+        "maximum",
+        "exclusiveMinimum",
+        "exclusiveMaximum",
+        "enum",
+        "const"
+      ],
+      "allowedAnnotations": [
+        "$schema",
+        "$id",
+        "title",
+        "description",
+        "default",
+        "examples"
+      ],
+      "forbidden": [
+        "$defs",
+        "definitions",
+        "allOf",
+        "anyOf",
+        "oneOf",
+        "not",
+        "if",
+        "then",
+        "else",
+        "pattern",
+        "patternProperties",
+        "unevaluatedProperties",
+        "contains",
+        "prefixItems",
+        "format",
+        "dynamicRef"
+      ],
+      "objectSourcePathClosed": true,
+      "rootObjectClosed": true,
+      "nullableUnion": "exactly-two-members-T-and-null",
+      "items": "single-schema-only",
+      "unsupportedDiagnostic": "SCHEMA_INVALID"
+    },
+    "externalOas3": {
+      "dialect": "OpenAPI-3.0-Schema-Object",
+      "onlyViaSingleRefAlias": true,
+      "aliasHasSiblings": false,
+      "requiresPinnedSourceBundle": true,
+      "referenceTarget": "components/schemas",
+      "preserveOriginalBytes": true,
+      "preserveSemantics": [
+        "nullable",
+        "allOf",
+        "anyOf",
+        "oneOf",
+        "format",
+        "pattern",
+        "additionalProperties",
+        "required",
+        "default"
+      ],
+      "closure": "reachable-only-from-pinned-selected-root",
+      "noNetwork": true,
+      "neverApplyLocalG4ClosureToExternalOas": true,
+      "unresolvedDiagnostic": "SCHEMA_INVALID"
+    }
+  },
+  "diagnostics": {
+    "when": "CEL_INVALID",
+    "schema": "SCHEMA_INVALID",
+    "missingRequestSchema": "REQUEST_SCHEMA_MISSING"
+  },
+  "evidence": {
+    "conformance": "publisher-static-profile-and-golden-only",
+    "compilerRuntimeProductQualification": false
+  }
+}
