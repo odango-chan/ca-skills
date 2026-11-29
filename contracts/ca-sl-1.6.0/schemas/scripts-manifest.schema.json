@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:connectionagent:ca-sl:1.6.0:author:script-registry",
   "title": "CA-SL 1.6.0 scripts/manifest.yaml author shape (candidate)",
-  "description": "Schema for Script Registry (no llmInvocable or extra toggles); syntax/behavior checked by Host/Compiler. CANDIDATE_NOT_RELEASED.",
+  "description": "Schema for Script Registry (no llmInvocable or extra toggles); syntax/behavior checked by Host/Compiler. AUTHOR_SCHEMA_STRUCTURAL_ONLY.",
   "type": "object",
   "additionalProperties": false,
   "required": [
