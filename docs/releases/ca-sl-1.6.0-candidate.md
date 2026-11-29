@@ -8,7 +8,7 @@
 - Design gate: [Next #157](https://github.com/odango-chan/ca-agent-next/issues/157)
 - Publisher issue: [ca-skills #90](https://github.com/odango-chan/ca-skills/issues/90)
 - Compiler G0: [Next #153](https://github.com/odango-chan/ca-agent-next/issues/153)
-- Publisher PR: TBD
+- Publisher PR: [ca-skills #91](https://github.com/odango-chan/ca-skills/pull/91)
 - Publisher reviewed head SHA: NOT_ESTABLISHED
 - Published commit/tag: NOT_RELEASED
 - GitHub Release asset(s): NOT_RELEASED
