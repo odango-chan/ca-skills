@@ -7,3 +7,4 @@ verify:
 	python3 -B -m unittest discover -s tests -p 'test_verify_docs.py'
 	python3 -B -m unittest discover -s tests -p 'test_mas_initial_ingress_contract.py'
 	python3 -B -m unittest discover -s tests -p 'test_mas_lifecycle_procedures.py'
+	python3 -B -m unittest discover -s tests -p 'test_ca_sl_160_publisher.py'
