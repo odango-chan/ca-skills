@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:connectionagent:ca-sl:1.6.0:author:predicates",
   "title": "CA-SL 1.6.0 assurance/predicates.yaml author shape (candidate)",
-  "description": "PredicateSet has one root key and optional empty map. Evidence signature/type/ownership checks belong to Compiler. CANDIDATE_NOT_RELEASED.",
+  "description": "PredicateSet has one root key and optional empty map. Evidence signature/type/ownership checks belong to Compiler. AUTHOR_SCHEMA_STRUCTURAL_ONLY.",
   "type": "object",
   "required": [
     "predicates"
