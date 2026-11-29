@@ -278,8 +278,13 @@ def main() -> None:
     text = SPEC.read_text(encoding="utf-8")
     index = ENTRY.read_text(encoding="utf-8")
     require(
-        "skill-language-spec.v1alpha5.zh-CN.md" in index and "connectionagent.io/v1alpha5" in index,
-        "current language index must reference released v1alpha5",
+        "skill-language-spec.v1.6.0.zh-CN.md" in index and "connectionagent.io/v1.6.0" in index,
+        "current language index must reference CA-SL 1.6.0",
+        errors,
+    )
+    require(
+        "skill-language-spec.v1alpha5.zh-CN.md" in index,
+        "historical v1alpha5 source must remain navigable",
         errors,
     )
     check_fences(text.splitlines(), errors)
@@ -292,7 +297,7 @@ def main() -> None:
     check_v1alpha5(text_v1a5, errors)
     if errors:
         raise SystemExit("DOC_STRUCTURE_FAIL\n" + "\n".join(errors))
-    print("DOC_STRUCTURE_PASS (v1alpha4 baseline + v1alpha5 release / H.1 / tables / manifest routing)")
+    print("DOC_STRUCTURE_PASS (1.6.0 entry + v1alpha4/v1alpha5 historical integrity)")
     print("Note: document structure checks are not Compiler, Studio, Host or Owner qualification.")
 
 

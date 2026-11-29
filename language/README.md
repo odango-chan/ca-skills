@@ -1,6 +1,6 @@
 # Historical Skill semantic-token projection
 
-The v0.2 registry and the [older draft catalog](../spec/skill-language-tokens.yaml) support legacy source positions. [CA-SL v1alpha5](../docs/skill-language-spec.md) is the current language target.
+The v0.2 registry and the [older draft catalog](../spec/skill-language-tokens.yaml) support historical source positions only. The current author language is [CA-SL 1.6.0](../docs/skill-language-spec.md); legacy v1alpha5 grammar, Operation IDs and selectors are not accepted as current product language.
 
 The machine-readable [semantic token registry](semantic-tokens.v1.json) classifies source positions for Skill Studio and future LSP consumers. It is a presentation projection, **not** a YAML grammar, Compiler schema, resolver or Runtime/admission contract.
 

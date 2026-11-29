@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:connectionagent:ca-sl:1.6.0:author:script-registry",
+  "title": "CA-SL 1.6.0 scripts/manifest.yaml author shape (candidate)",
+  "description": "Schema for Script Registry (no llmInvocable or extra toggles); syntax/behavior checked by Host/Compiler. AUTHOR_SCHEMA_STRUCTURAL_ONLY.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scripts"
+  ],
+  "properties": {
+    "scripts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/script"
+      }
+    }
+  },
+  "$defs": {
+    "script": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "entrypoint",
+        "purpose",
+        "inputSchema"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^scripts/.+\\.py$"
+        },
+        "entrypoint": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "purpose": {
+          "enum": [
+            "transform",
+            "predicate"
+          ]
+        },
+        "inputSchema": {
+          "type": "string",
+          "pattern": "^schemas/.+\\.schema\\.yaml$"
+        },
+        "outputSchema": {
+          "type": "string",
+          "pattern": "^schemas/.+\\.schema\\.yaml$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "purpose": {
+                "const": "transform"
+              }
+            },
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "required": [
+              "outputSchema"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "outputSchema"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

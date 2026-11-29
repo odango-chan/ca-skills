@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:connectionagent:ca-sl:1.6.0:author:contract",
+  "title": "CA-SL 1.6.0 assurance/contract.yaml author shape (candidate)",
+  "description": "Publisher author-structure schema. Semantic references/authorization/CEL type checks remain Compiler responsibilities. AUTHOR_SCHEMA_STRUCTURAL_ONLY.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "when": {
+      "type": "string",
+      "minLength": 1,
+      "description": "CEL bool; unique location assurance/contract.yaml"
+    },
+    "precondition": {
+      "type": "string",
+      "pattern": "^.+\\.precondition$"
+    },
+    "requestSchema": {
+      "type": "string",
+      "pattern": "^schemas/.+\\.schema\\.yaml$"
+    },
+    "contexts": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^.+::.+$"
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxActions": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

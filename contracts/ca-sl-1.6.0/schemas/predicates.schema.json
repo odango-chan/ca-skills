@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:connectionagent:ca-sl:1.6.0:author:predicates",
+  "title": "CA-SL 1.6.0 assurance/predicates.yaml author shape (candidate)",
+  "description": "PredicateSet has one root key and optional empty map. Evidence signature/type/ownership checks belong to Compiler. AUTHOR_SCHEMA_STRUCTURAL_ONLY.",
+  "type": "object",
+  "required": [
+    "predicates"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "predicates": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/predicate"
+      }
+    }
+  },
+  "$defs": {
+    "parameter": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "celEvaluator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "expression"
+      ],
+      "properties": {
+        "type": {
+          "const": "cel"
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "scriptEvaluator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "script"
+      ],
+      "properties": {
+        "type": {
+          "const": "script"
+        },
+        "script": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "requires"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "requires": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parameters",
+        "evaluator"
+      ],
+      "properties": {
+        "parameters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/parameter"
+          }
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "evaluator": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/celEvaluator"
+            },
+            {
+              "$ref": "#/$defs/scriptEvaluator"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

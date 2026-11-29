@@ -1,0 +1,96 @@
+name: CA-SL 1.6.0 Publisher Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "contracts/ca-sl-1.6.0/**"
+      - "docs/skill-language-spec.v1.6.0.zh-CN.md"
+      - "docs/releases/ca-sl-1.6.0.md"
+      - "tests/golden/ca-sl-1.6.0/**"
+      - "scripts/verify_ca_sl160_publisher.py"
+      - ".github/workflows/ca-sl-1.6.0-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ca-sl-1.6.0-publisher-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact main commit and tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned JSON Schema validator
+        run: python -m pip install --disable-pip-version-check "jsonschema==4.23.0"
+      - name: Qualify 1.6.0 release source (fail closed)
+        run: |
+          set -euo pipefail
+          python -B scripts/verify_ca_sl160_publisher.py --release
+          python -B -m unittest discover -s tests -p 'test_ca_sl_160_publisher.py'
+          make verify
+      - name: Package fixed release assets deterministically
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+          root = Path('.')
+          paths = [
+              Path('docs/skill-language-spec.v1.6.0.zh-CN.md'),
+              Path('docs/releases/ca-sl-1.6.0.md'),
+              Path('contracts/ca-sl-1.6.0/author-profile.json'),
+              *sorted(Path('contracts/ca-sl-1.6.0/schemas').glob('*.json')),
+              Path('tests/golden/ca-sl-1.6.0/golden-cases.json'),
+              Path('tests/golden/ca-sl-1.6.0/author-schema-fixtures.json'),
+          ]
+          assert all(p.is_file() for p in paths), 'required release asset missing'
+          out = root / 'dist/ca-sl-1.6.0-language.zip'
+          out.parent.mkdir(parents=True, exist_ok=True)
+          with ZipFile(out, 'w') as zf:
+              for path in sorted(paths):
+                  info = ZipInfo(str(path), date_time=(1980, 1, 1, 0, 0, 0))
+                  info.compress_type = ZIP_DEFLATED
+                  info.external_attr = 0o644 << 16
+                  zf.writestr(info, path.read_bytes())
+          print(f'RELEASE_ASSET_CREATED {out} files={len(paths)} bytes={out.stat().st_size}')
+          PY
+      - name: Publish immutable CA-SL 1.6.0 tag and GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="ca-sl-1.6.0"
+          git fetch origin --tags --force
+          if git rev-parse "refs/tags/$tag" >/dev/null 2>&1; then
+            existing="$(git rev-list -n 1 "refs/tags/$tag")"
+            if [ "$existing" != "$GITHUB_SHA" ]; then
+              echo "::error::Release tag exists at a different commit; refusing overwrite."
+              exit 1
+            fi
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to modify the published release."
+            exit 0
+          fi
+          gh release create "$tag" "dist/ca-sl-1.6.0-language.zip" \
+            --target "$GITHUB_SHA" \
+            --title "CA-SL 1.6.0 Language Publisher" \
+            --notes-file docs/releases/ca-sl-1.6.0.md \
+            --latest=false
+          gh release view "$tag" --json url,tagName,isDraft,isPrerelease,assets \
+            --jq '{url,tagName,isDraft,isPrerelease,asset_names: [.assets[].name]}'

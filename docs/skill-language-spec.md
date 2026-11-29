@@ -1,29 +1,27 @@
-# CA-SL v1alpha5 — Current specification / 当前语言规范入口
+# CA-SL 1.6.0 — Current language specification / 当前语言规范入口
 
-**Language identifier / 语言标识：** connectionagent.io/v1alpha5.
+**Language target / 语言目标：** `connectionagent.io/v1.6.0`.
 
-## Published baseline
+## Authoritative source and publication
 
-Until the same-version refresh proposal below is merged, the current published normative baseline remains the 2026-11-17 release:
+- **Central design authority:** [Next CA-SL 1.6.0](https://github.com/odango-chan/ca-agent-next/blob/main/docs/规范/CA-SL%201.6.0完整语言规范.md).
+- **Versioned published source:** [CA-SL 1.6.0 complete text](skill-language-spec.v1.6.0.zh-CN.md).
+- **Machine contract:** [1.6.0 author profile](../contracts/ca-sl-1.6.0/author-profile.json) and [author schemas](../contracts/ca-sl-1.6.0/schemas).
+- **Golden expectations:** [1.6.0 Golden](../tests/golden/ca-sl-1.6.0/golden-cases.json) and [executable author-schema fixtures](../tests/golden/ca-sl-1.6.0/author-schema-fixtures.json).
+- **Release and qualification boundaries:** [1.6.0 release record](releases/ca-sl-1.6.0.md). CI release tag: `ca-sl-1.6.0`.
 
-- [CA-SL v1alpha5 published normative source](https://github.com/odango-chan/ca-skills/blob/0abfd0e1ab99f481a4ae01f3f47efc54783dd5e5/docs/skill-language-spec.v1alpha5.zh-CN.md)
-- [Published v1alpha5 release record](releases/ca-sl-v1alpha5.md)
+## Single-version authoring
 
-## Proposed v1alpha5 refresh
+New Skill authoring, Compiler interfaces, Bundle publication, Runtime and Studio target only CA-SL **1.6.0**. `SKILL.md` is required, `assurance/` optional, and `when` belongs only in `assurance/contract.yaml` when Assurance is present. Public author operations reference Capability IDs; Capability ↔ public Callable is one-to-one.
 
-- [Candidate complete specification](skill-language-spec.v1alpha5.zh-CN.md)
-- Candidate branch: refresh-ca-sl-v1alpha5-skill-selection-when
-- The proposal keeps the v1alpha5 language identifier and adds optional Assurance, top-level assurance/contract.yaml.when, Skill selection semantics and source/Artifact import rules.
-- On review and merge, the candidate becomes the current v1alpha5 normative source and supersedes the 2026-11-17 text under the same language identifier. No v1alpha6 or old-format compatibility is introduced.
+There is **no** v1alpha5 parser compatibility, alias, migration, fallback, mixed runtime or automatic conversion. Legacy source must be rewritten and republished before 1.6.0 consumption.
 
-## Companion contracts
+## Historical, read-only language records
 
-- **IngressCatalog:** connectionagent.io/ingresscatalog/v1alpha1 — FROZEN / RELEASED (logical contract only).
-- **Ingress diagnostics:** connectionagent.io/ingress-diagnostics/v1alpha1 — FROZEN / RELEASED.
-- **Inherited external profiles:** connectionagent.io/toolcatalog/v1alpha4 and connectionagent.io/capability-contracts/v1alpha4 retain their own exact version identities; this refresh does not rewrite them.
+- [CA-SL v1alpha5 normative source](skill-language-spec.v1alpha5.zh-CN.md) and [historical release record](releases/ca-sl-v1alpha5.md).
+- [CA-SL v1alpha4 baseline](skill-language-spec.v1alpha4.zh-CN.md).
+- The historical `examples/skills/`, Wait/Ingress registries and legacy Compiler v2.0.2 checks remain audit/behavior fixtures; they are **not** CA-SL 1.6.0 authoring or Compiler qualification.
 
 ## Qualification boundary
 
-Compiler / Studio / Host / Runtime / Skill Importer / Owner / Integration / 5GC remain NOT_QUALIFIED until separately tested and backed by trusted publication/deployment evidence under §45.2, §L.13.2 and the applicable Appendix M cases.
-
-CA-SL v1alpha4 remains an immutable historical language target for explicitly selected v1alpha4 builds. It is not silently reinterpreted as v1alpha5.
+A passing Publisher author-schema CI verifies language structure and reference fixtures. It does **not** qualify CEL execution, full OAS3 resolver semantics, Compiler 3.0.0, Provider/Owner packages, Runtime/Agent, Skill Bundles, or 5GC E2E. Those have separate published assets and tests.
