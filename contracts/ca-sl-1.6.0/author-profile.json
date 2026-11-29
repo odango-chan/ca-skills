@@ -1,10 +1,10 @@
 {
   "profileVersion": "1.6.0",
   "languageTarget": "connectionagent.io/v1.6.0",
-  "status": "CANDIDATE_NOT_RELEASED",
+  "status": "RELEASE_READY",
   "authority": {
     "designRepository": "odango-chan/ca-agent-next",
-    "designCommit": "40466652cfe6a0fe27275d10b25c72c3bab792c5",
+    "designCommit": "9061fe45a5f36d529dc3060348355c6909ad98a7",
     "designDocument": "docs/规范/CA-SL 1.6.0完整语言规范.md",
     "designReview": "https://github.com/odango-chan/ca-agent-next/pull/158",
     "publicationIssue": "https://github.com/odango-chan/ca-skills/issues/90"
