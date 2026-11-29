@@ -83,6 +83,58 @@ class PublisherCandidateIntegrityTest(unittest.TestCase):
         self.assertFalse(mandatory - pairs)
         self.assertIn("NOT_RUN", self.golden["purpose"])
 
+    def test_author_schema_files_parse_and_are_closed(self):
+        paths = (
+            "contract.schema.json",
+            "procedure.schema.json",
+            "predicates.schema.json",
+            "scripts-manifest.schema.json",
+        )
+        for name in paths:
+            with self.subTest(schema=name):
+                p = ROOT / "contracts/ca-sl-1.6.0/schemas" / name
+                schema = json.loads(p.read_text(encoding="utf-8"))
+                self.assertEqual(
+                    schema["$schema"],
+                    "https://json-schema.org/draft/2020-12/schema",
+                )
+                self.assertEqual(schema["type"], "object")
+                self.assertFalse(schema["additionalProperties"])
+                self.assertIn("CANDIDATE_NOT_RELEASED", schema["description"])
+
+    def test_author_schema_follows_current_ebnf_top_level(self):
+        parent = ROOT / "contracts/ca-sl-1.6.0/schemas"
+        contract = json.loads((parent / "contract.schema.json").read_text())
+        procedure = json.loads((parent / "procedure.schema.json").read_text())
+        predicates = json.loads((parent / "predicates.schema.json").read_text())
+        scripts = json.loads((parent / "scripts-manifest.schema.json").read_text())
+        self.assertEqual(
+            set(contract["properties"]),
+            {"when", "precondition", "requestSchema", "contexts",
+             "dependencies", "capabilities", "limits"},
+        )
+        self.assertNotIn("goal", contract["properties"])
+        self.assertEqual(set(procedure["properties"]), {"start", "inputs", "nodes"})
+        self.assertEqual(set(procedure["required"]), {"start", "nodes"})
+        self.assertNotIn("wait", procedure["$defs"]["node"]["properties"])
+        self.assertEqual(set(predicates["properties"]), {"predicates"})
+        self.assertEqual(set(scripts["properties"]), {"scripts"})
+        self.assertNotIn("llmInvocable", scripts["$defs"]["script"]["properties"])
+
+    def test_machine_schema_has_structural_stage_and_script_rules(self):
+        parent = ROOT / "contracts/ca-sl-1.6.0/schemas"
+        proc = json.loads((parent / "procedure.schema.json").read_text())
+        node = proc["$defs"]["node"]
+        self.assertEqual(
+            set(node["properties"]),
+            {"precondition", "operation", "observation", "postcondition"},
+        )
+        self.assertEqual(len(proc["$defs"]["operation"]["oneOf"]), 2)
+        pred = json.loads((parent / "predicates.schema.json").read_text())
+        self.assertEqual(len(pred["$defs"]["predicate"]["properties"]["evaluator"]["oneOf"]), 2)
+        scripts = json.loads((parent / "scripts-manifest.schema.json").read_text())
+        self.assertTrue(scripts["$defs"]["script"]["allOf"])
+
     def test_design_source_copied_without_relabeling_release(self):
         s = SPEC.read_text(encoding="utf-8")
         self.assertIn("CA-SL 1.6.0", s)
