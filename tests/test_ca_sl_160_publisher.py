@@ -22,11 +22,11 @@ class PublisherCandidateIntegrityTest(unittest.TestCase):
         p = self.profile
         self.assertEqual(p["languageTarget"], "connectionagent.io/v1.6.0")
         self.assertEqual(p["profileVersion"], "1.6.0")
-        self.assertEqual(p["status"], "CANDIDATE_NOT_RELEASED")
+        self.assertEqual(p["status"], "RELEASE_READY")
         self.assertFalse(p["versionPolicy"]["legacyCompatibility"])
         self.assertFalse(p["versionPolicy"]["migration"])
         self.assertFalse(p["versionPolicy"]["fallback"])
-        self.assertEqual(self.golden["status"], "CANDIDATE_NOT_RELEASED")
+        self.assertEqual(self.golden["status"], "RELEASE_READY")
         self.assertEqual(self.golden["designSha"], p["authority"]["designCommit"])
 
     def test_author_boundary(self):
@@ -100,7 +100,7 @@ class PublisherCandidateIntegrityTest(unittest.TestCase):
                 )
                 self.assertEqual(schema["type"], "object")
                 self.assertFalse(schema["additionalProperties"])
-                self.assertIn("CANDIDATE_NOT_RELEASED", schema["description"])
+                self.assertIn("AUTHOR_SCHEMA_STRUCTURAL_ONLY", schema["description"])
 
     def test_author_schema_follows_current_ebnf_top_level(self):
         parent = ROOT / "contracts/ca-sl-1.6.0/schemas"
@@ -138,7 +138,7 @@ class PublisherCandidateIntegrityTest(unittest.TestCase):
     def test_design_source_copied_without_relabeling_release(self):
         s = SPEC.read_text(encoding="utf-8")
         self.assertIn("CA-SL 1.6.0", s)
-        self.assertIn("DRAFT / REVIEW_REQUESTED", s)
+        self.assertIn("RELEASE_CANDIDATE / CI_FREEZE_GATE", s)
         self.assertIn("assurance/contract.yaml", s)
         self.assertIn("### 9.1 Event metadata", s)
 
