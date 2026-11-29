@@ -1,0 +1,330 @@
+{
+  "profile": "connectionagent.io/v1.6.0",
+  "status": "PUBLISHER_CANDIDATE",
+  "type": "EXECUTABLE_AUTHOR_SCHEMA_CASES",
+  "cases": [
+    {
+      "id": "contract-minimal",
+      "schema": "contract",
+      "valid": true,
+      "source": {}
+    },
+    {
+      "id": "contract-capability-when",
+      "schema": "contract",
+      "valid": true,
+      "source": {
+        "when": "event.type == 'test'",
+        "capabilities": [
+          "cap.echo"
+        ],
+        "limits": {
+          "maxActions": 3
+        }
+      }
+    },
+    {
+      "id": "contract-old-goal",
+      "schema": "contract",
+      "valid": false,
+      "source": {
+        "goal": "old"
+      }
+    },
+    {
+      "id": "contract-front-alias",
+      "schema": "contract",
+      "valid": false,
+      "source": {
+        "when": "event.type",
+        "tools": [
+          "call"
+        ]
+      }
+    },
+    {
+      "id": "contract-zero-limit",
+      "schema": "contract",
+      "valid": false,
+      "source": {
+        "limits": {
+          "maxActions": 0
+        }
+      }
+    },
+    {
+      "id": "procedure-script",
+      "schema": "procedure",
+      "valid": true,
+      "source": {
+        "start": "n1",
+        "nodes": {
+          "n1": {
+            "operation": {
+              "script": "transform",
+              "arguments": {
+                "value": "inputs.value"
+              },
+              "routes": {
+                "SUCCEEDED": "SUCCEEDED",
+                "FAILED": "FAILED"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "procedure-observation",
+      "schema": "procedure",
+      "valid": true,
+      "source": {
+        "start": "n1",
+        "inputs": {
+          "a": "context.user"
+        },
+        "nodes": {
+          "n1": {
+            "observation": {
+              "capability": "cap.echo",
+              "arguments": {},
+              "routes": {
+                "SUCCEEDED": "SUCCEEDED"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "procedure-missing-start",
+      "schema": "procedure",
+      "valid": false,
+      "source": {
+        "nodes": {
+          "n1": {
+            "postcondition": {
+              "predicates": [
+                {
+                  "predicate": "p",
+                  "arguments": []
+                }
+              ],
+              "routes": {
+                "PASS": "SUCCEEDED"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "procedure-old-wait",
+      "schema": "procedure",
+      "valid": false,
+      "source": {
+        "start": "n1",
+        "nodes": {
+          "n1": {
+            "wait": {
+              "event": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "procedure-mixed-script-cap",
+      "schema": "procedure",
+      "valid": false,
+      "source": {
+        "start": "n1",
+        "nodes": {
+          "n1": {
+            "operation": {
+              "script": "s",
+              "capability": "c",
+              "arguments": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "procedure-node-unknown",
+      "schema": "procedure",
+      "valid": false,
+      "source": {
+        "start": "n1",
+        "nodes": {
+          "n1": {
+            "custom": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "predicates-empty",
+      "schema": "predicates",
+      "valid": true,
+      "source": {
+        "predicates": {}
+      }
+    },
+    {
+      "id": "predicates-cel",
+      "schema": "predicates",
+      "valid": true,
+      "source": {
+        "predicates": {
+          "p": {
+            "parameters": [
+              {
+                "input": "schemas/test.schema.yaml"
+              }
+            ],
+            "evaluator": {
+              "type": "cel",
+              "expression": "input != null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "predicates-script",
+      "schema": "predicates",
+      "valid": true,
+      "source": {
+        "predicates": {
+          "p": {
+            "parameters": [
+              {
+                "input": "schemas/test.schema.yaml"
+              }
+            ],
+            "evaluator": {
+              "type": "script",
+              "script": "script.id"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "predicates-no-parameters",
+      "schema": "predicates",
+      "valid": false,
+      "source": {
+        "predicates": {
+          "p": {
+            "evaluator": {
+              "type": "cel",
+              "expression": "true"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "predicates-old-field",
+      "schema": "predicates",
+      "valid": false,
+      "source": {
+        "predicates": {
+          "p": {
+            "parameters": [
+              {
+                "input": "x"
+              }
+            ],
+            "evaluator": {
+              "type": "cel",
+              "expression": "true"
+            },
+            "wait": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "script-transform",
+      "schema": "scripts-manifest",
+      "valid": true,
+      "source": {
+        "scripts": {
+          "normalize": {
+            "file": "scripts/normalize.py",
+            "entrypoint": "run",
+            "purpose": "transform",
+            "inputSchema": "schemas/in.schema.yaml",
+            "outputSchema": "schemas/out.schema.yaml"
+          }
+        }
+      }
+    },
+    {
+      "id": "script-predicate",
+      "schema": "scripts-manifest",
+      "valid": true,
+      "source": {
+        "scripts": {
+          "isValid": {
+            "file": "scripts/valid.py",
+            "entrypoint": "check",
+            "purpose": "predicate",
+            "inputSchema": "schemas/in.schema.yaml"
+          }
+        }
+      }
+    },
+    {
+      "id": "script-predicate-output",
+      "schema": "scripts-manifest",
+      "valid": false,
+      "source": {
+        "scripts": {
+          "isValid": {
+            "file": "scripts/valid.py",
+            "entrypoint": "check",
+            "purpose": "predicate",
+            "inputSchema": "schemas/in.schema.yaml",
+            "outputSchema": "schemas/out.schema.yaml"
+          }
+        }
+      }
+    },
+    {
+      "id": "script-transform-missing-output",
+      "schema": "scripts-manifest",
+      "valid": false,
+      "source": {
+        "scripts": {
+          "t": {
+            "file": "scripts/a.py",
+            "entrypoint": "run",
+            "purpose": "transform",
+            "inputSchema": "schemas/in.schema.yaml"
+          }
+        }
+      }
+    },
+    {
+      "id": "script-extra-permission",
+      "schema": "scripts-manifest",
+      "valid": false,
+      "source": {
+        "scripts": {
+          "t": {
+            "file": "scripts/a.py",
+            "entrypoint": "run",
+            "purpose": "transform",
+            "inputSchema": "schemas/in.schema.yaml",
+            "outputSchema": "schemas/out.schema.yaml",
+            "llmInvocable": true
+          }
+        }
+      }
+    }
+  ]
+}
