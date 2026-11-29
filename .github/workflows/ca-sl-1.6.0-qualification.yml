@@ -38,6 +38,6 @@ jobs:
       - name: Install JSON Schema validator (pinned)
         run: python -m pip install --disable-pip-version-check "jsonschema==4.23.0"
       - name: Validate actual author objects against four machine schemas
-        run: python -B scripts/verify_ca_sl160_publisher.py
+        run: python -B scripts/verify_ca_sl160_publisher.py --release
       - name: Verify candidate integrity and publication status
         run: python -B -m unittest discover -s tests -p test_ca_sl_160_publisher.py
