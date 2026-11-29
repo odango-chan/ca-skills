@@ -1,7 +1,7 @@
 {
   "goldenVersion": "1.6.0",
-  "status": "CANDIDATE_NOT_RELEASED",
-  "designSha": "40466652cfe6a0fe27275d10b25c72c3bab792c5",
+  "status": "RELEASE_READY",
+  "designSha": "9061fe45a5f36d529dc3060348355c6909ad98a7",
   "purpose": "Declarative conformance expectations; compiler executable test harness / real validation still NOT_RUN.",
   "cases": [
     {
