@@ -18,8 +18,9 @@
 
 - `docs/skill-language-spec.v1.6.0.zh-CN.md`: candidate copy of the pinned Next design at the above commit; still says DRAFT / REVIEW_REQUESTED.
 - `contracts/ca-sl-1.6.0/author-profile.json`: declarative language target, author boundary, CEL/G.4 and Event metadata machine profile. Candidate, not an approved product/Compiler schema.
+- `contracts/ca-sl-1.6.0/schemas/{contract,procedure,predicates,scripts-manifest}.schema.json`: **candidate** closed author-structure JSON Schema for the four author YAML roots. These schemas deliberately do not replace Compiler cross-file linking/type checks.
 - `tests/golden/ca-sl-1.6.0/golden-cases.json`: declarative positive/negative expectation inventory, not an executable Compiler conformance suite.
-- `tests/test_ca_sl_160_publisher.py`: static candidate integrity tests (not CEL/OAS parser validation).
+- `tests/test_ca_sl_160_publisher.py`: static candidate integrity tests (including author-schema structural inventory, not CEL/OAS parser validation).
 
 ## Gates before this can become a released record
 
