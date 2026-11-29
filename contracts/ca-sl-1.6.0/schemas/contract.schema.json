@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:connectionagent:ca-sl:1.6.0:author:contract",
   "title": "CA-SL 1.6.0 assurance/contract.yaml author shape (candidate)",
-  "description": "Publisher author-structure schema. Semantic references/authorization/CEL type checks remain Compiler responsibilities. CANDIDATE_NOT_RELEASED.",
+  "description": "Publisher author-structure schema. Semantic references/authorization/CEL type checks remain Compiler responsibilities. AUTHOR_SCHEMA_STRUCTURAL_ONLY.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
