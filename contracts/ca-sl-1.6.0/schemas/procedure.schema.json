@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:connectionagent:ca-sl:1.6.0:author:procedure",
   "title": "CA-SL 1.6.0 assurance/procedure.yaml author shape (candidate)",
-  "description": "Only structural shape; routes/dataflow/linking are checked by Compiler. CANDIDATE_NOT_RELEASED.",
+  "description": "Only structural shape; routes/dataflow/linking are checked by Compiler. AUTHOR_SCHEMA_STRUCTURAL_ONLY.",
   "type": "object",
   "additionalProperties": false,
   "required": [
