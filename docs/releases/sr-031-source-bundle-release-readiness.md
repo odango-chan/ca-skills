@@ -30,6 +30,32 @@
 | 5 | 发布授权（单独授权 tag/Release） | **未授权** | release gate 红：`SOURCE_SNAPSHOT_SIGN_OFF_EVIDENCE_MISSING` / `LOCK_STATUS_NOT_RELEASE_READY` / `BUNDLE_ARTIFACT_NOT_PROVIDED` |
 | 6 | 签名/来源证明流程（GitHub Release assets + SHA256SUMS 由哪里生成） | 未定义（不得引入 per-file digest；建议仅发布 archive 级校验和，除非授权方另有要求） | 待授权方决定 |
 
+## 2.1 受保护发布流水线（已入仓，fail-closed）与运营配置项
+
+`.github/workflows/sr-031-source-bundle-release.yml`：
+
+- 触发：`sr-031-*` tag push 或 `workflow_dispatch`（`dry_run` 默认 true、`confirm_release` 默认 false）；工作流本身不创建 tag；
+- 恒跑结构 gate（无需私有源）；私有源不可用时 audited byte-compare / bundle 构建明确 **NOT_RUN**；
+- 发布前必须同时满足三项守卫：
+  1. secret `CA_OPENAMSM_READ_TOKEN` 可用（获取 pinned `env-openamsm@dc83ccbf` 做 audited byte-compare）；
+  2. `verify_sr031_source_bundle.py --release` 通过（源锁 `RELEASE_READY`，即 Owner 已签认）；
+  3. 仓库变量 `SR031_RELEASE_APPROVED = "true"`（显式发布 + 3GPP YAML 再分发授权，由总控设置）；
+- 资产级 `SHA256SUMS` 仅覆盖 archive；bundle 内仍无 per-file digest。
+
+**授权时需要设置的运营项（当前均未设置）**：
+
+| 项 | 类型 | 设置者 | 作用 |
+|---|---|---|---|
+| `CA_OPENAMSM_READ_TOKEN` | repo secret | 总控/Owner | 拉取私有 OpenAMSM 源做 audited byte-compare |
+| `SR031_RELEASE_APPROVED` | repo variable | 总控 | 显式发布 + YAML 再分发授权；未设置则发布步骤必然拒绝 |
+
+**已实测的 fail-closed 行为（2026-12-01）**：
+
+| 触发 | 结果 |
+|---|---|
+| `workflow_dispatch` dry_run=true / confirm_release=false | success（结构 gate 通过，私有源 NOT_RUN，未发布）— run 46641804812 |
+| `workflow_dispatch` dry_run=false / confirm_release=true（模拟授权尝试） | **failure，按设计拒绝**：`##[error]refusing to publish: audited OpenAMSM source is NOT available (CA_OPENAMSM_READ_TOKEN missing)` — run 46641870878 |
+
 ## 3. 复现命令（在持有私有 OpenAMSM checkout 的机器上）
 
 ```bash
