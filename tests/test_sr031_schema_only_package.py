@@ -104,8 +104,16 @@ class SchemaOnlyBridgeTest(unittest.TestCase):
     def test_pinned_contract_schema_is_byte_identical(self):
         # The pinned /2 schema must be the exact Compiler blob, so bridge
         # validation cannot silently drift from the frozen contract.
+        #
+        # The canonical identity is the Git blob (LF). A Windows checkout with
+        # core.autocrlf=true may convert the working tree to CRLF even though the
+        # repository blob is unchanged; `.gitattributes` forces LF for this tree,
+        # and this normalization keeps the check meaningful for stale worktrees
+        # without weakening it for genuine byte changes.
+        raw = bridge.SCHEMA_PATH.read_bytes()
+        canonical = raw.replace(b"\r\n", b"\n")
         self.assertEqual(
-            bundle.git_blob_id(bridge.SCHEMA_PATH.read_bytes()),
+            bundle.git_blob_id(canonical),
             "f3ae1fdc161e50619401d5291b484c3b03f8c386",
         )
 

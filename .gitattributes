@@ -1,0 +1,9 @@
+# Keep the pinned cross-repository contract copies byte-stable on every platform.
+#
+# `contracts/sr-031/interface-package-2.schema.json` is a byte-identical copy of
+# the Compiler `/2` schema and is compared by exact Git blob id in
+# `tests/test_sr031_schema_only_package.py`. With `core.autocrlf=true` on
+# Windows, an unchecked-out LF file would be checked out as CRLF and the blob
+# comparison would fail for a purely local line-ending reason. Git stores these
+# files as LF already; force LF on checkout so the working tree matches the blob.
+contracts/sr-031/** text eol=lf
