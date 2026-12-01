@@ -101,6 +101,14 @@ class SchemaOnlyBridgeTest(unittest.TestCase):
 
     # -- positive -----------------------------------------------------------
 
+    def test_pinned_contract_schema_is_byte_identical(self):
+        # The pinned /2 schema must be the exact Compiler blob, so bridge
+        # validation cannot silently drift from the frozen contract.
+        self.assertEqual(
+            bundle.git_blob_id(bridge.SCHEMA_PATH.read_bytes()),
+            "f3ae1fdc161e50619401d5291b484c3b03f8c386",
+        )
+
     def test_builds_schema_only_interface_package(self):
         report = bridge.build_schema_only_package(self.bundle_dir, self.envelope)
         self.assertEqual(report["status"], "PASS")
