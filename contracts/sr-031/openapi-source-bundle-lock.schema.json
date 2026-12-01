@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://connectionagent.io/contracts/sr-031/openapi-source-bundle-lock.schema.json",
+  "title": "SR-031 OpenAMSM OpenAPI 3.0 Source Bundle Lock",
+  "description": "Structural schema for the SR-031 Source Lock. It pins exactly one OpenAMSM commit, the locked Source Root, the selected PostSmContexts.requestBody surface, the four audited standard files by Git blob id and byte length, the full reachable $ref closure and the RefToBinaryData Content-ID slot mapping. It deliberately defines no sha256/digest/checksum/signature field. Structural validation is not byte-compare, consumer parsing or product acceptance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "status", "source", "signOff", "selection", "files", "closure", "contentIdSlots", "bundle", "nonGoals"],
+  "properties": {
+    "apiVersion": { "const": "connectionagent.io/openapi-source-bundle-lock/0alpha1" },
+    "kind": { "const": "OpenAPISourceBundleLock" },
+    "status": { "enum": ["PROPOSED_PENDING_SOURCE_SIGN_OFF", "RELEASE_READY"] },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "sourceRoot", "openapitoolsRelease"],
+      "properties": {
+        "repository": { "type": "string", "format": "uri" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "sourceRoot": { "type": "string", "minLength": 1 },
+        "openapitoolsRelease": { "type": "string", "minLength": 1 }
+      }
+    },
+    "signOff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "owner", "signedBy", "signedAt", "evidenceRef"],
+      "properties": {
+        "status": { "enum": ["PENDING_EXTERNAL", "SIGNED_OFF"] },
+        "owner": { "type": "string", "minLength": 1 },
+        "signedBy": { "type": ["string", "null"] },
+        "signedAt": { "type": ["string", "null"] },
+        "evidenceRef": { "type": ["string", "null"] },
+        "note": { "type": "string" }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rootDocument", "httpMethod", "path", "operationId", "surface", "mediaType", "part", "jsonPointer", "standard"],
+      "properties": {
+        "rootDocument": { "type": "string", "minLength": 1 },
+        "httpMethod": { "type": "string", "pattern": "^[A-Z]+$" },
+        "path": { "type": "string", "pattern": "^/" },
+        "operationId": { "type": "string", "minLength": 1 },
+        "surface": { "const": "requestBody" },
+        "mediaType": { "type": "string", "minLength": 1 },
+        "part": { "type": "string", "minLength": 1 },
+        "jsonPointer": { "type": "string", "pattern": "^/" },
+        "standard": { "$ref": "#/$defs/standard" }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "gitBlob", "byteLength", "standard", "openapi", "info", "externalDocsStandard"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "gitBlob": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+          "byteLength": { "type": "integer", "minimum": 1 },
+          "standard": { "$ref": "#/$defs/standard" },
+          "openapi": { "const": "3.0.0" },
+          "info": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "version"],
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "version": { "type": "string", "minLength": 1 }
+            }
+          },
+          "externalDocsStandard": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "closure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["componentCount", "components", "edges", "crossFileReferences"],
+      "properties": {
+        "componentCount": { "type": "integer", "minimum": 1 },
+        "components": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["file", "pointer", "refs"],
+            "properties": {
+              "file": { "type": "string", "minLength": 1 },
+              "pointer": { "type": "string", "pattern": "^/components/schemas/" },
+              "refs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["from", "raw", "to", "external"],
+                  "properties": {
+                    "from": { "$ref": "#/$defs/location" },
+                    "raw": { "type": "string", "minLength": 1 },
+                    "to": { "$ref": "#/$defs/location" },
+                    "external": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "raw", "to", "external"],
+            "properties": {
+              "from": { "$ref": "#/$defs/location" },
+              "raw": { "type": "string", "minLength": 1 },
+              "to": { "$ref": "#/$defs/location" },
+              "external": { "type": "boolean" }
+            }
+          }
+        },
+        "crossFileReferences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "raw", "to", "external"],
+            "properties": {
+              "from": { "$ref": "#/$defs/location" },
+              "raw": { "type": "string", "minLength": 1 },
+              "to": { "$ref": "#/$defs/location" },
+              "external": { "const": true }
+            }
+          }
+        }
+      }
+    },
+    "contentIdSlots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["jsonProperty", "jsonPointer", "ref", "contentIdRequired", "requiredInRootSchema", "part", "mediaType"],
+        "properties": {
+          "jsonProperty": { "type": "string", "minLength": 1 },
+          "jsonPointer": { "type": "string", "pattern": "^/" },
+          "ref": { "const": "TS29571_CommonData.yaml#/components/schemas/RefToBinaryData" },
+          "contentIdRequired": { "const": true },
+          "requiredInRootSchema": { "type": "boolean" },
+          "part": { "type": "string", "minLength": 1 },
+          "mediaType": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity", "sourceTree", "lockPath", "handoffPath", "archiveName"],
+      "properties": {
+        "identity": { "type": "string", "minLength": 1 },
+        "sourceTree": { "type": "string", "pattern": "/$" },
+        "lockPath": { "type": "string", "minLength": 1 },
+        "handoffPath": { "type": "string", "minLength": 1 },
+        "archiveName": { "type": "string", "pattern": "\\.zip$" }
+      }
+    },
+    "nonGoals": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+  },
+  "$defs": {
+    "standard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "pointer"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "pointer": { "type": "string", "pattern": "^/" }
+      }
+    }
+  }
+}
