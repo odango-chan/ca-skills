@@ -1,0 +1,196 @@
+name: SR-031 Source Bundle release (guarded)
+
+# Guarded Tag/Release pipeline for the SR-031 OpenAPI Source Bundle.
+#
+# FAIL-CLOSED by construction:
+#  - the audited source snapshot lives in a private repository, so the workflow
+#    needs the `CA_OPENAMSM_READ_TOKEN` secret; without it the audited build is
+#    NOT_RUN and nothing can be published;
+#  - `verify_sr031_source_bundle.py --release` must pass (it stays blocked until
+#    the OpenAMSM owner signs the source snapshot and the lock reaches
+#    RELEASE_READY);
+#  - publishing additionally requires the repository variable
+#    `SR031_RELEASE_APPROVED == 'true'` (a separate authorization action),
+#    because a release redistributes the original 3GPP YAML;
+#  - a dry run (default) only builds and uploads workflow artifacts.
+#
+# This workflow does not create tags by itself. A green run is not SR-031
+# product acceptance and not Compiler/Runtime acceptance.
+
+on:
+  push:
+    tags:
+      - "sr-031-*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and verify the bundle without publishing a Release"
+        type: boolean
+        default: true
+      confirm_release:
+        description: "Explicitly request publication (still requires SR031_RELEASE_APPROVED=true)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENAMSM_COMMIT: dc83ccbf5be54dcc7112dd43ba95ea6fa5975550
+      OPENAMSM_SOURCE_ROOT: upstream/openamsm/lib/sbi/support/r19-20260402-openapitools-7.20.0
+    steps:
+      - name: Checkout exact tagged commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pinned Publisher dependencies
+        run: python -m pip install --disable-pip-version-check "jsonschema==4.23.0" "PyYAML==6.0.2"
+
+      - name: Resolve release identity
+        id: identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            tag="${GITHUB_REF_NAME}"
+          else
+            tag="sr-031-dry-run"
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Structural Source Lock gate (hosted, no private checkout required)
+        run: python -B scripts/verify_sr031_source_bundle.py
+
+      - name: Resolve audited OpenAMSM source access
+        id: source
+        env:
+          OPENAMSM_READ_TOKEN: ${{ secrets.CA_OPENAMSM_READ_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${OPENAMSM_READ_TOKEN:-}" ]]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=SR-031 audited build NOT_RUN::CA_OPENAMSM_READ_TOKEN is not configured; the private OpenAMSM source cannot be fetched, so the audited byte-compare and bundle build stay NOT_RUN."
+            exit 0
+          fi
+          echo "available=true" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout pinned OpenAMSM source
+        if: steps.source.outputs.available == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: odango-chan/env-openamsm
+          ref: dc83ccbf5be54dcc7112dd43ba95ea6fa5975550
+          token: ${{ secrets.CA_OPENAMSM_READ_TOKEN }}
+          path: .openamsm
+          fetch-depth: 1
+
+      - name: Audited byte-compare and deterministic bundle build
+        if: steps.source.outputs.available == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B scripts/verify_sr031_source_bundle.py \
+            --source-root ".openamsm/${OPENAMSM_SOURCE_ROOT}" \
+            --build --out dist/ca-openapi-3gpp-sr031 --archive \
+            --json > sr031-audited-build.json
+          python - <<'PY'
+          import json
+          with open("sr031-audited-build.json", encoding="utf-8") as stream:
+              report = json.load(stream)
+          assert report["status"] == "PASS", report
+          print("SR031_AUDITED_BUILD_PASS")
+          PY
+          python -B scripts/verify_sr031_source_bundle.py \
+            --verify-bundle dist/ca-openapi-3gpp-sr031 \
+            --source-root ".openamsm/${OPENAMSM_SOURCE_ROOT}"
+
+      - name: Release gate (must pass before any publication)
+        id: release_gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python -B scripts/verify_sr031_source_bundle.py --release > sr031-release.log 2>&1
+          status=$?
+          set -e
+          cat sr031-release.log
+          if [[ "${status}" -eq 0 ]]; then
+            echo "release_ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_ready=false" >> "$GITHUB_OUTPUT"
+            grep -q 'RELEASE_GATE_BLOCKED' sr031-release.log \
+              && echo "::warning::SR-031 release gate is blocked (expected until owner sign-off + authorization)."
+          fi
+
+      - name: Generate asset-level SHA256SUMS
+        if: steps.source.outputs.available == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          (cd dist && sha256sum ./*.zip > SHA256SUMS && cat SHA256SUMS)
+
+      - name: Upload bundle assets (workflow artifact)
+        if: steps.source.outputs.available == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-031-source-bundle-assets
+          path: dist
+          if-no-files-found: error
+
+      - name: Refuse publication unless every gate is satisfied
+        if: ${{ inputs.confirm_release == true || github.event_name == 'push' }}
+        env:
+          SOURCE_AVAILABLE: ${{ steps.source.outputs.available }}
+          RELEASE_READY: ${{ steps.release_gate.outputs.release_ready }}
+          APPROVED: ${{ vars.SR031_RELEASE_APPROVED }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${DRY_RUN:-false}" == "true" ]]; then
+            echo "dry run requested: assets verified, no Release published"
+            exit 0
+          fi
+          if [[ "${SOURCE_AVAILABLE:-false}" != "true" ]]; then
+            echo "::error::refusing to publish: audited OpenAMSM source is NOT available (CA_OPENAMSM_READ_TOKEN missing)"
+            exit 1
+          fi
+          if [[ "${RELEASE_READY:-false}" != "true" ]]; then
+            echo "::error::refusing to publish: SR-031 release gate is blocked (source sign-off / RELEASE_READY missing)"
+            exit 1
+          fi
+          if [[ "${APPROVED:-false}" != "true" ]]; then
+            echo "::error::refusing to publish: repository variable SR031_RELEASE_APPROVED is not 'true' (explicit release/redistribution authorization is required)"
+            exit 1
+          fi
+
+      - name: Publish the GitHub Release
+        if: ${{ (inputs.confirm_release == true && inputs.dry_run != true) || github.event_name == 'push' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.identity.outputs.tag }}
+          RELEASE_READY: ${{ steps.release_gate.outputs.release_ready }}
+          SOURCE_AVAILABLE: ${{ steps.source.outputs.available }}
+          APPROVED: ${{ vars.SR031_RELEASE_APPROVED }}
+        run: |
+          set -euo pipefail
+          if [[ "${SOURCE_AVAILABLE}" != "true" || "${RELEASE_READY}" != "true" || "${APPROVED}" != "true" ]]; then
+            echo "::error::unreachable: publication gates did not pass"
+            exit 1
+          fi
+          gh release create "${TAG}" dist/* \
+            --title "SR-031 OpenAPI Source Bundle ${TAG}" \
+            --notes "SR-031 byte-identical OpenAPI 3.0 Source Bundle. Assets: deterministic archive + asset-level SHA256SUMS. Source Lock status RELEASE_READY; OpenAMSM source snapshot signed off. This release redistributes the original 3GPP YAML per the approved redistribution decision. It is not Compiler/Runtime product acceptance."
