@@ -21,8 +21,10 @@ Do not maintain a competing architecture or language semantics in this implement
 
 ## Publisher validation and CI
 
-- `make verify` preserves historical v1alpha5 source-hygiene checks and runs 1.6.0 publisher static inventory tests.
+- `make verify` preserves historical v1alpha5 source-hygiene checks, runs 1.6.0 publisher static inventory tests and the SR-031 Source Bundle structural / fixture tests.
 - `python scripts/verify_ca_sl160_publisher.py` runs 1.6.0 machine author-schema positive/negative fixtures (requires pinned `jsonschema` in CI).
+- `python scripts/verify_sr031_source_bundle.py` validates the SR-031 Source Lock and consumer handoff (requires pinned `jsonschema` + `PyYAML`). `--source-root <pinned OpenAMSM Source Root>` additionally rebuilds the lock, byte-compares the four published original YAML files and proves a deterministic rebuild; hosted CI reports that audited step `NOT_RUN`. `--release` is a fail-closed gate: it must stay blocked until the OpenAMSM owner signs the source snapshot and a release is separately authorized.
+- SR-031 publishes the original OpenAMSM OpenAPI 3.0 YAML byte-for-byte: no YAML load/dump/format/normalization, no per-file digest or package hash, manifest outside the YAML tree, selection-scoped lazy `$ref` closure. The four original 3GPP YAML documents are not committed to this repository; they are only copied into an authorized release-candidate bundle.
 - `python scripts/verify_ca_sl160_publisher.py --release` is a **fail-closed** release gate. CI publishes only from main after all required schemas, Golden inventory and immutable source/version metadata are release-ready.
 - GitHub CI publishing is defined in `.github/workflows/ca-sl-1.6.0-release.yml`; tag `ca-sl-1.6.0`. It packages the normative source, profile, author schemas, Golden fixtures and Release Record. Never forge a tag/asset or weaken tests to force publishing.
 - Passing Publisher checks is **not** Compiler/Runtime/Owner/Provider/5GC E2E PASS. Preserve independent qualification boundaries and exact tested SHAs.

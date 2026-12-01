@@ -20,6 +20,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install pinned publisher dependencies
+        run: python -m pip install --disable-pip-version-check "jsonschema==4.23.0" "PyYAML==6.0.2"
       - name: Verify official Skill source hygiene
         run: make verify
       - name: Test MAS Compiler v2 project input gate

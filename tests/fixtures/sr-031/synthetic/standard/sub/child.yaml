@@ -1,0 +1,17 @@
+# Synthetic SR-031 publisher fixture. Not a 3GPP document.
+# The ../../shared/leaf.yaml reference normalizes to shared/leaf.yaml, which is
+# still inside the Source Root: an allowed '../' reference.
+openapi: 3.0.0
+info:
+  version: '0.0.1-synthetic'
+  title: 'Synthetic Child'
+externalDocs:
+  description: synthetic publisher fixture, not a standard
+  url: https://example.invalid/child/
+components:
+  schemas:
+    Child:
+      type: object
+      properties:
+        leaf:
+          $ref: '../../shared/leaf.yaml#/components/schemas/Leaf'

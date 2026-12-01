@@ -1,0 +1,5458 @@
+{
+  "apiVersion": "connectionagent.io/openapi-source-bundle-lock/0alpha1",
+  "kind": "OpenAPISourceBundleLock",
+  "status": "PROPOSED_PENDING_SOURCE_SIGN_OFF",
+  "source": {
+    "repository": "https://github.com/odango-chan/env-openamsm",
+    "commit": "dc83ccbf5be54dcc7112dd43ba95ea6fa5975550",
+    "sourceRoot": "upstream/openamsm/lib/sbi/support/r19-20260402-openapitools-7.20.0/",
+    "openapitoolsRelease": "r19-20260402-openapitools-7.20.0"
+  },
+  "signOff": {
+    "status": "PENDING_EXTERNAL",
+    "owner": "OpenAMSM repository owner",
+    "signedBy": null,
+    "signedAt": null,
+    "evidenceRef": null,
+    "note": "Sign-off of the OpenAMSM build baseline is required before any release; see SR-031 AC-031-01."
+  },
+  "selection": {
+    "rootDocument": "standard/TS29502_Nsmf_PDUSession.yaml",
+    "httpMethod": "POST",
+    "path": "/sm-contexts",
+    "operationId": "PostSmContexts",
+    "surface": "requestBody",
+    "mediaType": "multipart/related",
+    "part": "jsonData",
+    "jsonPointer": "/components/schemas/SmContextCreateData",
+    "standard": {
+      "name": "3GPP TS 29.502",
+      "version": "19.5.0"
+    }
+  },
+  "files": [
+    {
+      "path": "standard/TS29502_Nsmf_PDUSession.yaml",
+      "gitBlob": "3572be0315a782691ce8b5546b7bc1d5b22fcd64",
+      "byteLength": 203425,
+      "standard": {
+        "name": "3GPP TS 29.502",
+        "version": "19.5.0"
+      },
+      "openapi": "3.0.0",
+      "info": {
+        "title": "Nsmf_PDUSession",
+        "version": "1.4.0"
+      },
+      "externalDocsStandard": "3GPP TS 29.502 V19.5.0; 5G System; Session Management Services; Stage 3"
+    },
+    {
+      "path": "standard/TS29510_Nnrf_NFManagement.yaml",
+      "gitBlob": "59d115ee6c7f4854aa123ad0c4ff7112fa879d73",
+      "byteLength": 204917,
+      "standard": {
+        "name": "3GPP TS 29.510",
+        "version": "19.6.0"
+      },
+      "openapi": "3.0.0",
+      "info": {
+        "title": "NRF NFManagement Service",
+        "version": "1.4.1"
+      },
+      "externalDocsStandard": "3GPP TS 29.510 V19.6.0; 5G System; Network Function Repository Services; Stage 3"
+    },
+    {
+      "path": "standard/TS29518_Namf_Communication.yaml",
+      "gitBlob": "b695453dad07d1dd7b0d9a5ee28a80a71fee805d",
+      "byteLength": 171163,
+      "standard": {
+        "name": "3GPP TS 29.518",
+        "version": "19.6.0"
+      },
+      "openapi": "3.0.0",
+      "info": {
+        "title": "Namf_Communication",
+        "version": "1.4.1"
+      },
+      "externalDocsStandard": "3GPP TS 29.518 V19.6.0; 5G System; Access and Mobility Management Services"
+    },
+    {
+      "path": "standard/TS29571_CommonData.yaml",
+      "gitBlob": "e09e9bb4aef0cf24aee008da06b1ef0023475efb",
+      "byteLength": 248010,
+      "standard": {
+        "name": "3GPP TS 29.571",
+        "version": "19.6.0"
+      },
+      "openapi": "3.0.0",
+      "info": {
+        "title": "Common Data Types",
+        "version": "1.6.1"
+      },
+      "externalDocsStandard": "3GPP TS 29.571 Common Data Types for Service Based Interfaces, version 19.6.0"
+    }
+  ],
+  "closure": {
+    "componentCount": 102,
+    "components": [
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/AvailBitRateMonSupported",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/DdnFailureSubInfo",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/DdnFailureSubInfo"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/DddTrafficDescriptor",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DddTrafficDescriptor"
+            },
+            "external": true
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/DdnFailureSubs",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/DdnFailureSubs"
+            },
+            "raw": "#/components/schemas/DdnFailureSubInfo",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/DdnFailureSubInfo"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/DnnSelectionMode",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/EpsBearerContextStatus",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/EpsInterworkingIndication",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/EpsPdnCnxContainer",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/EstablishmentRejectionCause",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/HoState",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/N2SmInfoType",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/QosMonitoringCongestionSupported",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/QosMonitoringPdMethod",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/QosMonitoringPdSupported",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/RequestType",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/SmContextCreateData",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/AvailBitRateMonSupported",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/AvailBitRateMonSupported"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/DdnFailureSubs",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/DdnFailureSubs"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/DnnSelectionMode",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/DnnSelectionMode"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/EpsBearerContextStatus",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/EpsBearerContextStatus"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/EpsInterworkingIndication",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/EpsInterworkingIndication"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/EpsPdnCnxContainer",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/EpsPdnCnxContainer"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/EstablishmentRejectionCause",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/EstablishmentRejectionCause"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/HoState",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/HoState"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/N2SmInfoType",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/N2SmInfoType"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/N2SmInfoType",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/N2SmInfoType"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/QosMonitoringCongestionSupported",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/QosMonitoringCongestionSupported"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/QosMonitoringPdMethod",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/QosMonitoringPdMethod"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/QosMonitoringPdSupported",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/QosMonitoringPdSupported"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/RequestType",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/RequestType"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "#/components/schemas/UpCnxState",
+            "to": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/UpCnxState"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/ServiceName",
+            "to": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/ServiceName"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/TngfInfo",
+            "to": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/TngfInfo"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/TwifInfo",
+            "to": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/TwifInfo"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/WAgfInfo",
+            "to": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/WAgfInfo"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29518_Namf_Communication.yaml#/components/schemas/NgRanTargetId",
+            "to": {
+              "file": "standard/TS29518_Namf_Communication.yaml",
+              "pointer": "/components/schemas/NgRanTargetId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29518_Namf_Communication.yaml#/components/schemas/SbiBindingLevel",
+            "to": {
+              "file": "standard/TS29518_Namf_Communication.yaml",
+              "pointer": "/components/schemas/SbiBindingLevel"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/AccessType",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/AccessType"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/AccessType",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/AccessType"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/ApnRateStatus",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/ApnRateStatus"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/BackupAmfInfo",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/BackupAmfInfo"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Dnai",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Dnai"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Dnn",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Dnn"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Dnn",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Dnn"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/GeoSatelliteId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GeoSatelliteId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Gpsi",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Gpsi"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Guami",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Guami"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfGroupId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfGroupId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfGroupId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfGroupId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfInstanceId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfInstanceId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfInstanceId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfInstanceId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfInstanceId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfInstanceId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfInstanceId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfInstanceId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfInstanceId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfInstanceId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfInstanceId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfInstanceId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfInstanceId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfInstanceId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfInstanceId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfInstanceId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfServiceSetId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfServiceSetId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfSetId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfSetId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfSetId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfSetId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfSetId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfSetId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfSetId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfSetId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfSetId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfSetId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/NfSetId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NfSetId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/PcfUeCallbackInfo",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PcfUeCallbackInfo"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/PduSessionId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PduSessionId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/PduSessionId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PduSessionId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/PduSessionId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PduSessionId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Pei",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Pei"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/PlmnIdNid",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnIdNid"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/PlmnIdNid",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnIdNid"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/PresenceState",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PresenceState"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/RatType",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/RatType"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/RefToBinaryData",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/RefToBinaryData"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/RefToBinaryData",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/RefToBinaryData"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/RefToBinaryData",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/RefToBinaryData"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/SatelliteBackhaulCategory",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/SatelliteBackhaulCategory"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/SatelliteId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/SatelliteId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/ServerAddressingInfo",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/ServerAddressingInfo"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/SmallDataRateStatus",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/SmallDataRateStatus"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Snssai",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Snssai"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Snssai",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Snssai"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Snssai",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Snssai"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Snssai",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Snssai"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Supi",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Supi"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/SupportedFeatures",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/SupportedFeatures"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/SupportedFeatures",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/SupportedFeatures"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/SupportedFeatures",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/SupportedFeatures"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/TimeZone",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TimeZone"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/TraceData",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TraceData"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/UeLevelMeasurementsConfiguration",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UeLevelMeasurementsConfiguration"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/UserLocation",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UserLocation"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+              "pointer": "/components/schemas/SmContextCreateData"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/UserLocation",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UserLocation"
+            },
+            "external": true
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+        "pointer": "/components/schemas/UpCnxState",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+        "pointer": "/components/schemas/ServiceName",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+        "pointer": "/components/schemas/TngfInfo",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/TngfInfo"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Fqdn",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Fqdn"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/TngfInfo"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv4Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv4Addr"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/TngfInfo"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv6Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv6Addr"
+            },
+            "external": true
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+        "pointer": "/components/schemas/TwifInfo",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/TwifInfo"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Fqdn",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Fqdn"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/TwifInfo"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv4Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv4Addr"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/TwifInfo"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv6Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv6Addr"
+            },
+            "external": true
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+        "pointer": "/components/schemas/WAgfInfo",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/WAgfInfo"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Fqdn",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Fqdn"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/WAgfInfo"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv4Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv4Addr"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+              "pointer": "/components/schemas/WAgfInfo"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv6Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv6Addr"
+            },
+            "external": true
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29518_Namf_Communication.yaml",
+        "pointer": "/components/schemas/NgRanTargetId",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29518_Namf_Communication.yaml",
+              "pointer": "/components/schemas/NgRanTargetId"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/GlobalRanNodeId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "external": true
+          },
+          {
+            "from": {
+              "file": "standard/TS29518_Namf_Communication.yaml",
+              "pointer": "/components/schemas/NgRanTargetId"
+            },
+            "raw": "TS29571_CommonData.yaml#/components/schemas/Tai",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Tai"
+            },
+            "external": true
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29518_Namf_Communication.yaml",
+        "pointer": "/components/schemas/SbiBindingLevel",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/AccessType",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/AmfId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/AmfName",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/AmfName"
+            },
+            "raw": "#/components/schemas/Fqdn",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Fqdn"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/ApnRateStatus",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/ApnRateStatus"
+            },
+            "raw": "#/components/schemas/DateTime",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DateTime"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/BackupAmfInfo",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/BackupAmfInfo"
+            },
+            "raw": "#/components/schemas/AmfName",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/AmfName"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/BackupAmfInfo"
+            },
+            "raw": "#/components/schemas/Guami",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Guami"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Bytes",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/CellGlobalId",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/CellGlobalId"
+            },
+            "raw": "#/components/schemas/PlmnId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnId"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/DateTime",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/DddTrafficDescriptor",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DddTrafficDescriptor"
+            },
+            "raw": "#/components/schemas/Ipv4Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv4Addr"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DddTrafficDescriptor"
+            },
+            "raw": "#/components/schemas/Ipv6Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv6Addr"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DddTrafficDescriptor"
+            },
+            "raw": "#/components/schemas/MacAddr48",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/MacAddr48"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DddTrafficDescriptor"
+            },
+            "raw": "#/components/schemas/Uinteger",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uinteger"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Dnai",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Dnn",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/DurationSec",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/ENbId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Ecgi",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ecgi"
+            },
+            "raw": "#/components/schemas/EutraCellId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/EutraCellId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ecgi"
+            },
+            "raw": "#/components/schemas/Nid",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Nid"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ecgi"
+            },
+            "raw": "#/components/schemas/PlmnId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnId"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/EutraCellId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/EutraLocation",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/EutraLocation"
+            },
+            "raw": "#/components/schemas/DateTime",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DateTime"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/EutraLocation"
+            },
+            "raw": "#/components/schemas/Ecgi",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ecgi"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/EutraLocation"
+            },
+            "raw": "#/components/schemas/GlobalRanNodeId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/EutraLocation"
+            },
+            "raw": "#/components/schemas/GlobalRanNodeId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/EutraLocation"
+            },
+            "raw": "#/components/schemas/Tai",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Tai"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Fqdn",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/GNbId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Gci",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/GeoSatelliteId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/GeraLocation",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GeraLocation"
+            },
+            "raw": "#/components/schemas/CellGlobalId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/CellGlobalId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GeraLocation"
+            },
+            "raw": "#/components/schemas/DateTime",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DateTime"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GeraLocation"
+            },
+            "raw": "#/components/schemas/LocationAreaId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/LocationAreaId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GeraLocation"
+            },
+            "raw": "#/components/schemas/RoutingAreaId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/RoutingAreaId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GeraLocation"
+            },
+            "raw": "#/components/schemas/ServiceAreaId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/ServiceAreaId"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Gli",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Gli"
+            },
+            "raw": "#/components/schemas/Bytes",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Bytes"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/GlobalRanNodeId",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "raw": "#/components/schemas/ENbId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/ENbId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "raw": "#/components/schemas/GNbId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GNbId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "raw": "#/components/schemas/N3IwfId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3IwfId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "raw": "#/components/schemas/NgeNbId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NgeNbId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "raw": "#/components/schemas/Nid",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Nid"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "raw": "#/components/schemas/PlmnId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "raw": "#/components/schemas/TngfId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TngfId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "raw": "#/components/schemas/WAgfId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/WAgfId"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Gpsi",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Guami",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Guami"
+            },
+            "raw": "#/components/schemas/AmfId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/AmfId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Guami"
+            },
+            "raw": "#/components/schemas/PlmnIdNid",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnIdNid"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/HfcNId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/HfcNodeId",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/HfcNodeId"
+            },
+            "raw": "#/components/schemas/HfcNId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/HfcNId"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Ipv4Addr",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Ipv6Addr",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/JobType",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/LineType",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/LocationAreaId",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/LocationAreaId"
+            },
+            "raw": "#/components/schemas/PlmnId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnId"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/MacAddr48",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Mcc",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/MeasurementType",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Mnc",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/N3IwfId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/N3gaLocation",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "raw": "#/components/schemas/Gci",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Gci"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "raw": "#/components/schemas/Gli",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Gli"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "raw": "#/components/schemas/HfcNodeId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/HfcNodeId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "raw": "#/components/schemas/Ipv4Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv4Addr"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "raw": "#/components/schemas/Ipv6Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv6Addr"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "raw": "#/components/schemas/LineType",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/LineType"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "raw": "#/components/schemas/Tai",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Tai"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "raw": "#/components/schemas/TnapId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TnapId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "raw": "#/components/schemas/TransportProtocol",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TransportProtocol"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "raw": "#/components/schemas/TwapId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TwapId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "raw": "#/components/schemas/Uinteger",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uinteger"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Ncgi",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ncgi"
+            },
+            "raw": "#/components/schemas/Nid",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Nid"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ncgi"
+            },
+            "raw": "#/components/schemas/NrCellId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NrCellId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ncgi"
+            },
+            "raw": "#/components/schemas/PlmnId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnId"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/NfGroupId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/NfInstanceId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/NfServiceSetId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/NfSetId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/NgeNbId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Nid",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/NrCellId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/NrLocation",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NrLocation"
+            },
+            "raw": "#/components/schemas/DateTime",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DateTime"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NrLocation"
+            },
+            "raw": "#/components/schemas/GlobalRanNodeId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GlobalRanNodeId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NrLocation"
+            },
+            "raw": "#/components/schemas/Ncgi",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ncgi"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NrLocation"
+            },
+            "raw": "#/components/schemas/NtnTaiInfo",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NtnTaiInfo"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NrLocation"
+            },
+            "raw": "#/components/schemas/Tai",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Tai"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/NtnTaiInfo",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NtnTaiInfo"
+            },
+            "raw": "#/components/schemas/PlmnIdNid",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnIdNid"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NtnTaiInfo"
+            },
+            "raw": "#/components/schemas/Tac",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Tac"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NtnTaiInfo"
+            },
+            "raw": "#/components/schemas/Tac",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Tac"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/PcfUeCallbackInfo",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PcfUeCallbackInfo"
+            },
+            "raw": "#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/PduSessionId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Pei",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/PlmnId",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnId"
+            },
+            "raw": "#/components/schemas/Mcc",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Mcc"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnId"
+            },
+            "raw": "#/components/schemas/Mnc",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Mnc"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/PlmnIdNid",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnIdNid"
+            },
+            "raw": "#/components/schemas/Mcc",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Mcc"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnIdNid"
+            },
+            "raw": "#/components/schemas/Mnc",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Mnc"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnIdNid"
+            },
+            "raw": "#/components/schemas/Nid",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Nid"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/PresenceState",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/RatType",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/RefToBinaryData",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/RoutingAreaId",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/RoutingAreaId"
+            },
+            "raw": "#/components/schemas/PlmnId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnId"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/SatelliteBackhaulCategory",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/SatelliteId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/ServerAddressingInfo",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/ServerAddressingInfo"
+            },
+            "raw": "#/components/schemas/Fqdn",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Fqdn"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/ServerAddressingInfo"
+            },
+            "raw": "#/components/schemas/Ipv4Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv4Addr"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/ServerAddressingInfo"
+            },
+            "raw": "#/components/schemas/Ipv6Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv6Addr"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/ServiceAreaId",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/ServiceAreaId"
+            },
+            "raw": "#/components/schemas/PlmnId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnId"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/SmallDataRateStatus",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/SmallDataRateStatus"
+            },
+            "raw": "#/components/schemas/DateTime",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DateTime"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Snssai",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Supi",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/SupportedFeatures",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Tac",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Tai",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Tai"
+            },
+            "raw": "#/components/schemas/Nid",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Nid"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Tai"
+            },
+            "raw": "#/components/schemas/PlmnId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/PlmnId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Tai"
+            },
+            "raw": "#/components/schemas/Tac",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Tac"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/TimeZone",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/TnapId",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TnapId"
+            },
+            "raw": "#/components/schemas/Bytes",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Bytes"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/TngfId",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/TraceData",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TraceData"
+            },
+            "raw": "#/components/schemas/Ipv4Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv4Addr"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TraceData"
+            },
+            "raw": "#/components/schemas/Ipv6Addr",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Ipv6Addr"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TraceData"
+            },
+            "raw": "#/components/schemas/JobType",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/JobType"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TraceData"
+            },
+            "raw": "#/components/schemas/TraceDepth",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TraceDepth"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TraceData"
+            },
+            "raw": "#/components/schemas/Uri",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Uri"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/TraceDepth",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/TransportProtocol",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/TwapId",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/TwapId"
+            },
+            "raw": "#/components/schemas/Bytes",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/Bytes"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/UeLevelMeasurementsConfiguration",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UeLevelMeasurementsConfiguration"
+            },
+            "raw": "#/components/schemas/DurationSec",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DurationSec"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UeLevelMeasurementsConfiguration"
+            },
+            "raw": "#/components/schemas/JobType",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/JobType"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UeLevelMeasurementsConfiguration"
+            },
+            "raw": "#/components/schemas/MeasurementType",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/MeasurementType"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Uinteger",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/Uri",
+        "refs": []
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/UserLocation",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UserLocation"
+            },
+            "raw": "#/components/schemas/EutraLocation",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/EutraLocation"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UserLocation"
+            },
+            "raw": "#/components/schemas/GeraLocation",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/GeraLocation"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UserLocation"
+            },
+            "raw": "#/components/schemas/N3gaLocation",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/N3gaLocation"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UserLocation"
+            },
+            "raw": "#/components/schemas/NrLocation",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/NrLocation"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UserLocation"
+            },
+            "raw": "#/components/schemas/UtraLocation",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UtraLocation"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/UtraLocation",
+        "refs": [
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UtraLocation"
+            },
+            "raw": "#/components/schemas/CellGlobalId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/CellGlobalId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UtraLocation"
+            },
+            "raw": "#/components/schemas/DateTime",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/DateTime"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UtraLocation"
+            },
+            "raw": "#/components/schemas/LocationAreaId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/LocationAreaId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UtraLocation"
+            },
+            "raw": "#/components/schemas/RoutingAreaId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/RoutingAreaId"
+            },
+            "external": false
+          },
+          {
+            "from": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/UtraLocation"
+            },
+            "raw": "#/components/schemas/ServiceAreaId",
+            "to": {
+              "file": "standard/TS29571_CommonData.yaml",
+              "pointer": "/components/schemas/ServiceAreaId"
+            },
+            "external": false
+          }
+        ]
+      },
+      {
+        "file": "standard/TS29571_CommonData.yaml",
+        "pointer": "/components/schemas/WAgfId",
+        "refs": []
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/DdnFailureSubInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/DddTrafficDescriptor",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DddTrafficDescriptor"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/DdnFailureSubs"
+        },
+        "raw": "#/components/schemas/DdnFailureSubInfo",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/DdnFailureSubInfo"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/AvailBitRateMonSupported",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/AvailBitRateMonSupported"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/DdnFailureSubs",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/DdnFailureSubs"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/DnnSelectionMode",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/DnnSelectionMode"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/EpsBearerContextStatus",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/EpsBearerContextStatus"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/EpsInterworkingIndication",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/EpsInterworkingIndication"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/EpsPdnCnxContainer",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/EpsPdnCnxContainer"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/EstablishmentRejectionCause",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/EstablishmentRejectionCause"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/HoState",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/HoState"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/N2SmInfoType",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/N2SmInfoType"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/QosMonitoringCongestionSupported",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/QosMonitoringCongestionSupported"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/QosMonitoringPdMethod",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/QosMonitoringPdMethod"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/QosMonitoringPdSupported",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/QosMonitoringPdSupported"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/RequestType",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/RequestType"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "#/components/schemas/UpCnxState",
+        "to": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/UpCnxState"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/ServiceName",
+        "to": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/ServiceName"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/TngfInfo",
+        "to": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TngfInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/TwifInfo",
+        "to": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TwifInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/WAgfInfo",
+        "to": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/WAgfInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29518_Namf_Communication.yaml#/components/schemas/NgRanTargetId",
+        "to": {
+          "file": "standard/TS29518_Namf_Communication.yaml",
+          "pointer": "/components/schemas/NgRanTargetId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29518_Namf_Communication.yaml#/components/schemas/SbiBindingLevel",
+        "to": {
+          "file": "standard/TS29518_Namf_Communication.yaml",
+          "pointer": "/components/schemas/SbiBindingLevel"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/AccessType",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/AccessType"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/ApnRateStatus",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ApnRateStatus"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/BackupAmfInfo",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/BackupAmfInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Dnai",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Dnai"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Dnn",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Dnn"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/GeoSatelliteId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GeoSatelliteId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Gpsi",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Gpsi"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Guami",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Guami"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/NfGroupId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NfGroupId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/NfInstanceId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NfInstanceId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/NfServiceSetId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NfServiceSetId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/NfSetId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NfSetId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/PcfUeCallbackInfo",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PcfUeCallbackInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/PduSessionId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PduSessionId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Pei",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Pei"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/PlmnIdNid",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnIdNid"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/PresenceState",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PresenceState"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/RatType",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/RatType"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/RefToBinaryData",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/RefToBinaryData"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/SatelliteBackhaulCategory",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/SatelliteBackhaulCategory"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/SatelliteId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/SatelliteId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/ServerAddressingInfo",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ServerAddressingInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/SmallDataRateStatus",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/SmallDataRateStatus"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Snssai",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Snssai"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Supi",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Supi"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/SupportedFeatures",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/SupportedFeatures"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/TimeZone",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TimeZone"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/TraceData",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TraceData"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/UeLevelMeasurementsConfiguration",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UeLevelMeasurementsConfiguration"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Uri"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/UserLocation",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UserLocation"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TngfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Fqdn",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Fqdn"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TngfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv4Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv4Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TngfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv6Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv6Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TwifInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Fqdn",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Fqdn"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TwifInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv4Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv4Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TwifInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv6Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv6Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/WAgfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Fqdn",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Fqdn"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/WAgfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv4Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv4Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/WAgfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv6Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv6Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29518_Namf_Communication.yaml",
+          "pointer": "/components/schemas/NgRanTargetId"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/GlobalRanNodeId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29518_Namf_Communication.yaml",
+          "pointer": "/components/schemas/NgRanTargetId"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Tai",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Tai"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/AmfName"
+        },
+        "raw": "#/components/schemas/Fqdn",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Fqdn"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ApnRateStatus"
+        },
+        "raw": "#/components/schemas/DateTime",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DateTime"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/BackupAmfInfo"
+        },
+        "raw": "#/components/schemas/AmfName",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/AmfName"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/BackupAmfInfo"
+        },
+        "raw": "#/components/schemas/Guami",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Guami"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/CellGlobalId"
+        },
+        "raw": "#/components/schemas/PlmnId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DddTrafficDescriptor"
+        },
+        "raw": "#/components/schemas/Ipv4Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv4Addr"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DddTrafficDescriptor"
+        },
+        "raw": "#/components/schemas/Ipv6Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv6Addr"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DddTrafficDescriptor"
+        },
+        "raw": "#/components/schemas/MacAddr48",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/MacAddr48"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DddTrafficDescriptor"
+        },
+        "raw": "#/components/schemas/Uinteger",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Uinteger"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ecgi"
+        },
+        "raw": "#/components/schemas/EutraCellId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/EutraCellId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ecgi"
+        },
+        "raw": "#/components/schemas/Nid",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Nid"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ecgi"
+        },
+        "raw": "#/components/schemas/PlmnId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/EutraLocation"
+        },
+        "raw": "#/components/schemas/DateTime",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DateTime"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/EutraLocation"
+        },
+        "raw": "#/components/schemas/Ecgi",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ecgi"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/EutraLocation"
+        },
+        "raw": "#/components/schemas/GlobalRanNodeId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/EutraLocation"
+        },
+        "raw": "#/components/schemas/Tai",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Tai"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GeraLocation"
+        },
+        "raw": "#/components/schemas/CellGlobalId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/CellGlobalId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GeraLocation"
+        },
+        "raw": "#/components/schemas/DateTime",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DateTime"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GeraLocation"
+        },
+        "raw": "#/components/schemas/LocationAreaId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/LocationAreaId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GeraLocation"
+        },
+        "raw": "#/components/schemas/RoutingAreaId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/RoutingAreaId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GeraLocation"
+        },
+        "raw": "#/components/schemas/ServiceAreaId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ServiceAreaId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Gli"
+        },
+        "raw": "#/components/schemas/Bytes",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Bytes"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "raw": "#/components/schemas/ENbId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ENbId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "raw": "#/components/schemas/GNbId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GNbId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "raw": "#/components/schemas/N3IwfId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3IwfId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "raw": "#/components/schemas/NgeNbId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NgeNbId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "raw": "#/components/schemas/Nid",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Nid"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "raw": "#/components/schemas/PlmnId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "raw": "#/components/schemas/TngfId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TngfId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "raw": "#/components/schemas/WAgfId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/WAgfId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Guami"
+        },
+        "raw": "#/components/schemas/AmfId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/AmfId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Guami"
+        },
+        "raw": "#/components/schemas/PlmnIdNid",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnIdNid"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/HfcNodeId"
+        },
+        "raw": "#/components/schemas/HfcNId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/HfcNId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/LocationAreaId"
+        },
+        "raw": "#/components/schemas/PlmnId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "raw": "#/components/schemas/Gci",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Gci"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "raw": "#/components/schemas/Gli",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Gli"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "raw": "#/components/schemas/HfcNodeId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/HfcNodeId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "raw": "#/components/schemas/Ipv4Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv4Addr"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "raw": "#/components/schemas/Ipv6Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv6Addr"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "raw": "#/components/schemas/LineType",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/LineType"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "raw": "#/components/schemas/Tai",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Tai"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "raw": "#/components/schemas/TnapId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TnapId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "raw": "#/components/schemas/TransportProtocol",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TransportProtocol"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "raw": "#/components/schemas/TwapId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TwapId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "raw": "#/components/schemas/Uinteger",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Uinteger"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ncgi"
+        },
+        "raw": "#/components/schemas/Nid",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Nid"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ncgi"
+        },
+        "raw": "#/components/schemas/NrCellId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NrCellId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ncgi"
+        },
+        "raw": "#/components/schemas/PlmnId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NrLocation"
+        },
+        "raw": "#/components/schemas/DateTime",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DateTime"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NrLocation"
+        },
+        "raw": "#/components/schemas/GlobalRanNodeId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NrLocation"
+        },
+        "raw": "#/components/schemas/Ncgi",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ncgi"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NrLocation"
+        },
+        "raw": "#/components/schemas/NtnTaiInfo",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NtnTaiInfo"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NrLocation"
+        },
+        "raw": "#/components/schemas/Tai",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Tai"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NtnTaiInfo"
+        },
+        "raw": "#/components/schemas/PlmnIdNid",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnIdNid"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NtnTaiInfo"
+        },
+        "raw": "#/components/schemas/Tac",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Tac"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PcfUeCallbackInfo"
+        },
+        "raw": "#/components/schemas/Uri",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Uri"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnId"
+        },
+        "raw": "#/components/schemas/Mcc",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Mcc"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnId"
+        },
+        "raw": "#/components/schemas/Mnc",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Mnc"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnIdNid"
+        },
+        "raw": "#/components/schemas/Mcc",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Mcc"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnIdNid"
+        },
+        "raw": "#/components/schemas/Mnc",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Mnc"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnIdNid"
+        },
+        "raw": "#/components/schemas/Nid",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Nid"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/RoutingAreaId"
+        },
+        "raw": "#/components/schemas/PlmnId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ServerAddressingInfo"
+        },
+        "raw": "#/components/schemas/Fqdn",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Fqdn"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ServerAddressingInfo"
+        },
+        "raw": "#/components/schemas/Ipv4Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv4Addr"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ServerAddressingInfo"
+        },
+        "raw": "#/components/schemas/Ipv6Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv6Addr"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ServiceAreaId"
+        },
+        "raw": "#/components/schemas/PlmnId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/SmallDataRateStatus"
+        },
+        "raw": "#/components/schemas/DateTime",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DateTime"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Tai"
+        },
+        "raw": "#/components/schemas/Nid",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Nid"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Tai"
+        },
+        "raw": "#/components/schemas/PlmnId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Tai"
+        },
+        "raw": "#/components/schemas/Tac",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Tac"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TnapId"
+        },
+        "raw": "#/components/schemas/Bytes",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Bytes"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TraceData"
+        },
+        "raw": "#/components/schemas/Ipv4Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv4Addr"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TraceData"
+        },
+        "raw": "#/components/schemas/Ipv6Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv6Addr"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TraceData"
+        },
+        "raw": "#/components/schemas/JobType",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/JobType"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TraceData"
+        },
+        "raw": "#/components/schemas/TraceDepth",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TraceDepth"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TraceData"
+        },
+        "raw": "#/components/schemas/Uri",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Uri"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TwapId"
+        },
+        "raw": "#/components/schemas/Bytes",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Bytes"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UeLevelMeasurementsConfiguration"
+        },
+        "raw": "#/components/schemas/DurationSec",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DurationSec"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UeLevelMeasurementsConfiguration"
+        },
+        "raw": "#/components/schemas/JobType",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/JobType"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UeLevelMeasurementsConfiguration"
+        },
+        "raw": "#/components/schemas/MeasurementType",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/MeasurementType"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UserLocation"
+        },
+        "raw": "#/components/schemas/EutraLocation",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/EutraLocation"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UserLocation"
+        },
+        "raw": "#/components/schemas/GeraLocation",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GeraLocation"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UserLocation"
+        },
+        "raw": "#/components/schemas/N3gaLocation",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/N3gaLocation"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UserLocation"
+        },
+        "raw": "#/components/schemas/NrLocation",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NrLocation"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UserLocation"
+        },
+        "raw": "#/components/schemas/UtraLocation",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UtraLocation"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UtraLocation"
+        },
+        "raw": "#/components/schemas/CellGlobalId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/CellGlobalId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UtraLocation"
+        },
+        "raw": "#/components/schemas/DateTime",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DateTime"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UtraLocation"
+        },
+        "raw": "#/components/schemas/LocationAreaId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/LocationAreaId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UtraLocation"
+        },
+        "raw": "#/components/schemas/RoutingAreaId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/RoutingAreaId"
+        },
+        "external": false
+      },
+      {
+        "from": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UtraLocation"
+        },
+        "raw": "#/components/schemas/ServiceAreaId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ServiceAreaId"
+        },
+        "external": false
+      }
+    ],
+    "crossFileReferences": [
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/DdnFailureSubInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/DddTrafficDescriptor",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/DddTrafficDescriptor"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/ServiceName",
+        "to": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/ServiceName"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/TngfInfo",
+        "to": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TngfInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/TwifInfo",
+        "to": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TwifInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29510_Nnrf_NFManagement.yaml#/components/schemas/WAgfInfo",
+        "to": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/WAgfInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29518_Namf_Communication.yaml#/components/schemas/NgRanTargetId",
+        "to": {
+          "file": "standard/TS29518_Namf_Communication.yaml",
+          "pointer": "/components/schemas/NgRanTargetId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29518_Namf_Communication.yaml#/components/schemas/SbiBindingLevel",
+        "to": {
+          "file": "standard/TS29518_Namf_Communication.yaml",
+          "pointer": "/components/schemas/SbiBindingLevel"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/AccessType",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/AccessType"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/ApnRateStatus",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ApnRateStatus"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/BackupAmfInfo",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/BackupAmfInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Dnai",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Dnai"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Dnn",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Dnn"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/GeoSatelliteId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GeoSatelliteId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Gpsi",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Gpsi"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Guami",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Guami"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/NfGroupId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NfGroupId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/NfInstanceId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NfInstanceId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/NfServiceSetId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NfServiceSetId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/NfSetId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/NfSetId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/PcfUeCallbackInfo",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PcfUeCallbackInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/PduSessionId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PduSessionId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Pei",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Pei"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/PlmnIdNid",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PlmnIdNid"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/PresenceState",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/PresenceState"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/RatType",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/RatType"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/RefToBinaryData",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/RefToBinaryData"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/SatelliteBackhaulCategory",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/SatelliteBackhaulCategory"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/SatelliteId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/SatelliteId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/ServerAddressingInfo",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/ServerAddressingInfo"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/SmallDataRateStatus",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/SmallDataRateStatus"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Snssai",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Snssai"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Supi",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Supi"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/SupportedFeatures",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/SupportedFeatures"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/TimeZone",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TimeZone"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/TraceData",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/TraceData"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/UeLevelMeasurementsConfiguration",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UeLevelMeasurementsConfiguration"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Uri",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Uri"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29502_Nsmf_PDUSession.yaml",
+          "pointer": "/components/schemas/SmContextCreateData"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/UserLocation",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/UserLocation"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TngfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Fqdn",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Fqdn"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TngfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv4Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv4Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TngfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv6Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv6Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TwifInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Fqdn",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Fqdn"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TwifInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv4Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv4Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/TwifInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv6Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv6Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/WAgfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Fqdn",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Fqdn"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/WAgfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv4Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv4Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29510_Nnrf_NFManagement.yaml",
+          "pointer": "/components/schemas/WAgfInfo"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Ipv6Addr",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Ipv6Addr"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29518_Namf_Communication.yaml",
+          "pointer": "/components/schemas/NgRanTargetId"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/GlobalRanNodeId",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/GlobalRanNodeId"
+        },
+        "external": true
+      },
+      {
+        "from": {
+          "file": "standard/TS29518_Namf_Communication.yaml",
+          "pointer": "/components/schemas/NgRanTargetId"
+        },
+        "raw": "TS29571_CommonData.yaml#/components/schemas/Tai",
+        "to": {
+          "file": "standard/TS29571_CommonData.yaml",
+          "pointer": "/components/schemas/Tai"
+        },
+        "external": true
+      }
+    ]
+  },
+  "contentIdSlots": [
+    {
+      "jsonProperty": "n1SmMsg",
+      "jsonPointer": "/components/schemas/SmContextCreateData/properties/n1SmMsg/contentId",
+      "ref": "TS29571_CommonData.yaml#/components/schemas/RefToBinaryData",
+      "contentIdRequired": true,
+      "requiredInRootSchema": false,
+      "part": "binaryDataN1SmMessage",
+      "mediaType": "application/vnd.3gpp.5gnas"
+    },
+    {
+      "jsonProperty": "n2SmInfo",
+      "jsonPointer": "/components/schemas/SmContextCreateData/properties/n2SmInfo/contentId",
+      "ref": "TS29571_CommonData.yaml#/components/schemas/RefToBinaryData",
+      "contentIdRequired": true,
+      "requiredInRootSchema": false,
+      "part": "binaryDataN2SmInformation",
+      "mediaType": "application/vnd.3gpp.ngap"
+    },
+    {
+      "jsonProperty": "n2SmInfoExt1",
+      "jsonPointer": "/components/schemas/SmContextCreateData/properties/n2SmInfoExt1/contentId",
+      "ref": "TS29571_CommonData.yaml#/components/schemas/RefToBinaryData",
+      "contentIdRequired": true,
+      "requiredInRootSchema": false,
+      "part": "binaryDataN2SmInformationExt1",
+      "mediaType": "application/vnd.3gpp.ngap"
+    }
+  ],
+  "bundle": {
+    "identity": "urn:connectionagent:openamsm:openapi-3gpp:dc83ccbf5be54dcc7112dd43ba95ea6fa5975550:postsmcontexts-requestbody-jsondata",
+    "sourceTree": "openapi-source/",
+    "lockPath": "source-bundle.lock.json",
+    "handoffPath": "handoff.json",
+    "archiveName": "ca-openapi-3gpp-sr031-dc83ccbf5be5.zip"
+  },
+  "nonGoals": [
+    "Not an Interface Package; exports no Capability or Callable and grants no Tool scope.",
+    "Does not copy the remaining unselected standard YAML files or eagerly resolve references from unselected operations.",
+    "Does not define NAS or NGAP decoder output Schema (SR-026).",
+    "Does not assert consumer-side OAS 3.0 parsing, Compiler Build or Runtime success."
+  ]
+}

@@ -1,0 +1,12 @@
+# Synthetic SR-031 publisher fixture. Not a 3GPP document.
+openapi: 3.0.0
+info:
+  version: '0.0.1-synthetic'
+  title: 'Synthetic Leaf'
+externalDocs:
+  description: synthetic publisher fixture, not a standard
+  url: https://example.invalid/leaf/
+components:
+  schemas:
+    Leaf:
+      type: string

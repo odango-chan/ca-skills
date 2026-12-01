@@ -1,0 +1,84 @@
+# Synthetic SR-031 publisher fixture. Not a 3GPP document.
+# It reproduces only the surface / $ref / multipart shape the publisher must
+# handle: byte-preserved copy, selection-scoped lazy closure, and the three
+# RefToBinaryData Content-ID slots. The audited production snapshot is pinned in
+# contracts/sr-031/openapi-source-bundle-lock.json.
+openapi: 3.0.0
+info:
+  version: '9.9.9'
+  title: 'SyntheticNsmf_PDUSession'
+externalDocs:
+  description: 3GPP TS 99.999 V0.0.1; synthetic publisher fixture, not a standard
+  url: https://example.invalid/29.999/
+paths:
+  /sm-contexts:
+    post:
+      summary:  Create SM Context
+      operationId: PostSmContexts
+      requestBody:
+        description: representation of the SM context to be created
+        required: true
+        content:
+          multipart/related:  # message with binary body part(s)
+            schema:
+              type: object
+              properties: # Request parts
+                jsonData:
+                  $ref: '#/components/schemas/Top'
+                binaryDataN1SmMessage:
+                  type: string
+                  format: binary
+                binaryDataN2SmInformation:
+                  type: string
+                  format: binary
+                binaryDataN2SmInformationExt1:
+                  type: string
+                  format: binary
+            encoding:
+              jsonData:
+                contentType:  application/json
+              binaryDataN1SmMessage:
+                contentType:  application/vnd.3gpp.5gnas
+                headers:
+                  Content-Id:
+                    schema:
+                      type: string
+              binaryDataN2SmInformation:
+                contentType:  application/vnd.3gpp.ngap
+                headers:
+                  Content-Id:
+                    schema:
+                      type: string
+              binaryDataN2SmInformationExt1:
+                contentType:  application/vnd.3gpp.ngap
+                headers:
+                  Content-Id:
+                    schema:
+                      type: string
+  /sm-contexts/{smContextRef}:
+    get:
+      operationId: GetSmContext
+      responses:
+        '200':
+          description: The selected operation is not this one; this dangling
+            reference must never be eagerly resolved by the publisher.
+          content:
+            application/json:
+              schema:
+                $ref: '../shared/unselected-missing.yaml#/components/schemas/NeverUsed'
+components:
+  schemas:
+    Top:
+      description: synthetic selected request root
+      type: object
+      properties:
+        n1SmMsg:
+          $ref: 'TS29571_CommonData.yaml#/components/schemas/RefToBinaryData'
+        n2SmInfo:
+          $ref: 'TS29571_CommonData.yaml#/components/schemas/RefToBinaryData'
+        n2SmInfoExt1:
+          $ref: 'TS29571_CommonData.yaml#/components/schemas/RefToBinaryData'
+        serviceName:
+          $ref: '../shared/nf.yaml#/components/schemas/ServiceName'
+        child:
+          $ref: './sub/child.yaml#/components/schemas/Child'
