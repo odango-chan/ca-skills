@@ -1,0 +1,74 @@
+# Synthetic SR-031 -> Compiler /2 bridge fixture. Not a 3GPP document.
+# Same-directory $refs only (no `../`), matching the real audited 3GPP documents:
+# the Compiler external OAS3 resolver accepts package-relative refs inside the
+# pinned snapshot, and this fixture exists so the Compiler-side bridge gate can
+# run on Linux CI without redistributing 3GPP YAML.
+openapi: 3.0.0
+info:
+  version: '9.9.9'
+  title: 'SyntheticBridge'
+externalDocs:
+  description: 3GPP TS 99.999 V0.0.1; synthetic bridge fixture, not a standard
+  url: https://example.invalid/99.999/
+paths:
+  /sm-contexts:
+    post:
+      operationId: PostSmContexts
+      requestBody:
+        required: true
+        content:
+          multipart/related:
+            schema:
+              type: object
+              properties:
+                jsonData:
+                  $ref: '#/components/schemas/Top'
+                binaryDataN1SmMessage:
+                  type: string
+                  format: binary
+                binaryDataN2SmInformation:
+                  type: string
+                  format: binary
+                binaryDataN2SmInformationExt1:
+                  type: string
+                  format: binary
+            encoding:
+              binaryDataN1SmMessage:
+                contentType: application/vnd.3gpp.5gnas
+                headers:
+                  Content-Id:
+                    schema:
+                      type: string
+              binaryDataN2SmInformation:
+                contentType: application/vnd.3gpp.ngap
+                headers:
+                  Content-Id:
+                    schema:
+                      type: string
+              binaryDataN2SmInformationExt1:
+                contentType: application/vnd.3gpp.ngap
+                headers:
+                  Content-Id:
+                    schema:
+                      type: string
+      responses:
+        '201':
+          description: created
+components:
+  schemas:
+    Top:
+      type: object
+      required:
+        - name
+        - n1SmMsg
+      properties:
+        name:
+          type: string
+        child:
+          $ref: 'TS29571_CommonData.yaml#/components/schemas/Child'
+        n1SmMsg:
+          $ref: 'TS29571_CommonData.yaml#/components/schemas/RefToBinaryData'
+        n2SmInfo:
+          $ref: 'TS29571_CommonData.yaml#/components/schemas/RefToBinaryData'
+        n2SmInfoExt1:
+          $ref: 'TS29571_CommonData.yaml#/components/schemas/RefToBinaryData'

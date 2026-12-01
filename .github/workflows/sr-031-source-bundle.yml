@@ -22,6 +22,9 @@ on:
       - "tests/fixtures/sr-031/**"
       - "tests/test_sr031_source_bundle.py"
       - "tests/test_sr031_schema_only_package.py"
+      - "tests/sr031_compiler_bridge_fixture.py"
+      - "tests/test_sr031_compiler_bridge_fixture.py"
+      - "tests/fixtures/sr-031/compiler-bridge/**"
       - "tests/test_sr031_committed_lock.py"
       - ".github/workflows/sr-031-source-bundle.yml"
   push:
@@ -34,6 +37,9 @@ on:
       - "tests/fixtures/sr-031/**"
       - "tests/test_sr031_source_bundle.py"
       - "tests/test_sr031_schema_only_package.py"
+      - "tests/sr031_compiler_bridge_fixture.py"
+      - "tests/test_sr031_compiler_bridge_fixture.py"
+      - "tests/fixtures/sr-031/compiler-bridge/**"
       - "tests/test_sr031_committed_lock.py"
       - ".github/workflows/sr-031-source-bundle.yml"
   workflow_dispatch:
@@ -77,6 +83,8 @@ jobs:
         run: python -B -m unittest discover -s tests -p 'test_sr031_source_bundle.py' -v
       - name: Interim Schema-only /2 bridge tests
         run: python -B -m unittest discover -s tests -p 'test_sr031_schema_only_package.py' -v
+      - name: Compiler-side bridge fixture tests
+        run: python -B -m unittest discover -s tests -p 'test_sr031_compiler_bridge_fixture.py' -v
       - name: Committed Source Lock and handoff audit
         run: |
           set -euo pipefail

@@ -1,0 +1,24 @@
+# Synthetic SR-031 -> Compiler /2 bridge fixture. Not a 3GPP document.
+# Same-directory $ref only, matching the real audited 3GPP documents.
+openapi: 3.0.0
+info:
+  version: '9.9.9'
+  title: 'SyntheticBridgeCommon'
+externalDocs:
+  description: 3GPP TS 99.998 V0.0.1; synthetic bridge fixture, not a standard
+  url: https://example.invalid/99.998/
+paths: {}
+components:
+  schemas:
+    RefToBinaryData:
+      type: object
+      required:
+        - contentId
+      properties:
+        contentId:
+          type: string
+    Child:
+      type: object
+      properties:
+        id:
+          type: string
