@@ -23,6 +23,32 @@ consumption surface, byte-for-byte, with a Source Lock outside the YAML tree:
 It is **not** an Interface Package: it exports no Capability / Callable, grants
 no Tool scope, and does not define NAS/NGAP decoder output Schema (SR-026).
 
+## 1.1 Interim Compiler `/2` bridge (Schema-only Interface Package)
+
+Until SR-031 freezes an external Source Bundle dependency *kind*, the frozen
+Compiler `/2` contract offers one interim consumption path: a **Schema-only
+Interface Package** derived from the built bundle.
+
+- `python -B scripts/sr031_schema_only_package.py --bundle <built bundle> --out <dir>`
+  emits `connectionagent.io/interface-package/2` with
+  `publisher.kind = 3gpp-common` and exactly one `schema` export:
+  `dialect: openapi-3.0`, `path: openapi-source/standard/TS29502_Nsmf_PDUSession.yaml`,
+  `pointer: #/components/schemas/SmContextCreateData`.
+- Every audited YAML document is declared in `files[]` and copied byte-for-byte;
+  no digest/checksum/signature/trust field exists anywhere; the YAML is never
+  loaded/dumped/normalized.
+- The bridge validates against a byte-identical pinned copy of the Compiler `/2`
+  schema (`contracts/sr-031/interface-package-2.schema.json`, blob `f3ae1fd…`)
+  and is exercised by `tests/test_sr031_schema_only_package.py` plus the
+  Compiler-side `TestRealSR031SchemaOnlyPackage` gate (real 3GPP bytes stay
+  local; synthetic fixtures in CI).
+- `--require-release-ready` stays blocked while the Source Lock status is
+  `PROPOSED_PENDING_SOURCE_SIGN_OFF`.
+
+**Boundary:** the bridge is an interim consumer shape, not a frozen SR-031 wire
+format and not product acceptance. A package produced by it is consumable, not
+qualified; it does not change AC-031 or any Compiler AC.
+
 ## 2. Machine artifacts in this repository
 
 | Path | Purpose |

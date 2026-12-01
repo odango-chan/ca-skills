@@ -15,9 +15,13 @@ on:
       - "contracts/sr-031/**"
       - "docs/releases/sr-031-openapi-source-bundle.md"
       - "scripts/sr031_bundle.py"
+      - "scripts/sr031_schema_only_package.py"
       - "scripts/verify_sr031_source_bundle.py"
+      - "contracts/sr-031/interface-package-2.schema.json"
+      - "contracts/sr-031/interface-package-2.SOURCE.md"
       - "tests/fixtures/sr-031/**"
       - "tests/test_sr031_source_bundle.py"
+      - "tests/test_sr031_schema_only_package.py"
       - "tests/test_sr031_committed_lock.py"
       - ".github/workflows/sr-031-source-bundle.yml"
   push:
@@ -25,9 +29,11 @@ on:
     paths:
       - "contracts/sr-031/**"
       - "scripts/sr031_bundle.py"
+      - "scripts/sr031_schema_only_package.py"
       - "scripts/verify_sr031_source_bundle.py"
       - "tests/fixtures/sr-031/**"
       - "tests/test_sr031_source_bundle.py"
+      - "tests/test_sr031_schema_only_package.py"
       - "tests/test_sr031_committed_lock.py"
       - ".github/workflows/sr-031-source-bundle.yml"
   workflow_dispatch:
@@ -69,6 +75,8 @@ jobs:
           PY
       - name: Synthetic fixture publisher positive and negative tests
         run: python -B -m unittest discover -s tests -p 'test_sr031_source_bundle.py' -v
+      - name: Interim Schema-only /2 bridge tests
+        run: python -B -m unittest discover -s tests -p 'test_sr031_schema_only_package.py' -v
       - name: Committed Source Lock and handoff audit
         run: |
           set -euo pipefail
