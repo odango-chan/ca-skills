@@ -10,6 +10,7 @@ Audited production-snapshot evidence lives in
 """
 from __future__ import annotations
 
+import copy
 import json
 import shutil
 import sys
@@ -415,6 +416,31 @@ components:
             self.assertEqual(caught.exception.code, "RELEASE_GATE_BLOCKED")
             blockers = " ".join(caught.exception.detail["blockers"])
             self.assertIn("SOURCE_SNAPSHOT_SIGN_OFF_PENDING", blockers)
+
+    def test_release_gate_passes_when_sign_off_and_ready_lock_and_bundle_are_present(self):
+        """The gate must stay fail-closed *and* reachable.
+
+        A release gate that can never pass is not a gate: once the OpenAMSM owner
+        has signed the snapshot, the lock is ``RELEASE_READY`` and the audited
+        bundle is supplied, ``release_gate`` must return ``RELEASE_GATE_PASS``.
+        This test does not release anything and does not touch the committed lock.
+        """
+        signed = copy.deepcopy(self.lock)
+        signed["status"] = "RELEASE_READY"
+        signed["signOff"].update(
+            {
+                "status": "SIGNED_OFF",
+                "signedBy": "synthetic-owner",
+                "signedAt": "2026-12-02T00:00:00Z",
+                "evidenceRef": "synthetic-sign-off",
+            }
+        )
+        with tempfile.TemporaryDirectory(prefix="sr031-bundle-") as tmp:
+            out = Path(tmp) / "bundle"
+            bundle.build_bundle(self.snapshot.root, signed, out)
+            result = bundle.release_gate(signed, out)
+        self.assertEqual(result["status"], "RELEASE_GATE_PASS")
+        self.assertEqual(result["bundleIdentity"], signed["bundle"]["identity"])
 
 
 if __name__ == "__main__":
