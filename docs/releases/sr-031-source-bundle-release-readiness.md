@@ -40,6 +40,7 @@
   1. secret `CA_OPENAMSM_READ_TOKEN` 可用（获取 pinned `env-openamsm@dc83ccbf` 做 audited byte-compare）；
   2. `verify_sr031_source_bundle.py --release` 通过（源锁 `RELEASE_READY`，即 Owner 已签认）；
   3. 仓库变量 `SR031_RELEASE_APPROVED = "true"`（显式发布 + 3GPP YAML 再分发授权，由总控设置）；
+- release gate 步骤在私有源可用时把已构建、已 byte-compare 的 `dist/ca-openapi-3gpp-sr031` 与 pinned source root 一并传给 `--release`（否则 `BUNDLE_ARTIFACT_NOT_PROVIDED` 恒成立，gate 永不可通过——见 §2.2）；
 - 资产级 `SHA256SUMS` 仅覆盖 archive；bundle 内仍无 per-file digest。
 
 **授权时需要设置的运营项（当前均未设置）**：
@@ -55,6 +56,26 @@
 |---|---|
 | `workflow_dispatch` dry_run=true / confirm_release=false | success（结构 gate 通过，私有源 NOT_RUN，未发布）— run 46641804812 |
 | `workflow_dispatch` dry_run=false / confirm_release=true（模拟授权尝试） | **failure，按设计拒绝**：`##[error]refusing to publish: audited OpenAMSM source is NOT available (CA_OPENAMSM_READ_TOKEN missing)` — run 46641870878 |
+
+### 2.2 发布后验证（Gate E 补齐；尚未执行）
+
+2026-12-02 Gate E 审计发现：原 release gate 步骤从未向 `--release` 传入已构建 bundle，
+`BUNDLE_ARTIFACT_NOT_PROVIDED` 恒成立，流水线在 Owner 签认 / token / 授权变量全部到位后
+**仍然无法发布**；同时缺少发布后验证。已在本分支最小整改：
+
+| 项 | 整改前 | 整改后 |
+|---|---|---|
+| release gate 可达性 | `--release` 永不通过（恒含 `BUNDLE_ARTIFACT_NOT_PROVIDED`） | 私有源可用时传入 `--verify-bundle dist/ca-openapi-3gpp-sr031 --source-root .openamsm/...`，只剩三项外部输入可阻塞 |
+| release 资产 | `dist/*` 会把构建目录当资产上传（`gh release create` 不接受目录） | 只上传 `dist/*.zip` 与 `dist/SHA256SUMS` |
+| 发布后验证 | 无 | 新增 `Verify the published release assets`：下载已发布资产、`sha256sum -c SHA256SUMS`、与本地确定性 archive 逐字节 `cmp`、资产数必须为 2 |
+| main push 触发覆盖 | `docs/releases/sr-031-*.md` 仅在 PR 触发中 | push 触发同样包含该路径 |
+
+整改**不放松任何门禁**：仍要求 `CA_OPENAMSM_READ_TOKEN`、源锁 `RELEASE_READY`、
+`SR031_RELEASE_APPROVED=true` 同时成立；dry-run 仍不发布；结构回归由
+`tests/test_sr031_release_workflow.py` 与新 release-gate 正例断言保护。
+
+**发布后验证状态：NOT_RUN**（尚未有正式 Release）。该步骤只有真实发布时才会执行；
+在发布前不得把它写成 PASS。
 
 ## 3. 复现命令（在持有私有 OpenAMSM checkout 的机器上）
 

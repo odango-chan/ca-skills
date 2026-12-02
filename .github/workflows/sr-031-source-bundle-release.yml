@@ -117,11 +117,24 @@ jobs:
 
       - name: Release gate (must pass before any publication)
         id: release_gate
+        env:
+          SOURCE_AVAILABLE: ${{ steps.source.outputs.available }}
         shell: bash
         run: |
           set -euo pipefail
+          # The audited build produced dist/ca-openapi-3gpp-sr031. The release
+          # gate refuses with BUNDLE_ARTIFACT_NOT_PROVIDED unless that artifact is
+          # supplied, so it can only ever become satisfiable when the private
+          # source was fetched and the bundle was built and byte-compared above.
+          gate_args=()
+          if [[ "${SOURCE_AVAILABLE:-false}" == "true" ]]; then
+            gate_args+=(
+              --verify-bundle dist/ca-openapi-3gpp-sr031
+              --source-root ".openamsm/${OPENAMSM_SOURCE_ROOT}"
+            )
+          fi
           set +e
-          python -B scripts/verify_sr031_source_bundle.py --release > sr031-release.log 2>&1
+          python -B scripts/verify_sr031_source_bundle.py --release "${gate_args[@]}" > sr031-release.log 2>&1
           status=$?
           set -e
           cat sr031-release.log
@@ -191,6 +204,36 @@ jobs:
             echo "::error::unreachable: publication gates did not pass"
             exit 1
           fi
-          gh release create "${TAG}" dist/* \
+          # Upload only the deterministic archive and its asset-level checksum;
+          # the built bundle directory is not a release asset.
+          gh release create "${TAG}" dist/*.zip dist/SHA256SUMS \
             --title "SR-031 OpenAPI Source Bundle ${TAG}" \
             --notes "SR-031 byte-identical OpenAPI 3.0 Source Bundle. Assets: deterministic archive + asset-level SHA256SUMS. Source Lock status RELEASE_READY; OpenAMSM source snapshot signed off. This release redistributes the original 3GPP YAML per the approved redistribution decision. It is not Compiler/Runtime product acceptance."
+
+      # Post-publication verification (Gate E). Runs only after a Release was
+      # actually created and fails closed: the published assets are downloaded
+      # again, the asset-level SHA256SUMS must verify, and the published archive
+      # must be byte-identical to the deterministically built one. Nothing here
+      # authorizes a release; it only proves the published bytes are the audited
+      # bytes. A green run is still not Compiler / Runtime product acceptance.
+      - name: Verify the published release assets
+        if: ${{ (inputs.confirm_release == true && inputs.dry_run != true) || github.event_name == 'push' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.identity.outputs.tag }}
+        run: |
+          set -euo pipefail
+          rm -rf verify && mkdir -p verify
+          gh release download "${TAG}" --dir verify
+          asset_count=$(find verify -maxdepth 1 -type f | wc -l)
+          if [[ "${asset_count}" -ne 2 ]]; then
+            echo "::error::published release must carry exactly the archive and SHA256SUMS, found ${asset_count} file(s)"
+            ls -l verify
+            exit 1
+          fi
+          (cd verify && sha256sum -c SHA256SUMS)
+          local_zip=(dist/*.zip)
+          published_zip=(verify/*.zip)
+          cmp "${published_zip[0]}" "${local_zip[0]}"
+          echo "SR031_RELEASE_ASSETS_VERIFIED: published archive is byte-identical to the audited build"

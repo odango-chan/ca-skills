@@ -13,3 +13,4 @@ verify:
 	python3 -B -m unittest discover -s tests -p 'test_sr031_schema_only_package.py'
 	python3 -B -m unittest discover -s tests -p 'test_sr031_compiler_bridge_fixture.py'
 	python3 -B -m unittest discover -s tests -p 'test_sr031_committed_lock.py'
+	python3 -B -m unittest discover -s tests -p 'test_sr031_release_workflow.py'

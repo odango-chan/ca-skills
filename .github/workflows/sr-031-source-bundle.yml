@@ -26,11 +26,14 @@ on:
       - "tests/test_sr031_compiler_bridge_fixture.py"
       - "tests/fixtures/sr-031/compiler-bridge/**"
       - "tests/test_sr031_committed_lock.py"
+      - "tests/test_sr031_release_workflow.py"
       - ".github/workflows/sr-031-source-bundle.yml"
+      - ".github/workflows/sr-031-source-bundle-release.yml"
   push:
     branches: [main]
     paths:
       - "contracts/sr-031/**"
+      - "docs/releases/sr-031-*.md"
       - "scripts/sr031_bundle.py"
       - "scripts/sr031_schema_only_package.py"
       - "scripts/verify_sr031_source_bundle.py"
@@ -41,7 +44,9 @@ on:
       - "tests/test_sr031_compiler_bridge_fixture.py"
       - "tests/fixtures/sr-031/compiler-bridge/**"
       - "tests/test_sr031_committed_lock.py"
+      - "tests/test_sr031_release_workflow.py"
       - ".github/workflows/sr-031-source-bundle.yml"
+      - ".github/workflows/sr-031-source-bundle-release.yml"
   workflow_dispatch:
 
 permissions:
@@ -89,6 +94,8 @@ jobs:
         run: |
           set -euo pipefail
           python -B -m unittest discover -s tests -p 'test_sr031_committed_lock.py' -v
+      - name: Guarded release workflow shape
+        run: python -B -m unittest discover -s tests -p 'test_sr031_release_workflow.py' -v
       - name: Assert the release gate stays fail-closed
         run: |
           set -euo pipefail
