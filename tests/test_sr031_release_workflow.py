@@ -16,6 +16,10 @@ performs a publication, and no test relaxes a gate.
 """
 from __future__ import annotations
 
+import os
+import shutil
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -104,6 +108,51 @@ class ReleaseGateReachabilityTest(unittest.TestCase):
         )
         self.assertIn("dist/*.zip", run)
         self.assertIn("dist/SHA256SUMS", run)
+        self.assertIn("--verify-tag", run)
+
+    def test_publication_checks_tag_identity_before_external_gates(self) -> None:
+        identity = step_named(self.steps, "Verify the release tag identity")
+        publish = step_named(self.steps, "Publish the GitHub Release")
+        self.assertEqual(identity["if"], publish["if"])
+        self.assertLess(self.steps.index(identity), self.steps.index(publish))
+        bash = "bash"
+        if os.name == "nt":
+            bash = str(Path(shutil.which("git")).resolve().parents[1] / "bin" / "bash.exe")
+        with tempfile.TemporaryDirectory() as tmp:
+            def git(*args: str) -> str:
+                return subprocess.check_output(
+                    ["git", "-C", tmp, *args], text=True, stderr=subprocess.STDOUT
+                ).strip()
+
+            git("init", "-q")
+            git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.test",
+                "-c", "commit.gpgsign=false", "commit", "--allow-empty", "-qm", "First")
+            git("update-ref", "refs/tags/sr-031-stale", "HEAD")
+            git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.test",
+                "-c", "commit.gpgsign=false", "commit", "--allow-empty", "-qm", "Second")
+            git("update-ref", "refs/tags/sr-031-fixture", "HEAD")
+            git("update-ref", "refs/tags/sr-031-dry-run", "HEAD")
+
+            for ref, tag, expected in (
+                ("refs/heads/main", "sr-031-dry-run", "formal SR-031 tag ref"),
+                ("refs/tags/sr-031-dry-run", "sr-031-dry-run", "formal SR-031 tag ref"),
+                ("refs/tags/sr-031-missing", "sr-031-missing", "point to the checkout commit"),
+                ("refs/tags/sr-031-stale", "sr-031-stale", "point to the checkout commit"),
+                ("refs/tags/sr-031-fixture", "sr-031-other", "does not match"),
+                ("refs/tags/sr-031-fixture", "sr-031-fixture", None),
+            ):
+                with self.subTest(ref=ref, tag=tag):
+                    result = subprocess.run(
+                        [bash, "-c", identity["run"]],
+                        cwd=tmp,
+                        env={**os.environ, "GITHUB_REF": ref, "TAG": tag,
+                             "SOURCE_AVAILABLE": "true", "RELEASE_READY": "true", "APPROVED": "true"},
+                        text=True,
+                        capture_output=True,
+                    )
+                    self.assertEqual(result.returncode, 1 if expected else 0, result.stderr)
+                    if expected:
+                        self.assertIn(expected, result.stdout)
 
     def test_workflow_never_creates_a_tag(self) -> None:
         text = RELEASE_WORKFLOW.read_text(encoding="utf-8")

@@ -34,7 +34,7 @@
 
 `.github/workflows/sr-031-source-bundle-release.yml`：
 
-- 触发：`sr-031-*` tag push 或 `workflow_dispatch`（`dry_run` 默认 true、`confirm_release` 默认 false）；工作流本身不创建 tag；
+- 触发：`sr-031-*` tag push 或 `workflow_dispatch`（`dry_run` 默认 true、`confirm_release` 默认 false）。正式发布要求已有正式 Tag，Tag 必须指向实际 checkout 的提交。
 - 恒跑结构 gate（无需私有源）；私有源不可用时 audited byte-compare / bundle 构建明确 **NOT_RUN**；
 - 发布前必须同时满足三项守卫：
   1. secret `CA_OPENAMSM_READ_TOKEN` 可用（获取 pinned `env-openamsm@dc83ccbf` 做 audited byte-compare）；
@@ -77,7 +77,7 @@
 **发布后验证状态：NOT_RUN**（尚未有正式 Release）。该步骤只有真实发布时才会执行；
 在发布前不得把它写成 PASS。
 
-发布身份仍待整改。分支手动运行在 `dry_run=false`、`confirm_release=true` 且三个发布门禁均通过时，会把 `sr-031-dry-run` 传给 `gh release create`。当前命令未使用 `--verify-tag`，GitHub CLI 可能自动创建该 Tag。正式发布前应限制发布路径到正式 Tag ref，并要求远端 Tag 已存在。Source Lock 当前仍为 `PROPOSED_PENDING_SOURCE_SIGN_OFF`，签认为 `PENDING_EXTERNAL`。
+发布身份守卫会拒绝分支上的正式发布请求以及 `sr-031-dry-run` Tag；发布命令使用 `--verify-tag` 要求远端 Tag 已存在。Source Lock 当前仍为 `PROPOSED_PENDING_SOURCE_SIGN_OFF`，签认为 `PENDING_EXTERNAL`。
 
 ## 3. 复现命令（在持有私有 OpenAMSM checkout 的机器上）
 
