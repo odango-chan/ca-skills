@@ -633,6 +633,18 @@ def resolve_sign_off(sign_off: dict[str, Any] | None = None) -> tuple[str, dict[
             )
     return LOCK_STATUS_BY_SIGN_OFF[status], block
 
+SIGN_OFF_FIELDS = ("status", "signOff")
+
+
+def snapshot_projection(lock: dict[str, Any]) -> dict[str, Any]:
+    """Return the snapshot-derived part of a lock.
+
+    ``status`` and ``signOff`` cannot be derived from the source tree, so the audited
+    comparisons exclude them and report sign-off separately as externally asserted. Every
+    other field must still be reproduced exactly from the pinned snapshot.
+    """
+    return {key: value for key, value in lock.items() if key not in SIGN_OFF_FIELDS}
+
 def build_source_lock(
     source_root: str | Path,
     seed: dict[str, Any] | None = None,
@@ -1022,6 +1034,8 @@ def archive_bundle(bundle_dir: str | Path, archive_path: str | Path) -> Path:
 # Release gate
 # ---------------------------------------------------------------------------
 
+RELEASE_AUTHORIZATION_ENV = "SR031_RELEASE_AUTHORIZED"
+
 def release_gate(lock: dict[str, Any], bundle_dir: str | Path | None = None) -> dict[str, Any]:
     """Fail-closed release authorization gate.
 
@@ -1036,6 +1050,12 @@ def release_gate(lock: dict[str, Any], bundle_dir: str | Path | None = None) -> 
         blockers.append("SOURCE_SNAPSHOT_SIGN_OFF_EVIDENCE_MISSING")
     if lock.get("status") != "RELEASE_READY":
         blockers.append("LOCK_STATUS_NOT_RELEASE_READY: " + str(lock.get("status")))
+    if os.environ.get(RELEASE_AUTHORIZATION_ENV) != "1":
+        blockers.append(
+            "RELEASE_AUTHORIZATION_MISSING: set "
+            + RELEASE_AUTHORIZATION_ENV
+            + "=1 only after the owner authorises this specific release"
+        )
     if bundle_dir is None:
         blockers.append("BUNDLE_ARTIFACT_NOT_PROVIDED: run build from the signed OpenAMSM snapshot first")
     else:
@@ -1057,8 +1077,8 @@ def release_gate(lock: dict[str, Any], bundle_dir: str | Path | None = None) -> 
 
 def verify_source_lock(source_root: str | Path, lock: dict[str, Any]) -> dict[str, Any]:
     """Rebuild the lock from an audited checkout and require equality."""
-    rebuilt = build_source_lock(source_root, sign_off=lock.get("signOff"))
-    if rebuilt != lock:
+    rebuilt = build_source_lock(source_root)
+    if snapshot_projection(rebuilt) != snapshot_projection(lock):
         raise BundleError(
             "LOCK_DRIFT",
             "committed Source Lock differs from the lock rebuilt from the audited OpenAMSM snapshot",
@@ -1069,4 +1089,6 @@ def verify_source_lock(source_root: str | Path, lock: dict[str, Any]) -> dict[st
         "files": len(rebuilt["files"]),
         "closureComponentCount": rebuilt["closure"]["componentCount"],
         "contentIdSlots": len(rebuilt["contentIdSlots"]),
+        "signOff": "EXTERNALLY_ASSERTED_UNVERIFIED",
+        "declaredSignOffStatus": (lock.get("signOff") or {}).get("status"),
     }

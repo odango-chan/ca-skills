@@ -68,37 +68,57 @@ class SignedLockRoundTripTests(unittest.TestCase):
 
     ROOT = os.environ.get("CA_OPENAMSM_SOURCE_ROOT")
 
-    @unittest.skipUnless(ROOT, "requires CA_OPENAMSM_SOURCE_ROOT for the audited snapshot")
-    def test_rebuild_reproduces_a_signed_lock_and_gate_passes(self):
-        signed = {
-            "status": "SIGNED_OFF",
-            "signedBy": "reviewer",
-            "signedAt": "2026-12-02T00:00:00Z",
-            "evidenceRef": "urn:example:evidence",
-        }
-        lock = bundle.build_source_lock(self.ROOT, sign_off=signed)
-        self.assertEqual(lock["status"], "RELEASE_READY")
-        # The defect: this equality used to be impossible for a signed lock.
-        rebuilt = bundle.build_source_lock(self.ROOT, sign_off=lock["signOff"])
-        self.assertEqual(rebuilt, lock)
-        result = bundle.verify_source_lock(self.ROOT, lock)
-        self.assertEqual(result["status"], "PASS")
+    SIGNED = {
+        "status": "SIGNED_OFF",
+        "signedBy": "reviewer",
+        "signedAt": "2026-12-02T00:00:00Z",
+        "evidenceRef": "urn:example:evidence",
+    }
 
     @unittest.skipUnless(ROOT, "requires CA_OPENAMSM_SOURCE_ROOT for the audited snapshot")
-    def test_tampered_signed_lock_still_drifts(self):
-        signed = {
-            "status": "SIGNED_OFF",
-            "signedBy": "reviewer",
-            "signedAt": "2026-12-02T00:00:00Z",
-            "evidenceRef": "urn:example:evidence",
-        }
-        lock = bundle.build_source_lock(self.ROOT, sign_off=signed)
+    def test_signed_lock_no_longer_drifts_and_sign_off_is_asserted(self):
+        lock = bundle.build_source_lock(self.ROOT, sign_off=self.SIGNED)
+        self.assertEqual(lock["status"], "RELEASE_READY")
+        result = bundle.verify_source_lock(self.ROOT, lock)
+        self.assertEqual(result["status"], "PASS")
+        # Sign-off cannot be derived from the source tree, so it is never reported as verified.
+        self.assertEqual(result["signOff"], "EXTERNALLY_ASSERTED_UNVERIFIED")
+        self.assertEqual(result["declaredSignOffStatus"], "SIGNED_OFF")
+
+    @unittest.skipUnless(ROOT, "requires CA_OPENAMSM_SOURCE_ROOT for the audited snapshot")
+    def test_snapshot_fields_still_drift_for_a_signed_lock(self):
+        lock = bundle.build_source_lock(self.ROOT, sign_off=self.SIGNED)
         tampered = dict(lock)
         tampered["closure"] = dict(lock["closure"], componentCount=1)
         with self.assertRaises(bundle.BundleError) as caught:
             bundle.verify_source_lock(self.ROOT, tampered)
         self.assertEqual(caught.exception.code, "LOCK_DRIFT")
 
+    def test_release_stays_blocked_without_out_of_band_authorization(self):
+        # A hand-forged SIGNED_OFF block must never be sufficient on its own.
+        forged = {
+            "apiVersion": "1",
+            "kind": "OpenAPISourceBundleLock",
+            "status": "RELEASE_READY",
+            "source": {},
+            "signOff": {
+                "status": "SIGNED_OFF",
+                "signedBy": "anyone",
+                "signedAt": "2026-12-02T00:00:00Z",
+                "evidenceRef": "urn:anything",
+            },
+            "selection": {},
+            "files": [],
+            "closure": {},
+            "contentIdSlots": [],
+            "bundle": {},
+        }
+        os.environ.pop(bundle.RELEASE_AUTHORIZATION_ENV, None)
+        with self.assertRaises(bundle.BundleError) as caught:
+            bundle.release_gate(forged)
+        blockers = caught.exception.detail["blockers"] if hasattr(caught.exception, "detail") else []
+        joined = " ".join(blockers) if isinstance(blockers, list) else str(blockers)
+        self.assertIn("RELEASE_AUTHORIZATION_MISSING", joined)
 
 if __name__ == "__main__":
     unittest.main()

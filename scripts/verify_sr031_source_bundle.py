@@ -162,13 +162,19 @@ def handoff_gate(lock: dict) -> dict:
 
 def audited_gate(source_root: Path, lock: dict) -> dict:
     """Rebuild from the pinned OpenAMSM checkout and prove byte identity."""
-    rebuilt = bundle.build_source_lock(source_root, sign_off=lock.get("signOff"))
-    if rebuilt != lock:
+    rebuilt = bundle.build_source_lock(source_root)
+    if bundle.snapshot_projection(rebuilt) != bundle.snapshot_projection(lock):
         raise bundle.BundleError(
             "LOCK_DRIFT",
             "committed Source Lock differs from the lock rebuilt from the audited OpenAMSM checkout",
         )
-    result: dict = {"status": "PASS", "lockRebuild": "PASS", "sourceCommit": rebuilt["source"]["commit"]}
+    result: dict = {
+        "status": "PASS",
+        "lockRebuild": "PASS",
+        "sourceCommit": rebuilt["source"]["commit"],
+        "signOff": "EXTERNALLY_ASSERTED_UNVERIFIED",
+        "declaredSignOffStatus": (lock.get("signOff") or {}).get("status"),
+    }
     with tempfile.TemporaryDirectory(prefix="sr031-bundle-") as first, tempfile.TemporaryDirectory(
         prefix="sr031-bundle-rebuild-"
     ) as second:
