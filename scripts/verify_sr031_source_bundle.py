@@ -162,7 +162,7 @@ def handoff_gate(lock: dict) -> dict:
 
 def audited_gate(source_root: Path, lock: dict) -> dict:
     """Rebuild from the pinned OpenAMSM checkout and prove byte identity."""
-    rebuilt = bundle.build_source_lock(source_root)
+    rebuilt = bundle.build_source_lock(source_root, sign_off=lock.get("signOff"))
     if rebuilt != lock:
         raise bundle.BundleError(
             "LOCK_DRIFT",
