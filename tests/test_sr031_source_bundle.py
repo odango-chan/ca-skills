@@ -439,13 +439,14 @@ components:
         with tempfile.TemporaryDirectory(prefix="sr031-bundle-") as tmp:
             out = Path(tmp) / "bundle"
             bundle.build_bundle(self.snapshot.root, signed, out)
-            # Release now also requires the out-of-band authorisation a CI job must hold; the
-        # signed lock and verified bundle alone are no longer sufficient by design.
-        os.environ[bundle.RELEASE_AUTHORIZATION_ENV] = "1"
-        try:
-            result = bundle.release_gate(signed, out)
-        finally:
-            os.environ.pop(bundle.RELEASE_AUTHORIZATION_ENV, None)
+            # Release now also requires the out-of-band authorisation a CI job must hold;
+            # the signed lock and verified bundle alone are no longer sufficient by design.
+            # Keep this INSIDE the tempdir scope: the bundle must still exist when gated.
+            os.environ[bundle.RELEASE_AUTHORIZATION_ENV] = "1"
+            try:
+                result = bundle.release_gate(signed, out)
+            finally:
+                os.environ.pop(bundle.RELEASE_AUTHORIZATION_ENV, None)
         self.assertEqual(result["status"], "RELEASE_GATE_PASS")
         self.assertEqual(result["bundleIdentity"], signed["bundle"]["identity"])
 
