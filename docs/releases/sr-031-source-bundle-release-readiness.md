@@ -65,7 +65,7 @@
 
 | 项 | 整改前 | 整改后 |
 |---|---|---|
-| release gate 可达性 | `--release` 永不通过（恒含 `BUNDLE_ARTIFACT_NOT_PROVIDED`） | 私有源可用时传入 `--verify-bundle dist/ca-openapi-3gpp-sr031 --source-root .openamsm/...`，只剩三项外部输入可阻塞 |
+| release gate 可达性 | `--release` 永不通过（恒含 `BUNDLE_ARTIFACT_NOT_PROVIDED`） | 私有源可用时传入 `--verify-bundle dist/ca-openapi-3gpp-sr031 --source-root .openamsm/...`，仍须满足签认、私有源访问和发布授权 |
 | release 资产 | `dist/*` 会把构建目录当资产上传（`gh release create` 不接受目录） | 只上传 `dist/*.zip` 与 `dist/SHA256SUMS` |
 | 发布后验证 | 无 | 新增 `Verify the published release assets`：下载已发布资产、`sha256sum -c SHA256SUMS`、与本地确定性 archive 逐字节 `cmp`、资产数必须为 2 |
 | main push 触发覆盖 | `docs/releases/sr-031-*.md` 仅在 PR 触发中 | push 触发同样包含该路径 |
@@ -76,6 +76,8 @@
 
 **发布后验证状态：NOT_RUN**（尚未有正式 Release）。该步骤只有真实发布时才会执行；
 在发布前不得把它写成 PASS。
+
+发布身份仍待整改。分支手动运行在 `dry_run=false`、`confirm_release=true` 且三个发布门禁均通过时，会把 `sr-031-dry-run` 传给 `gh release create`。当前命令未使用 `--verify-tag`，GitHub CLI 可能自动创建该 Tag。正式发布前应限制发布路径到正式 Tag ref，并要求远端 Tag 已存在。Source Lock 当前仍为 `PROPOSED_PENDING_SOURCE_SIGN_OFF`，签认为 `PENDING_EXTERNAL`。
 
 ## 3. 复现命令（在持有私有 OpenAMSM checkout 的机器上）
 
