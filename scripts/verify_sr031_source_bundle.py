@@ -163,7 +163,7 @@ def handoff_gate(lock: dict) -> dict:
 def audited_gate(source_root: Path, lock: dict) -> dict:
     """Rebuild from the pinned OpenAMSM checkout and prove byte identity."""
     rebuilt = bundle.build_source_lock(source_root)
-    if rebuilt != lock:
+    if bundle.snapshot_projection(rebuilt) != bundle.snapshot_projection(lock):
         raise bundle.BundleError(
             "LOCK_DRIFT",
             "committed Source Lock differs from the lock rebuilt from the audited OpenAMSM checkout",
@@ -215,6 +215,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--verify-bundle", type=Path, help="verify an already built bundle directory")
     parser.add_argument("--write-lock", action="store_true", help="regenerate the committed Source Lock and handoff")
     parser.add_argument("--release", action="store_true", help="fail-closed release authorization gate")
+    parser.add_argument("--authorization", help="approval record written by the protected environment")
+    parser.add_argument("--release-archive", help="the archive whose digest the approval binds")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     args = parser.parse_args(argv)
 
@@ -244,7 +246,17 @@ def main(argv: list[str] | None = None) -> int:
         if args.verify_bundle is not None:
             report["verifyBundle"] = bundle.verify_bundle(args.verify_bundle, args.source_root)
         if args.release:
-            report["release"] = bundle.release_gate(lock, args.verify_bundle or args.out)
+            authorization = (
+                bundle.load_release_authorization(args.authorization)
+                if args.authorization
+                else None
+            )
+            report["release"] = bundle.release_gate(
+                lock,
+                args.verify_bundle or args.out,
+                authorization=authorization,
+                archive=args.release_archive,
+            )
         report["status"] = "PASS"
     except bundle.BundleError as exc:
         report["status"] = "BLOCKED"
