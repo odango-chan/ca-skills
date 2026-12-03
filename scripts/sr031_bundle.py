@@ -595,6 +595,19 @@ def _load_audited_file(store: DocumentStore, relative: str, expected: dict[str, 
     return data, identity
 
 
+SIGN_OFF_FIELDS = ("status", "signOff")
+
+
+def snapshot_projection(lock: dict[str, Any]) -> dict[str, Any]:
+    """Return the snapshot-derived part of a lock.
+
+    ``status`` and ``signOff`` cannot be derived from the source tree, so the audited comparisons
+    exclude them and report sign-off separately as an externally asserted claim. Every other field
+    must still be reproduced exactly, which is what stops the lock status being a constant that a
+    signed lock could never match.
+    """
+    return {key: value for key, value in lock.items() if key not in SIGN_OFF_FIELDS}
+
 def build_source_lock(source_root: str | Path, seed: dict[str, Any] | None = None) -> dict[str, Any]:
     """Build (or rebuild) the SR-031 Source Lock from an audited snapshot checkout.
 
@@ -986,11 +999,168 @@ def archive_bundle(bundle_dir: str | Path, archive_path: str | Path) -> Path:
 # Release gate
 # ---------------------------------------------------------------------------
 
-def release_gate(lock: dict[str, Any], bundle_dir: str | Path | None = None) -> dict[str, Any]:
-    """Fail-closed release authorization gate.
+# An SR-031 Source Lock carries no `package` block - it identifies itself by `source.commit` and
+# `bundle.identity` - so package identity is only required when the lock actually declares one.
+AUTHORIZATION_FIELDS = (
+    "sourceCommit",
+    "bundleIdentity",
+    "archiveSha256",
+    "approvedBy",
+    "triggeredBy",
+    "recordedAt",
+    "authorizationRef",
+)
+AUTHORIZATION_PACKAGE_FIELDS = ("packageId", "version")
 
-    Until the OpenAMSM owner signs the source snapshot and an authorized
-    publisher produces the archive, this raises instead of returning PASS.
+
+def load_release_authorization(path: str | Path) -> dict[str, Any]:
+    """Load the approval record produced in the protected release environment.
+
+    It lives outside the lock on purpose. A lock field would be written by whoever writes the
+    lock; this record is written after a human approval and the gate checks it against the
+    artefacts rather than trusting a flag or an environment variable.
+    """
+    import yaml as _yaml
+
+    document = _yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    if not isinstance(document, dict):
+        raise BundleError("AUTHORIZATION_NOT_A_MAPPING", "authorization record must be a mapping")
+    required = list(AUTHORIZATION_FIELDS)
+    if document.get("packageId") or document.get("version"):
+        required.extend(AUTHORIZATION_PACKAGE_FIELDS)
+    missing = [field for field in required if not document.get(field)]
+    if missing:
+        raise BundleError(
+            "AUTHORIZATION_INCOMPLETE",
+            "authorization record is missing required fields",
+            {"missing": missing},
+        )
+    return document
+
+
+def archive_digest(archive: str | Path) -> str:
+    """SHA-256 of the archive that would be published."""
+    import hashlib
+
+    return hashlib.sha256(Path(archive).read_bytes()).hexdigest()
+
+
+def archive_lock_identity(archive: str | Path) -> str:
+    """Bundle identity of the Source Lock carried inside the archive."""
+    import zipfile
+
+    import yaml as _yaml
+
+    with zipfile.ZipFile(archive) as zf:
+        names = [n for n in zf.namelist() if n.endswith("source.lock.yaml") or n.endswith(".lock.json")]
+        if not names:
+            raise BundleError("ARCHIVE_LOCK_MISSING", "the archive does not carry a Source Lock")
+        if len(names) != 1:
+            # More than one lock means a decoy can shadow the real one, so refuse instead of
+            # picking whichever the zip happens to list first.
+            raise BundleError(
+                "ARCHIVE_LOCK_AMBIGUOUS",
+                "the archive carries more than one lock, so the approved inputs cannot be identified",
+                {"locks": sorted(names)},
+            )
+        carried = _yaml.safe_load(zf.read(names[0]).decode("utf-8")) or {}
+    identity = (carried.get("bundle") or {}).get("identity")
+    if not identity:
+        raise BundleError("ARCHIVE_LOCK_NO_IDENTITY", "the archived lock carries no bundle identity")
+    return identity
+
+
+def authorization_blockers(
+    lock: dict[str, Any],
+    authorization: dict[str, Any] | None,
+    archive: str | Path | None,
+) -> list[str]:
+    """Every reason the approval record does not cover this lock and this archive.
+
+    Extracted from :func:`release_gate` so the three paths that matter - an approval that
+    matches, no approval at all, and an approval for a different archive - are testable in
+    isolation rather than through a full bundle build.
+    """
+    blockers: list[str] = []
+    package = lock.get("package") or {}
+    source_commit = (lock.get("source") or {}).get("commit")
+    bundle_identity = (lock.get("bundle") or {}).get("identity")
+
+    if authorization is None:
+        blockers.append(
+            "RELEASE_AUTHORIZATION_MISSING: no approval record was supplied; a release needs one "
+            "written after approval in the protected environment"
+        )
+    else:
+        # A present-but-empty or partial `package` block is treated as absent rather than
+        # silently disabling its two checks.
+        package_declared = bool(package.get("id") and package.get("version"))
+        if package_declared and authorization.get("packageId") != package.get("id"):
+            blockers.append(
+                "RELEASE_AUTHORIZATION_PACKAGE_MISMATCH: record approves "
+                + repr(authorization.get("packageId"))
+                + " but the lock is "
+                + repr(package.get("id"))
+            )
+        if package_declared and authorization.get("version") != package.get("version"):
+            blockers.append(
+                "RELEASE_AUTHORIZATION_VERSION_MISMATCH: record approves "
+                + repr(authorization.get("version"))
+                + " but the lock is "
+                + repr(package.get("version"))
+            )
+        if authorization.get("sourceCommit") != source_commit:
+            blockers.append(
+                "RELEASE_AUTHORIZATION_SOURCE_MISMATCH: record approves snapshot "
+                + repr(authorization.get("sourceCommit"))
+                + " but the lock pins "
+                + repr(source_commit)
+            )
+        if authorization.get("bundleIdentity") != bundle_identity:
+            blockers.append("RELEASE_AUTHORIZATION_BUNDLE_MISMATCH: record approves a different bundle identity")
+        if archive is None:
+            blockers.append(
+                "RELEASE_AUTHORIZATION_ARCHIVE_UNVERIFIED: the approved digest cannot be checked "
+                "without the archive that would be published"
+            )
+        else:
+            try:
+                actual = archive_digest(archive)
+                carried = archive_lock_identity(archive)
+            except BundleError as exc:
+                blockers.append(f"RELEASE_ARCHIVE_UNREADABLE: {exc.code}")
+            except Exception as exc:  # noqa: BLE001 - a broken archive must block, not crash
+                blockers.append(f"RELEASE_ARCHIVE_UNREADABLE: {type(exc).__name__}: {exc}")
+            else:
+                if actual.lower() != str(authorization.get("archiveSha256") or "").lower():
+                    blockers.append(
+                        "RELEASE_AUTHORIZATION_ARCHIVE_MISMATCH: record approves "
+                        + repr(authorization.get("archiveSha256"))
+                        + " but the archive is "
+                        + repr(actual)
+                    )
+                if carried != bundle_identity:
+                    blockers.append(
+                        "RELEASE_ARCHIVE_LOCK_MISMATCH: the lock inside the archive names "
+                        + repr(carried)
+                        + ", not the approved inputs"
+                    )
+    return blockers
+
+
+def release_gate(
+    lock: dict[str, Any],
+    bundle_dir: str | Path | None = None,
+    authorization: dict[str, Any] | None = None,
+    archive: str | Path | None = None,
+    audited: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Fail-closed release authorisation gate.
+
+    Release requires all of: a signed, release-ready baseline in the lock; a bundle that verifies;
+    and an approval record matching *this* lock and *this* archive on package, version, source
+    commit, bundle identity and archive digest. No environment variable substitutes for the
+    record, and the record cannot authorise a different archive than the one being published.
     """
     blockers: list[str] = []
     sign_off = lock.get("signOff") or {}
@@ -1000,6 +1170,21 @@ def release_gate(lock: dict[str, Any], bundle_dir: str | Path | None = None) -> 
         blockers.append("SOURCE_SNAPSHOT_SIGN_OFF_EVIDENCE_MISSING")
     if lock.get("status") != "RELEASE_READY":
         blockers.append("LOCK_STATUS_NOT_RELEASE_READY: " + str(lock.get("status")))
+
+    # Require that an audited rebuild ran and passed. Note precisely what this does NOT do:
+    # the projection comparison exempts status and signOff on both sides, so a hand-promoted
+    # RELEASE_READY with a fabricated signOff still yields an audited PASS and is not caught
+    # here. This proves the snapshot-derived fields were rebuilt, nothing more. The sign-off
+    # is unverified in code and rests on the protected environment plus the owner actually
+    # signing. Do not read this as a brake on status or signOff.
+    if not audited or audited.get("status") != "PASS":
+        blockers.append(
+            "RELEASE_AUDITED_REBUILD_NOT_PASS: the release needs an audited rebuild against the "
+            "pinned snapshot; a lock that merely declares RELEASE_READY is not enough"
+        )
+
+    blockers.extend(authorization_blockers(lock, authorization, archive))
+
     if bundle_dir is None:
         blockers.append("BUNDLE_ARTIFACT_NOT_PROVIDED: run build from the signed OpenAMSM snapshot first")
     else:
@@ -1016,13 +1201,17 @@ def release_gate(lock: dict[str, Any], bundle_dir: str | Path | None = None) -> 
             "SR-031 release is blocked",
             {"blockers": blockers},
         )
-    return {"status": "RELEASE_GATE_PASS", "bundleIdentity": lock["bundle"]["identity"]}
-
+    return {
+        "status": "RELEASE_GATE_PASS",
+        "bundleIdentity": (lock.get("bundle") or {}).get("identity"),
+        "authorizationRef": authorization.get("authorizationRef"),
+        "archiveSha256": authorization.get("archiveSha256"),
+    }
 
 def verify_source_lock(source_root: str | Path, lock: dict[str, Any]) -> dict[str, Any]:
     """Rebuild the lock from an audited checkout and require equality."""
     rebuilt = build_source_lock(source_root)
-    if rebuilt != lock:
+    if snapshot_projection(rebuilt) != snapshot_projection(lock):
         raise BundleError(
             "LOCK_DRIFT",
             "committed Source Lock differs from the lock rebuilt from the audited OpenAMSM snapshot",
@@ -1033,4 +1222,6 @@ def verify_source_lock(source_root: str | Path, lock: dict[str, Any]) -> dict[st
         "files": len(rebuilt["files"]),
         "closureComponentCount": rebuilt["closure"]["componentCount"],
         "contentIdSlots": len(rebuilt["contentIdSlots"]),
+        "signOff": "EXTERNALLY_ASSERTED_UNVERIFIED",
+        "declaredSignOffStatus": (lock.get("signOff") or {}).get("status"),
     }

@@ -438,9 +438,24 @@ components:
         with tempfile.TemporaryDirectory(prefix="sr031-bundle-") as tmp:
             out = Path(tmp) / "bundle"
             bundle.build_bundle(self.snapshot.root, signed, out)
-            result = bundle.release_gate(signed, out)
+            # A release is authorised by a record that binds *this* archive, not by a flag.
+            archive = bundle.archive_bundle(out, Path(tmp) / "bundle.zip")
+            authorization = {
+
+                "sourceCommit": signed["source"]["commit"],
+                "bundleIdentity": signed["bundle"]["identity"],
+                "archiveSha256": bundle.archive_digest(archive),
+                "approvedBy": "synthetic-owner",
+                "approvedAt": "2026-12-02T00:00:00Z",
+                "authorizationRef": "synthetic-authorization",
+            }
+            result = bundle.release_gate(
+                signed, out, authorization=authorization, archive=archive,
+                audited={"status": "PASS"},
+            )
         self.assertEqual(result["status"], "RELEASE_GATE_PASS")
         self.assertEqual(result["bundleIdentity"], signed["bundle"]["identity"])
+        self.assertEqual(result["archiveSha256"], authorization["archiveSha256"])
 
 
 if __name__ == "__main__":

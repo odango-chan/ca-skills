@@ -39,6 +39,12 @@ jobs:
   bundle:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The approval that authorises publication is this environment's reviewer gate, configured
+    # in the repository settings. Nothing below runs until a reviewer approves, which is what
+    # makes the authorisation record a record of an approval rather than a file someone typed.
+    environment:
+      name: sr-031-release
+      url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     env:
       OPENAMSM_COMMIT: dc83ccbf5be54dcc7112dd43ba95ea6fa5975550
       OPENAMSM_SOURCE_ROOT: upstream/openamsm/lib/sbi/support/r19-20260402-openapitools-7.20.0
@@ -142,10 +148,32 @@ jobs:
             --verify-bundle dist/ca-openapi-3gpp-sr031 \
             --source-root ".openamsm/${OPENAMSM_SOURCE_ROOT}"
 
+      - name: Write release authorisation record (protected environment)
+        id: authorization
+        if: steps.source.outputs.available == 'true'
+        env:
+          ACTOR: ${{ github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Produced mechanically from the artefacts that would be published: the record binds
+          # the source snapshot, the bundle identity and the archive digest.
+          ARCHIVE=$(ls dist/*.zip | head -1)
+          python -B scripts/sr031_write_authorization.py \
+            --lock contracts/sr-031/openapi-source-bundle-lock.json \
+            --archive "${ARCHIVE}" \
+            --out dist/sr031-authorization.json \
+            --approved-by "environment:sr-031-release" \
+            --triggered-by "${ACTOR}" \
+            --authorization-ref "${RUN_URL}" \
+            | tee sr031-authorization.log
+          echo "record=dist/sr031-authorization.json" >> "$GITHUB_OUTPUT"
       - name: Release gate (must pass before any publication)
         id: release_gate
         env:
           SOURCE_AVAILABLE: ${{ steps.source.outputs.available }}
+          AUTHORIZATION_RECORD: ${{ steps.authorization.outputs.record }}
         shell: bash
         run: |
           set -euo pipefail
@@ -158,6 +186,8 @@ jobs:
             gate_args+=(
               --verify-bundle dist/ca-openapi-3gpp-sr031
               --source-root ".openamsm/${OPENAMSM_SOURCE_ROOT}"
+              --authorization "${AUTHORIZATION_RECORD}"
+              --release-archive "$(ls dist/*.zip | head -1)"
             )
           fi
           set +e
@@ -212,7 +242,7 @@ jobs:
             exit 1
           fi
           if [[ "${APPROVED:-false}" != "true" ]]; then
-            echo "::error::refusing to publish: repository variable SR031_RELEASE_APPROVED is not 'true' (explicit release/redistribution authorization is required)"
+            echo "::error::refusing to publish: repository variable SR031_RELEASE_APPROVED is not 'true' (explicit release/redistribution authorization is required, on top of the sr-031-release environment approval and the authorisation record)"
             exit 1
           fi
 
