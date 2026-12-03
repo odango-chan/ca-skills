@@ -59,7 +59,8 @@ def authorization_for(lock, archive):
         "bundleIdentity": lock["bundle"]["identity"],
         "archiveSha256": bundle.archive_digest(archive),
         "approvedBy": "owner",
-        "approvedAt": "2026-12-03T00:00:00Z",
+        "triggeredBy": "someone",
+        "recordedAt": "2026-12-03T00:00:00Z",
         "authorizationRef": "urn:example:release-authorization:1",
     }
 

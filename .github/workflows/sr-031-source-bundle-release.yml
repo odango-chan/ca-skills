@@ -164,7 +164,8 @@ jobs:
             --lock contracts/sr-031/openapi-source-bundle-lock.json \
             --archive "${ARCHIVE}" \
             --out dist/sr031-authorization.json \
-            --approved-by "${ACTOR}" \
+            --approved-by "environment:sr-031-release" \
+            --triggered-by "${ACTOR}" \
             --authorization-ref "${RUN_URL}" \
             | tee sr031-authorization.log
           echo "record=dist/sr031-authorization.json" >> "$GITHUB_OUTPUT"

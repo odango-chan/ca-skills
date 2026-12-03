@@ -1006,7 +1006,8 @@ AUTHORIZATION_FIELDS = (
     "bundleIdentity",
     "archiveSha256",
     "approvedBy",
-    "approvedAt",
+    "triggeredBy",
+    "recordedAt",
     "authorizationRef",
 )
 AUTHORIZATION_PACKAGE_FIELDS = ("packageId", "version")
@@ -1170,10 +1171,12 @@ def release_gate(
     if lock.get("status") != "RELEASE_READY":
         blockers.append("LOCK_STATUS_NOT_RELEASE_READY: " + str(lock.get("status")))
 
-    # The projection comparison exempts status and signOff, so the audited rebuild can no
-    # longer contradict a hand-promoted RELEASE_READY. Requiring the audited result restores
-    # a deliberate brake: a release needs a rebuild that ran and passed. Authenticity of the
-    # sign-off rests on the protected environment that writes the approval record, not here.
+    # Require that an audited rebuild ran and passed. Note precisely what this does NOT do:
+    # the projection comparison exempts status and signOff on both sides, so a hand-promoted
+    # RELEASE_READY with a fabricated signOff still yields an audited PASS and is not caught
+    # here. This proves the snapshot-derived fields were rebuilt, nothing more. The sign-off
+    # is unverified in code and rests on the protected environment plus the owner actually
+    # signing. Do not read this as a brake on status or signOff.
     if not audited or audited.get("status") != "PASS":
         blockers.append(
             "RELEASE_AUDITED_REBUILD_NOT_PASS: the release needs an audited rebuild against the "
