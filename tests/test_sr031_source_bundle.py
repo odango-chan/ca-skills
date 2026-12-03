@@ -449,7 +449,10 @@ components:
                 "approvedAt": "2026-12-02T00:00:00Z",
                 "authorizationRef": "synthetic-authorization",
             }
-            result = bundle.release_gate(signed, out, authorization=authorization, archive=archive)
+            result = bundle.release_gate(
+                signed, out, authorization=authorization, archive=archive,
+                audited={"status": "PASS"},
+            )
         self.assertEqual(result["status"], "RELEASE_GATE_PASS")
         self.assertEqual(result["bundleIdentity"], signed["bundle"]["identity"])
         self.assertEqual(result["archiveSha256"], authorization["archiveSha256"])

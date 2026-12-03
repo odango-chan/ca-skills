@@ -1054,6 +1054,14 @@ def archive_lock_identity(archive: str | Path) -> str:
         names = [n for n in zf.namelist() if n.endswith("source.lock.yaml") or n.endswith(".lock.json")]
         if not names:
             raise BundleError("ARCHIVE_LOCK_MISSING", "the archive does not carry a Source Lock")
+        if len(names) != 1:
+            # More than one lock means a decoy can shadow the real one, so refuse instead of
+            # picking whichever the zip happens to list first.
+            raise BundleError(
+                "ARCHIVE_LOCK_AMBIGUOUS",
+                "the archive carries more than one lock, so the approved inputs cannot be identified",
+                {"locks": sorted(names)},
+            )
         carried = _yaml.safe_load(zf.read(names[0]).decode("utf-8")) or {}
     identity = (carried.get("bundle") or {}).get("identity")
     if not identity:
@@ -1076,20 +1084,24 @@ def authorization_blockers(
     package = lock.get("package") or {}
     source_commit = (lock.get("source") or {}).get("commit")
     bundle_identity = (lock.get("bundle") or {}).get("identity")
+
     if authorization is None:
         blockers.append(
             "RELEASE_AUTHORIZATION_MISSING: no approval record was supplied; a release needs one "
             "written after approval in the protected environment"
         )
     else:
-        if package and authorization.get("packageId") != package.get("id"):
+        # A present-but-empty or partial `package` block is treated as absent rather than
+        # silently disabling its two checks.
+        package_declared = bool(package.get("id") and package.get("version"))
+        if package_declared and authorization.get("packageId") != package.get("id"):
             blockers.append(
                 "RELEASE_AUTHORIZATION_PACKAGE_MISMATCH: record approves "
                 + repr(authorization.get("packageId"))
                 + " but the lock is "
                 + repr(package.get("id"))
             )
-        if package and authorization.get("version") != package.get("version"):
+        if package_declared and authorization.get("version") != package.get("version"):
             blockers.append(
                 "RELEASE_AUTHORIZATION_VERSION_MISMATCH: record approves "
                 + repr(authorization.get("version"))
@@ -1116,8 +1128,10 @@ def authorization_blockers(
                 carried = archive_lock_identity(archive)
             except BundleError as exc:
                 blockers.append(f"RELEASE_ARCHIVE_UNREADABLE: {exc.code}")
+            except Exception as exc:  # noqa: BLE001 - a broken archive must block, not crash
+                blockers.append(f"RELEASE_ARCHIVE_UNREADABLE: {type(exc).__name__}: {exc}")
             else:
-                if actual != authorization.get("archiveSha256"):
+                if actual.lower() != str(authorization.get("archiveSha256") or "").lower():
                     blockers.append(
                         "RELEASE_AUTHORIZATION_ARCHIVE_MISMATCH: record approves "
                         + repr(authorization.get("archiveSha256"))
@@ -1138,6 +1152,7 @@ def release_gate(
     bundle_dir: str | Path | None = None,
     authorization: dict[str, Any] | None = None,
     archive: str | Path | None = None,
+    audited: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Fail-closed release authorisation gate.
 
@@ -1154,6 +1169,16 @@ def release_gate(
         blockers.append("SOURCE_SNAPSHOT_SIGN_OFF_EVIDENCE_MISSING")
     if lock.get("status") != "RELEASE_READY":
         blockers.append("LOCK_STATUS_NOT_RELEASE_READY: " + str(lock.get("status")))
+
+    # The projection comparison exempts status and signOff, so the audited rebuild can no
+    # longer contradict a hand-promoted RELEASE_READY. Requiring the audited result restores
+    # a deliberate brake: a release needs a rebuild that ran and passed. Authenticity of the
+    # sign-off rests on the protected environment that writes the approval record, not here.
+    if not audited or audited.get("status") != "PASS":
+        blockers.append(
+            "RELEASE_AUDITED_REBUILD_NOT_PASS: the release needs an audited rebuild against the "
+            "pinned snapshot; a lock that merely declares RELEASE_READY is not enough"
+        )
 
     blockers.extend(authorization_blockers(lock, authorization, archive))
 

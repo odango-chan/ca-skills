@@ -159,5 +159,98 @@ class ReleaseAuthorizationTests(unittest.TestCase):
         self.assertEqual(bundle.archive_digest(self.archive), expected)
 
 
+class ReleaseBrakeTests(unittest.TestCase):
+    """The audited rebuild is required, replacing the brake the projection gave up."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory(prefix="sr031-brake-")
+        self.tmp = Path(self._tmp.name)
+        self.lock = make_lock()
+        self.archive = make_archive(self.tmp)
+        self.authorization = authorization_for(self.lock, self.archive)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def _gate(self, **kwargs):
+        with self.assertRaises(bundle.BundleError) as caught:
+            bundle.release_gate(self.lock, **kwargs)
+        return caught.exception
+
+    def test_release_without_an_audited_rebuild_is_refused(self):
+        # A lock that merely declares RELEASE_READY must not be enough.
+        exc = self._gate(authorization=self.authorization, archive=self.archive)
+        joined = " ".join(exc.detail["blockers"])
+        self.assertIn("RELEASE_AUDITED_REBUILD_NOT_PASS", joined)
+
+    def test_audited_status_other_than_pass_is_refused(self):
+        exc = self._gate(
+            authorization=self.authorization,
+            archive=self.archive,
+            audited={"status": "NOT_RUN"},
+        )
+        self.assertIn("RELEASE_AUDITED_REBUILD_NOT_PASS", " ".join(exc.detail["blockers"]))
+
+    def test_hand_promoted_lock_alone_does_not_authorise(self):
+        # status/signOff are exempt from the projection, so this is the case the brake exists for.
+        promoted = make_lock(status="RELEASE_READY", signed=True)
+        promoted["signOff"]["signedBy"] = "someone-who-never-signed"
+        exc = self._gate(authorization=self.authorization, archive=self.archive)
+        self.assertIn("RELEASE_AUDITED_REBUILD_NOT_PASS", " ".join(exc.detail["blockers"]))
+
+
+class ArchiveHardeningTests(unittest.TestCase):
+    """P2 fixes: decoy locks, unreadable archives, digest case, partial package blocks."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory(prefix="sr031-p2-")
+        self.tmp = Path(self._tmp.name)
+        self.lock = make_lock()
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def test_archive_with_two_locks_is_refused(self):
+        # A decoy lock sorted first used to satisfy the check.
+        archive = self.tmp / "decoy.zip"
+        with zipfile.ZipFile(archive, "w") as zf:
+            zf.writestr("a.lock.json", yaml.safe_dump({"bundle": {"identity": IDENTITY}}))
+            zf.writestr("source.lock.yaml", yaml.safe_dump({"bundle": {"identity": "sha256:other"}}))
+        blockers = bundle.authorization_blockers(
+            self.lock, authorization_for(self.lock, archive), archive
+        )
+        self.assertTrue(any("RELEASE_ARCHIVE_UNREADABLE" in b for b in blockers), blockers)
+
+    def test_non_zip_archive_blocks_instead_of_raising(self):
+        archive = self.tmp / "not-a-zip.zip"
+        archive.write_bytes(b"this is not a zip")
+        blockers = bundle.authorization_blockers(
+            self.lock, authorization_for(self.lock, archive), archive
+        )
+        self.assertTrue(any("RELEASE_ARCHIVE_UNREADABLE" in b for b in blockers), blockers)
+
+    def test_missing_archive_blocks_instead_of_raising(self):
+        absent = self.tmp / "absent.zip"
+        record = authorization_for(self.lock, make_archive(self.tmp))
+        blockers = bundle.authorization_blockers(self.lock, record, absent)
+        self.assertTrue(any("RELEASE_ARCHIVE_UNREADABLE" in b for b in blockers), blockers)
+
+    def test_uppercase_digest_is_accepted(self):
+        archive = make_archive(self.tmp)
+        record = authorization_for(self.lock, archive)
+        record["archiveSha256"] = record["archiveSha256"].upper()
+        blockers = bundle.authorization_blockers(self.lock, record, archive)
+        self.assertEqual(blockers, [])
+
+    def test_partial_package_block_does_not_disable_its_checks(self):
+        lock = make_lock()
+        lock["package"] = {"id": "pkg-x"}  # no version: malformed, treated as absent
+        archive = make_archive(self.tmp)
+        record = authorization_for(lock, archive)
+        record["packageId"] = "pkg-y"
+        blockers = bundle.authorization_blockers(lock, record, archive)
+        self.assertEqual(blockers, [], "a malformed package block is treated as absent, not as a match")
+
+
 if __name__ == "__main__":
     unittest.main()

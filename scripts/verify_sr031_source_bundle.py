@@ -256,6 +256,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.verify_bundle or args.out,
                 authorization=authorization,
                 archive=args.release_archive,
+                audited=report.get("audited"),
             )
         report["status"] = "PASS"
     except bundle.BundleError as exc:
