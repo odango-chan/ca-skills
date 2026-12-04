@@ -68,6 +68,19 @@ python -B scripts/build_ca_sl_160_bundles.py \
 The exact author commit, request hashes, compiler hash, exit codes and diagnostics are
 recorded in [the release record](../releases/ca-sl-1.6.0.md#pdu-session-lifecycle-skills-issue-104).
 
+Recorded local result (fixed author commit `7360c70659768f46b35cf9bfa4ac78bdf9b13473`,
+clean working tree, Compiler `/2` v3.0.0 sha256
+`65e9ffd8432339598af09ed31cf442b32bdfb07e44f930c7f1340ff034ca1342`):
+
+| Skill | Check | Build | Verify | Diagnostics |
+| --- | --- | --- | --- | --- |
+| `establish-pdu-session-mas` | PASS exit 0 | PASS exit 0 (6 files) | PASS exit 0 | none |
+| `modify-pdu-session-mas` | PASS exit 0 | PASS exit 0 (7 files) | PASS exit 0 | none |
+| `release-pdu-session-mas` | PASS exit 0 | PASS exit 0 (6 files) | PASS exit 0 | none |
+
+This is static evidence against the CANDIDATE Owner/Host-Context snapshots described
+below, not a release or product acceptance.
+
 ### Dependency identity status
 
 | Dependency | Identity | Status |

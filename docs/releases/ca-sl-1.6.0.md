@@ -43,3 +43,75 @@ CA-SL v1alpha5 and earlier normative text, tag, fixtures and release record rema
 ## Immutable publication evidence
 
 The authoritative source commit/tag/release identity is reported by GitHub Release CI and must be read back from GitHub when updating [Next G0 #153](https://github.com/odango-chan/ca-agent-next/issues/153). This file deliberately does not preclaim the CI's future published SHA.
+
+## PDU Session lifecycle Skills (issue #104)
+
+**Status: re-authored in CA-SL 1.6.0 and locally Check/Build/Verify PASS against the fixed
+Compiler `/2` release; NOT a Bundle publication and NOT product qualification.** Details:
+[docs/skills/mas-lifecycle-1.6.0.md](../skills/mas-lifecycle-1.6.0.md).
+
+| Skill | Author source | Check | Build | Verify |
+| --- | --- | --- | --- | --- |
+| `establish-pdu-session-mas` | `skills/establish-pdu-session-mas` | PASS (exit 0) | PASS (exit 0, 6 output files) | PASS (exit 0) |
+| `modify-pdu-session-mas` | `skills/modify-pdu-session-mas` | PASS (exit 0) | PASS (exit 0, 7 output files) | PASS (exit 0) |
+| `release-pdu-session-mas` | `skills/release-pdu-session-mas` | PASS (exit 0) | PASS (exit 0, 6 output files) | PASS (exit 0) |
+
+All three Skills produced **zero** Compiler diagnostics. The v1alpha5 sources and
+language-specific docs are moved read-only to
+[`archive/v1alpha5/`](../../archive/v1alpha5/README.md); only CA-SL 1.6.0 remains an
+authoring path.
+
+### Recorded local evidence (not CI, not published)
+
+- Author commit (clean working tree at run time): `7360c70659768f46b35cf9bfa4ac78bdf9b13473`.
+- Compiler: `skillc2_v3.0.0_windows_amd64.exe`,
+  sha256 `65e9ffd8432339598af09ed31cf442b32bdfb07e44f930c7f1340ff034ca1342`.
+- Reproducible builder: `python -B scripts/build_ca_sl_160_bundles.py`; outputs (git-ignored,
+  not published) under `artifacts/ca-sl-160/`.
+- BuildRequest `/2` sha256 per Skill: `establish-pdu-session-mas`
+  `sha256:01eed182ccfad28215b1d239d676245cb22a78059c79182aea9e6c90e7661ebb`;
+  `modify-pdu-session-mas`
+  `sha256:641a5092b8f2948dab614cf4b2ac994ba845e65ce85bb1fbe82bd96f71184c5e`;
+  `release-pdu-session-mas`
+  `sha256:c97f3b1ed906a6cbd43c850d60b543e8cf9eb8084c24d94afcbe7323326b685c`.
+- Commands per Skill: `skillc2 check --request build-request.json`,
+  `skillc2 build --request build-request.json --out artifact`,
+  `skillc2 verify --request build-request.json --artifact artifact`; all exit `0` with
+  `success: true`, `diagnostics: []`.
+
+### Dependency identity (PARTIAL — candidate dependencies)
+
+- **OFFICIAL:** Provider v3.0.0 Interface Package
+  `urn:wtlab:ca-client-tools:openamsm-sbi-interface` (publisher
+  `urn:wtlab:ca-client-tools`, kind `provider`), used directly as a resolved snapshot.
+- **CANDIDATE (not official):** Owner MAS 1.6.0 `/2` Interface Package
+  `urn:openamsm:mas:tool-contracts` 1.6.0, generated locally from the fixed Owner
+  `openamsm.mas-publication/v2` release (the Owner publication is not itself a Compiler
+  `/2` Interface Package). The generated package is not committed, published or
+  redistributable.
+- **CANDIDATE (not official):** Host Context Schema-only `/2` package
+  `urn:connectionagent:ca:host-context` `1.6.0-CANDIDATE` committed only as a clearly
+  labelled fixture at
+  `contracts/ca-sl-1.6.0/fixtures/host-context-1.6.0-CANDIDATE/`.
+
+Missing official release batches: a Publisher-produced Owner 1.6.0 `/2` Interface
+Package, an official Host Context Schema-only `/2` package, and the OAS3 Source Bundle
+dependency kind (still BLOCKED on SR-031). Therefore Build/Verify PASS here is **static
+Compiler evidence against candidate dependency snapshots**, not Owner acceptance,
+Runtime, Bundle publication or 5GC E2E.
+
+### Observed Compiler `/2` limits (reported, not hidden)
+
+- The frozen `/2` Check surface accepts only `SUCCEEDED` / `FAILED` route terminal tokens;
+  `UNRESOLVED` / `SAFE_STOPPED` are rejected. The Skills keep the exact
+  `UNKNOWN` / `OUTCOME_UNKNOWN` / `NOT_COMMITTED` / `DENIED` author route keys and fail
+  closed to `FAILED`.
+- The `/2` argument resolver does not treat `operation.script` outputs as linkable
+  Producers. The ideal Modify decode → local transform → Owner QoS-delta path is blocked;
+  the Skill takes the admitted normalized QoS target as a closed request field and uses
+  the Provider NAS 5GSM Codec READ as independent admission evidence. No value is
+  fabricated or converted by the Skill.
+
+**Not claimed:** Bundle publication, release tag/asset, Owner/Provider acceptance,
+Runtime/Agent import, Studio, or live 5GC E2E. Next action is to obtain the official
+Publisher `/2` packages and re-run the unchanged builder.
