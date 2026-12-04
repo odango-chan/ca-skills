@@ -1,0 +1,37 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "urn:ca-skills:ca-sl-1.6.0:release-pdu-session-mas:release-request:v1"
+title: PDU Session Release request (Skill-owned)
+description: >-
+  Normalized business input of an admitted UE-requested PDU Session Release. The raw
+  retained N1 0xD1 bytes and the Host-private release transaction id are not Skill request
+  fields; the raw bytes stay in Host-owned artifact slots.
+type: object
+additionalProperties: false
+required:
+  - supi
+  - pduSessionId
+  - entryKind
+  - trigger
+  - pti
+  - requestKind
+properties:
+  supi:
+    type: string
+    minLength: 1
+  pduSessionId:
+    type: integer
+    minimum: 1
+    maximum: 15
+  entryKind:
+    type: string
+    const: UE_INITIATED
+  trigger:
+    type: integer
+    minimum: 1
+    maximum: 7
+  pti:
+    type: string
+    minLength: 1
+  requestKind:
+    type: string
+    const: RELEASE

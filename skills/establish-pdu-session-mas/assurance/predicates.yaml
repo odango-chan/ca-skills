@@ -1,158 +1,220 @@
-apiVersion: connectionagent.io/v1alpha1
-kind: PredicateSet
-metadata:
-  skill: establish-pdu-session-mas
+# CA-SL 1.6.0 PredicateSet — establish-pdu-session-mas
+#
+# Predicates read only their declared parameters. PASS / FAIL / UNKNOWN are strict:
+# UNKNOWN is never promoted to PASS. Owner parameters carry the published Owner 1.6.0
+# Evidence guarantee requirement.
 predicates:
-  mas.establishment.eligible:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+  pdu.establish.request.admitted:
+    parameters:
+      - supi: string
+      - pduSessionId: integer
+      - dnn: string
     evaluator:
       type: cel
-      expression: observations.state.eligible == true
-  mas.establishment.subscription_valid:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: >-
+        size(supi) > 0 &&
+        pduSessionId >= 1 &&
+        pduSessionId <= 15 &&
+        size(dnn) > 0
+
+  # The Provider decoded the retained N1 5GSM 0xC1 establishment request and the decode
+  # is qualified; the request DNN and S-NSSAI must agree with the decoded projection.
+  pdu.establish.n1_request_admitted:
+    parameters:
+      - decoded: provider::urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3
+      - dnn: string
+      - sst: integer
+      - sd: string
     evaluator:
       type: cel
-      expression: observations.state.subscription_valid == true
-  mas.establishment.secondary_auth_resolved:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: >-
+        decoded.protocol == "NAS_5GSM" &&
+        decoded.status == "SUCCESS" &&
+        decoded.messageType == "PDU_SESSION_ESTABLISHMENT_REQUEST" &&
+        decoded.lifecycle == "CREATE" &&
+        decoded.direction == "UE_TO_NETWORK" &&
+        decoded.qualification.qualified == true &&
+        has(decoded.projection.dnn) &&
+        decoded.projection.dnn == dnn &&
+        has(decoded.projection.snssai) &&
+        decoded.projection.snssai.sst == sst &&
+        decoded.projection.snssai.sd == sd
+
+  pdu.establish.subscription_valid:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:sc-validate_subscription-output
+    evidence:
+      requires:
+        result:
+          - mas::sc.subscription-validated
     evaluator:
       type: cel
-      expression: observations.state.secondary_auth_resolved == true
-  mas.establishment.context_ready:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: >-
+        result.validated == "1" &&
+        size(result.sub_summary) > 0
+
+  pdu.establish.secondary_auth_disposed:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:saa-secondary_auth-output
+    evidence:
+      requires:
+        result:
+          - mas::saa.secondary-auth-disposition
     evaluator:
       type: cel
-      expression: observations.state.context_ready == true
-  mas.establishment.uecm_registered:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: result.phase == "SKIPPED"
+
+  pdu.establish.context_ready:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:sc-create_sm_context-output
+    evidence:
+      requires:
+        result:
+          - mas::sc.context-created
     evaluator:
       type: cel
-      expression: observations.state.uecm_registered == true
-  mas.establishment.policy_created:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: >-
+        result.lifecycle == "OPERATIONAL" &&
+        size(result.session_keys) > 0
+
+  pdu.establish.uecm_registered:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:sc-register_uecm-output
+    evidence:
+      requires:
+        result:
+          - mas::sc.uecm-registered
     evaluator:
       type: cel
-      expression: observations.state.policy_created == true
-  mas.establishment.anchor_selected:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: result.uecm_registered == "1"
+
+  pdu.establish.policy_created:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:pa-create_sm_policy-output
+    evidence:
+      requires:
+        result:
+          - mas::pa.policy-association-created
     evaluator:
       type: cel
-      expression: observations.state.anchor_selected == true
-  mas.establishment.address_ready:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: >-
+        size(result.policy_assoc_id) > 0 &&
+        size(result.up_intent) > 0 &&
+        size(result.authorized_qos) > 0
+
+  pdu.establish.anchor_decided:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:ups-decide_anchor-output
+    evidence:
+      requires:
+        result:
+          - mas::ups.anchor-selected
     evaluator:
       type: cel
-      expression: observations.state.address_ready == true
-  mas.establishment.policy_updated:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: result.up_anchor == "1"
+
+  pdu.establish.address_allocated:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:iam-allocate_address-output
+    evidence:
+      requires:
+        result:
+          - mas::iam.address-allocated
     evaluator:
       type: cel
-      expression: observations.state.policy_updated == true
-  mas.establishment.charging_owned:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: size(result.ue_addr) > 0
+
+  pdu.establish.policy_updated:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:pa-update_sm_policy-output
+    evidence:
+      requires:
+        result:
+          - mas::pa.policy-updated
     evaluator:
       type: cel
-      expression: observations.state.charging_owned == true
-  mas.establishment.initial_resources_ready:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: >-
+        size(result.policy_assoc_id) > 0 &&
+        size(result.up_intent) > 0 &&
+        size(result.authorized_qos) > 0
+
+  pdu.establish.charging_created:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:ca-create_charging-output
+    evidence:
+      requires:
+        result:
+          - mas::ca.charging-step-skipped
     evaluator:
       type: cel
-      expression: observations.state.initial_resources_ready == true
-  mas.establishment.address_confirmed:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: result.charging_ref == "1"
+
+  pdu.establish.user_plane_created:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:upn-create_up_session-output
+    evidence:
+      requires:
+        result:
+          - mas::upn.n4-session-established
     evaluator:
       type: cel
-      expression: observations.state.address_confirmed == true
-  mas.establishment.ran_accepted:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: >-
+        result.est_done == "1" &&
+        size(result.n4_seid) > 0
+
+  pdu.establish.ran_ready:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:ssm-signal_ue_an-output
+    evidence:
+      requires:
+        result:
+          - mas::ssm.access-network-ready
     evaluator:
       type: cel
-      expression: observations.state.ran_accepted == true
-  mas.establishment.forwarding_ready:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: >-
+        result.an_tunnel == "1" &&
+        size(result.an_tunnel_teid) > 0 &&
+        size(result.an_tunnel_ip) > 0
+
+  pdu.establish.forwarding_ready:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:upn-modify_up_session-output
+    evidence:
+      requires:
+        result:
+          - mas::upn.n3-synchronized
     evaluator:
       type: cel
-      expression: observations.state.forwarding_ready == true
-  mas.establishment.events_accounted:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: result.n3_synced == "1"
+
+  pdu.establish.events_recorded:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:se-emit_events-output
+    evidence:
+      requires:
+        result:
+          - mas::se.establishment-event-recorded
     evaluator:
       type: cel
-      expression: observations.state.events_accounted == true
-  mas.establishment.resources_managed:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
+      expression: result.last_event == "1"
+
+  # Independent final proof: the SC context is AVAILABLE for this SUPI / PSI, the same
+  # user-plane session reports forwarding readiness, and the event marker is recorded.
+  pdu.establish.completed:
+    parameters:
+      - context: provider::urn:wtlab:ca-client-tools:openamsm:mas-context-result:v1
+      - forwarding: mas::urn:openamsm:mas:v2:upn-modify_up_session-output
+      - events: mas::urn:openamsm:mas:v2:se-emit_events-output
+    evidence:
+      requires:
+        forwarding:
+          - mas::upn.n3-synchronized
+        events:
+          - mas::se.establishment-event-recorded
     evaluator:
       type: cel
-      expression: observations.state.resources_managed == true
-  mas.establishment.cleanup_complete:
-    observations:
-      state:
-        ref: mas.establishment.snapshot
-        scope: '{"ueRef": subject.ueRef, "pduSessionId": request.pduSessionId, "ingressRef": facts.createdsession_ingress, "lifecycleRef": facts.createdsession_lifecycle}'
-        freshness: 5s
-    evaluator:
-      type: cel
-      expression: observations.state.cleanup_complete == true
+      expression: >-
+        context.status == "AVAILABLE" &&
+        context.masId == "SC" &&
+        forwarding.n3_synced == "1" &&
+        events.last_event == "1"

@@ -1,0 +1,69 @@
+# CA-SL 1.6.0 PredicateSet — modify-pdu-session-mas
+predicates:
+  pdu.modify.request.admitted:
+    parameters:
+      - supi: string
+      - pduSessionId: integer
+      - entryKind: string
+      - qfi: string
+      - five_qi: string
+      - gfbr_ul: string
+      - gfbr_dl: string
+      - mfbr_ul: string
+      - mfbr_dl: string
+    evaluator:
+      type: cel
+      expression: >-
+        size(supi) > 0 &&
+        pduSessionId >= 1 &&
+        pduSessionId <= 15 &&
+        (entryKind == "UE_INITIATED" ||
+         entryKind == "AMF_INITIATED" ||
+         entryKind == "NETWORK_TRIGGERED") &&
+        size(qfi) > 0 &&
+        size(five_qi) > 0 &&
+        size(gfbr_ul) > 0 &&
+        size(gfbr_dl) > 0 &&
+        size(mfbr_ul) > 0 &&
+        size(mfbr_dl) > 0
+
+  pdu.modify.n1_request_admitted:
+    parameters:
+      - decoded: provider::urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3
+      - pduSessionId: integer
+    evaluator:
+      type: cel
+      expression: >-
+        decoded.protocol == "NAS_5GSM" &&
+        decoded.messageType == "PDU_SESSION_MODIFICATION_REQUEST" &&
+        decoded.lifecycle == "MODIFY" &&
+        decoded.direction == "UE_TO_NETWORK" &&
+        decoded.status != "INVALID" &&
+        decoded.status != "UNSUPPORTED_MESSAGE" &&
+        has(decoded.projection.requestedQosFlows) &&
+        size(decoded.projection.requestedQosFlows) == 1 &&
+        (!has(decoded.header) ||
+         decoded.header.pduSessionIdentity == pduSessionId)
+
+  pdu.modify.qos_delta_applied:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:upn-modify_qos_delta-output
+      - target: schemas/qos-target.schema.yaml
+    evidence:
+      requires:
+        result:
+          - mas::upn.qos-delta-applied
+    evaluator:
+      type: cel
+      expression: >-
+        ((result.qos_delta_state == "APPLIED" &&
+          has(result.n1n2_dispatched) &&
+          result.n1n2_dispatched == "1") ||
+         (result.qos_delta_state == "ALREADY" &&
+          !has(result.n1n2_dispatched))) &&
+        result.qfi == target.qfi &&
+        result.gfbr_ul == target.gfbr_ul &&
+        result.gfbr_dl == target.gfbr_dl &&
+        result.mfbr_ul == target.mfbr_ul &&
+        result.mfbr_dl == target.mfbr_dl &&
+        (!has(result.five_qi) || result.five_qi == target.five_qi)

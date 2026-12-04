@@ -1,0 +1,21 @@
+# CA-SL 1.6.0 Contract — release-pdu-session-mas
+when: 'event.type == "nsmf.update-sm-context" && input.requestKind == "RELEASE"'
+requestSchema: schemas/release-request.schema.yaml
+dependencies:
+  host-context: urn:connectionagent:ca:host-context
+  mas: urn:openamsm:mas:tool-contracts
+  provider: urn:wtlab:ca-client-tools:openamsm-sbi-interface
+contexts:
+  request: host-context::urn:connectionagent:ca:context:pdu-session-release-request:v1
+capabilities:
+  - mas.pa.sm.policy.delete
+  - mas.sc.context.release
+  - mas.se.release-event-marker.write
+  - mas.ssm.n1.release.build
+  - mas.ssm.n1.release.confirm.n1
+  - mas.ssm.n1.release.confirm.n2
+  - mas.upn.up.session.delete
+  - protocol.nas.5gsm.decode
+  - protocol.ngap.n2-sm-transfer.decode
+limits:
+  maxActions: 16

@@ -266,7 +266,7 @@ Note: the Establishment `SE.EMIT_EVENTS`/`UPN.MODIFY_UP_SESSION` occurrences are
 
 | # | 3GPP procedure / message (§clause) | CA-SL Procedure Node | MAS capability / operation | OpenAMSM source | Impl type | Success / failure / UNKNOWN | Evidence | Verdict (5GC) | Verdict (Skill) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| D1 | `Nsmf_PDUSession_ReleaseSMContext` (TS 23.502 §4.3.4.2 step 1c; TS 29.502 §5.2.2.4) — no NAS from the UE; AMF-initiated context release | r2→r6 with `entryKind=AMF_INITIATED`, `trigger∈{6,7}` (`CASL:examples/skills/release-pdu-session-mas/SKILL.md:22-31`) | would need `SSM.SIGNAL_UE_AN` **no-signal** branch (`ssm_ue.c:339-347`) | `OWNER:tools/nw-agent/server.py:928-951` — drives the **legacy** `RELEASE` OES plan with `trigger=6`, not Scheme C | `3GPP_NATIVE` ingress; current executor is legacy-plan | legacy path: `run_modify_or_release` → `terminate_assoc` on success; no Scheme C semantics, no ledger, no `OUTCOME_UNKNOWN` classification | none in this round (`PEER:.../evidence.md` row `NETWORK_REQUESTED_RELEASE_SM_CONTEXT` = **BLOCKED**, `env-openamsm#10`) | **BLOCKED** | **NOT_RUN** |
+| D1 | `Nsmf_PDUSession_ReleaseSMContext` (TS 23.502 §4.3.4.2 step 1c; TS 29.502 §5.2.2.4) — no NAS from the UE; AMF-initiated context release | r2→r6 with `entryKind=AMF_INITIATED`, `trigger∈{6,7}` (`CASL:archive/v1alpha5/examples/skills/release-pdu-session-mas/SKILL.md:22-31`) | would need `SSM.SIGNAL_UE_AN` **no-signal** branch (`ssm_ue.c:339-347`) | `OWNER:tools/nw-agent/server.py:928-951` — drives the **legacy** `RELEASE` OES plan with `trigger=6`, not Scheme C | `3GPP_NATIVE` ingress; current executor is legacy-plan | legacy path: `run_modify_or_release` → `terminate_assoc` on success; no Scheme C semantics, no ledger, no `OUTCOME_UNKNOWN` classification | none in this round (`PEER:.../evidence.md` row `NETWORK_REQUESTED_RELEASE_SM_CONTEXT` = **BLOCKED**, `env-openamsm#10`) | **BLOCKED** | **NOT_RUN** |
 | D2 | AMF-triggered no-N1/N2 branch (`trigger` 6/7) (TS 23.502 §4.3.4.2 step 1c) | r3 no-signal proof | `SSM.SIGNAL_UE_AN{trigger=6}` → OK, no signalling | `OWNER:src/smf/mas/ssm/ssm_ue.c:339-347` | `CA_ADAPTER` | source-level exists, but **unreachable via Scheme C**: the Scheme C build path forces `trigger=UE_REQUESTED` (`ssm_ue.c:289-290`) and `_release_cleanup` hardcodes `"2"` (`orch_engine.py:948`) | none | **BLOCKED** (mapping only) | **NOT_RUN** |
 
 ### 4.5 SMF-initiated Release — MAPPING + GAP
@@ -577,9 +577,9 @@ Consequences for the Skills (must be reflected in any promoted Skill text):
 ## 7. Static regression check proposal (5GC-profile Skills only)
 
 Scope: the 5GC-profile Skill packages only —
-`CASL:examples/skills/establish-pdu-session-mas/`,
-`CASL:examples/skills/modify-pdu-session-mas/`,
-`CASL:examples/skills/release-pdu-session-mas/`, `CASL:skills/establish-pdu-session-mas/`.
+`CASL:archive/v1alpha5/examples/skills/establish-pdu-session-mas/`,
+`CASL:archive/v1alpha5/examples/skills/modify-pdu-session-mas/`,
+`CASL:archive/v1alpha5/examples/skills/release-pdu-session-mas/`, `CASL:archive/v1alpha5/skills/establish-pdu-session-mas/`.
 A stand-alone read-only linter (proposal: `ca-skills/tools/check-5gc-profile-skills.*`
 plus one CI step) over existing package files.
 
@@ -736,9 +736,9 @@ operation stays impossible: the retry predicate still sees `UNKNOWN`.
 | Historical CA-SL mapping (HISTORICAL) | `CASL:docs/mas-lifecycle-source-mapping.md` |
 | Owner outcome contract | `CASL:docs/mas-lifecycle-owner-contract.md` |
 | CA-SL acceptance matrix (CA-SL view; Owner-level evidence kept separate) | `CASL:docs/mas-lifecycle-acceptance-matrix.md` |
-| Release Skill | `CASL:examples/skills/release-pdu-session-mas/` (`SKILL.md`, `assurance/procedure.yaml`, `references/openamsm-operation-mapping.md`) |
-| Modify Skill | `CASL:examples/skills/modify-pdu-session-mas/` |
-| Establishment Skill | `CASL:examples/skills/establish-pdu-session-mas/`, `CASL:skills/establish-pdu-session-mas/` |
+| Release Skill | `CASL:archive/v1alpha5/examples/skills/release-pdu-session-mas/` (`SKILL.md`, `assurance/procedure.yaml`, `references/openamsm-operation-mapping.md`) |
+| Modify Skill | `CASL:archive/v1alpha5/examples/skills/modify-pdu-session-mas/` |
+| Establishment Skill | `CASL:archive/v1alpha5/examples/skills/establish-pdu-session-mas/`, `CASL:archive/v1alpha5/skills/establish-pdu-session-mas/` |
 | Owner release orchestration | `OWNER:build/openamsm-source/tools/nw-agent/orch_engine.py` (`_release_cleanup`, `run_c_release_request`, `run_c_release_confirm`) |
 | Owner entry routing | `OWNER:build/openamsm-source/tools/nw-agent/server.py` (Scheme C facade, `/release`, admin recovery) |
 | Owner MAS sources | `OWNER:build/openamsm-source/src/smf/mas/{ssm,upn,pa,sc,se,common}/` |

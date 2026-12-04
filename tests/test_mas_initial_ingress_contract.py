@@ -8,7 +8,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "examples" / "skills" / "establish-pdu-session-mas"
+SKILL = ROOT / "archive" / "v1alpha5" / "examples" / "skills" / "establish-pdu-session-mas"
 EXPECTED_MAS_CALLABLES = {
     "SC.VALIDATE_SUBSCRIPTION",
     "SAA.SECONDARY_AUTH",

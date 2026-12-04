@@ -4,7 +4,7 @@
 
 ## 1. 源码示例
 
-[v1alpha5 PDU 会话示例](../examples/README.md)提供传统 5GC 和 OpenAMSM MAS 的编写参考，完成链接需要可信 Owner 契约。`skills/` 下的原有包用于保留[历史 5GC 行为基线](current-5gc-skill-baseline.md)。
+[v1alpha5 PDU 会话示例](../archive/v1alpha5/examples/README.md)提供传统 5GC 和 OpenAMSM MAS 的编写参考，完成链接需要可信 Owner 契约。`skills/` 下的原有包用于保留[历史 5GC 行为基线](current-5gc-skill-baseline.md)。
 
 ## 2. v1alpha5 Skill Package
 

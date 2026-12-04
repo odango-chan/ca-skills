@@ -8,6 +8,7 @@ verify:
 	python3 -B -m unittest discover -s tests -p 'test_verify_docs.py'
 	python3 -B -m unittest discover -s tests -p 'test_mas_initial_ingress_contract.py'
 	python3 -B -m unittest discover -s tests -p 'test_mas_lifecycle_procedures.py'
+	python3 -B -m unittest discover -s tests -p 'test_ca_sl_160_lifecycle_skills.py'
 	python3 -B -m unittest discover -s tests -p 'test_ca_sl_160_publisher.py'
 	python3 -B -m unittest discover -s tests -p 'test_sr031_source_bundle.py'
 	python3 -B -m unittest discover -s tests -p 'test_sr031_schema_only_package.py'

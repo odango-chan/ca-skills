@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:connectionagent:ca:context:pdu-session-modify-request:v1",
+  "title": "Host Context view of an admitted PDU Session Modification request",
+  "description": "CANDIDATE Host Context Schema (TEST_FIXTURE_ONLY); see CANDIDATE-NOTICE.md. Grants no Capability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["supi", "pduSessionId", "entryKind", "requestKind", "qosTarget"],
+  "properties": {
+    "supi": { "type": "string", "minLength": 1 },
+    "pduSessionId": { "type": "integer", "minimum": 1, "maximum": 15 },
+    "entryKind": { "type": "string", "enum": ["UE_INITIATED", "AMF_INITIATED", "NETWORK_TRIGGERED"] },
+    "requestKind": { "type": "string", "const": "MODIFY" },
+    "qosTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["qfi", "five_qi", "gfbr_ul", "gfbr_dl", "mfbr_ul", "mfbr_dl"],
+      "properties": {
+        "qfi": { "type": "string", "minLength": 1 },
+        "five_qi": { "type": "string", "minLength": 1 },
+        "gfbr_ul": { "type": "string", "minLength": 1 },
+        "gfbr_dl": { "type": "string", "minLength": 1 },
+        "mfbr_ul": { "type": "string", "minLength": 1 },
+        "mfbr_dl": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

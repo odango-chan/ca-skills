@@ -14,7 +14,7 @@
 | Package | Before Script migration | Current source | Notes |
 | --- | ---: | ---: | --- |
 | `establish-pdu-session` | 59 files | 50 files | Five Scripts migrated; nine duplicate Script input/output Schema files removed |
-| `establish-pdu-session-mas` | 11 files | 11 files | No Python Script; Procedure/Predicate business source retained |
+| `establish-pdu-session-mas` | 11 files | archived | v1alpha5 source moved read-only to `archive/v1alpha5/skills/establish-pdu-session-mas/`; active replacement is the CA-SL 1.6.0 `skills/establish-pdu-session-mas` package |
 
 The two Skill business flows remain separate. The conventional PDU Skill retains its Procedure graph, node-level preconditions/postconditions, scalar Operation calls, Predicate IDs and 36 Case obligations. The MAS Skill retains its policy-first candidate flow; its source references remain but its Tool Operations are not approved/imported.
 
