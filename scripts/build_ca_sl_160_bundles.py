@@ -165,7 +165,24 @@ def build_owner_candidate(owner_expanded: Path, destination: Path) -> dict:
 
     shutil.copyfile(owner_expanded / "evidence-guarantees.yaml", destination / "evidence-guarantees.yaml")
     exported_files.append({"path": "evidence-guarantees.yaml"})
+    # Only export guarantees that at least one PUBLIC producer can satisfy. The
+    # fixed Owner publication marks MAS.RECONCILE as internal-only; exporting
+    # `mas.exact-original-reconcile` while its only producer is not a public
+    # callable would make the candidate internally inconsistent.
+    public_guarantee_ids: list[str] = []
+    internal_only_guarantee_ids: list[str] = []
     for guarantee_id in sorted(guarantees):
+        guarantee = guarantees.get(guarantee_id) or {}
+        producers = guarantee.get("producers") or []
+        producer_ids = {
+            producer.get("id")
+            for producer in producers
+            if isinstance(producer, dict) and producer.get("id")
+        }
+        if producer_ids and not (producer_ids - internal_only):
+            internal_only_guarantee_ids.append(guarantee_id)
+            continue
+        public_guarantee_ids.append(guarantee_id)
         exports.append(
             {
                 "kind": "evidenceGuarantee",
@@ -182,7 +199,10 @@ def build_owner_candidate(owner_expanded: Path, destination: Path) -> dict:
         "(`openamsm.mas-publication/v2`, `urn:openamsm:mas:tool-contracts` version 1.6.0,\n"
         f"release {owner_manifest.get('release')}, owner `{owner_manifest.get('owner', {}).get('id')}`)\n"
         "onto `connectionagent.io/interface-package/2` for local Compiler evidence only.\n"
-        "Not a publication, not redistributable as an official dependency.\n",
+        "Not a publication, not redistributable as an official dependency.\n\n"
+        "Internal-only Owner callables are excluded from the public closure; the following\n"
+        "evidence guarantees are therefore NOT exported because all their producers are\n"
+        f"internal-only: {', '.join(internal_only_guarantee_ids) or 'none'}.\n",
         encoding="utf-8",
     )
     manifest = {
