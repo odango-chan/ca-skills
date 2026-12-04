@@ -63,17 +63,17 @@ authoring path.
 
 ### Recorded local evidence (not CI, not published)
 
-- Author commit (clean working tree at run time): `7360c70659768f46b35cf9bfa4ac78bdf9b13473`.
+- Author commit (clean working tree at run time): `c60e511e530848de8cd901a1a98818d688f88616`.
 - Compiler: `skillc2_v3.0.0_windows_amd64.exe`,
   sha256 `65e9ffd8432339598af09ed31cf442b32bdfb07e44f930c7f1340ff034ca1342`.
 - Reproducible builder: `python -B scripts/build_ca_sl_160_bundles.py`; outputs (git-ignored,
   not published) under `artifacts/ca-sl-160/`.
 - BuildRequest `/2` sha256 per Skill: `establish-pdu-session-mas`
-  `sha256:01eed182ccfad28215b1d239d676245cb22a78059c79182aea9e6c90e7661ebb`;
+  `sha256:a806050c2557bcad74378c2d7046873a3cb93cccb6e5d6229f2293ad78c43a3c`;
   `modify-pdu-session-mas`
-  `sha256:641a5092b8f2948dab614cf4b2ac994ba845e65ce85bb1fbe82bd96f71184c5e`;
+  `sha256:9ceb71c9df2ff02d358a18cbb435a0d53b8e2387c8830da03402c720c11af62e`;
   `release-pdu-session-mas`
-  `sha256:c97f3b1ed906a6cbd43c850d60b543e8cf9eb8084c24d94afcbe7323326b685c`.
+  `sha256:487d51281f3e41d6006e08735a6ade69bab5037a332a03cd4cdec6ff9f06cd04`.
 - Commands per Skill: `skillc2 check --request build-request.json`,
   `skillc2 build --request build-request.json --out artifact`,
   `skillc2 verify --request build-request.json --artifact artifact`; all exit `0` with
@@ -93,6 +93,18 @@ authoring path.
   `urn:connectionagent:ca:host-context` `1.6.0-CANDIDATE` committed only as a clearly
   labelled fixture at
   `contracts/ca-sl-1.6.0/fixtures/host-context-1.6.0-CANDIDATE/`.
+
+**Frozen `/2` schema conformity of every dependency snapshot (2026-12-04):** the
+Provider official package and both candidate packages were validated against the frozen
+Compiler 3.0.0 `connectionagent.io/interface-package/2` schema at commit `15935d3`:
+Provider = 4 capability / 4 callable / 8 schema; Owner = 22 capability / 22 callable /
+44 schema / 22 evidenceGuarantee (the internal-only `mas.exact-original-reconcile`
+guarantee is excluded from the candidate export because it has no public producer, and
+this exclusion is recorded in the generated `CANDIDATE-NOTICE.md`); Host Context =
+0 capability / 0 callable / 3 schema. All three: generated package contains no
+digest/checksum/signature field, every `files[]` path exists, export/file closure is
+complete, and capability↔callable is 1:1. Result artifact:
+[`ca-sl-1.6.0-dependency-conformity.json`](ca-sl-1.6.0-dependency-conformity.json).
 
 Missing official release batches: a Publisher-produced Owner 1.6.0 `/2` Interface
 Package, an official Host Context Schema-only `/2` package, and the OAS3 Source Bundle

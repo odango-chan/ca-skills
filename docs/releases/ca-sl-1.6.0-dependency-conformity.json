@@ -1,0 +1,93 @@
+﻿{
+  "schema": "sr026.dependency-conformity/v1",
+  "interfacePackageSchema": "C:\\Users\\z00587616\\Documents\\ConnectionAgent\\_evidence-sr026\\interface-package-2.schema.json",
+  "packages": [
+    {
+      "package": "provider-official",
+      "root": "C:\\Users\\z00587616\\Documents\\ConnectionAgent\\_rel-prv300\\win\\ca-client-tools_3.0.0_windows_amd64\\interface",
+      "problems": [],
+      "notes": [
+        "capability owner labels: ['ca-client-tools']"
+      ],
+      "summary": {
+        "apiVersion": "connectionagent.io/interface-package/2",
+        "packageId": "urn:wtlab:ca-client-tools:openamsm-sbi-interface",
+        "version": "3.0.0",
+        "languageTarget": "connectionagent.io/v1.6.0",
+        "publisher": {
+          "id": "urn:wtlab:ca-client-tools",
+          "kind": "provider"
+        },
+        "counts": {
+          "capability": 4,
+          "callable": 4,
+          "schema": 8,
+          "evidenceGuarantee": 0,
+          "files": 8
+        },
+        "declaredFiles": 8,
+        "actualFiles": 8,
+        "allCallablesRead": true
+      }
+    },
+    {
+      "package": "owner-mas-1.6.0-candidate",
+      "root": "C:\\Users\\z00587616\\Documents\\ConnectionAgent\\_wt-skills-104\\artifacts\\ca-sl-160\\_work\\interface-packages\\owner-mas-1.6.0-CANDIDATE",
+      "problems": [],
+      "notes": [
+        "capability owner labels: ['openamsm.smf.mas']",
+        "22 evidenceGuarantee exports; producer callables are not part of the /2 export model (Owner internal-only reconcile guarantee may reference a non-exported callable - see limitation report)"
+      ],
+      "summary": {
+        "apiVersion": "connectionagent.io/interface-package/2",
+        "packageId": "urn:openamsm:mas:tool-contracts",
+        "version": "1.6.0",
+        "languageTarget": "connectionagent.io/v1.6.0",
+        "publisher": {
+          "id": "openamsm.smf.mas",
+          "kind": "owner"
+        },
+        "counts": {
+          "capability": 22,
+          "callable": 22,
+          "schema": 44,
+          "evidenceGuarantee": 22,
+          "files": 46
+        },
+        "declaredFiles": 46,
+        "actualFiles": 46,
+        "allCallablesRead": false
+      }
+    },
+    {
+      "package": "host-context-1.6.0-candidate",
+      "root": "C:\\Users\\z00587616\\Documents\\ConnectionAgent\\_wt-skills-104\\contracts\\ca-sl-1.6.0\\fixtures\\host-context-1.6.0-CANDIDATE",
+      "problems": [],
+      "notes": [
+        "capability owner labels: []"
+      ],
+      "summary": {
+        "apiVersion": "connectionagent.io/interface-package/2",
+        "packageId": "urn:connectionagent:ca:host-context",
+        "version": "1.6.0-CANDIDATE",
+        "languageTarget": "connectionagent.io/v1.6.0",
+        "publisher": {
+          "id": "urn:connectionagent:ca:host-context-publisher",
+          "kind": "host-context"
+        },
+        "counts": {
+          "capability": 0,
+          "callable": 0,
+          "schema": 3,
+          "evidenceGuarantee": 0,
+          "files": 4
+        },
+        "declaredFiles": 4,
+        "actualFiles": 4,
+        "allCallablesRead": true
+      }
+    }
+  ],
+  "verdict": "PASS"
+}
+
