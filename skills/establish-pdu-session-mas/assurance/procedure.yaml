@@ -1,836 +1,386 @@
-procedures:
-  establish-session:
-    inputs:
-      ue:
-        type: string
-        from: context.subject.ueRef
-      ingress:
-        type: string
-        from: context.facts.createdsession_ingress
-      lifecycle:
-        type: string
-        from: context.facts.createdsession_lifecycle
-      pduSessionId:
-        type: integer
-        from: context.request.pduSessionId
-      pti:
-        type: integer
-        from: context.request.pti
-      requestType:
-        type: integer
-        from: context.request.requestType
-      dnn:
-        type: string
-        from: context.request.dnn
-      sNssai:
-        type: object
-        from: context.request.sNssai
-      servingPlmn:
-        type: object
-        from: context.request.servingPlmn
-      requestedPduSessionType:
-        type: string
-        from: context.request.requestedPduSessionType
-      requestedSscMode:
-        type: integer
-        from: context.request.requestedSscMode
-    start: verify-eligible
-    nodes:
-      verify-eligible:
-        verify: mas.establishment.eligible
-        'on':
-          PASS: validate-subscription
-          FAIL: failed
-          UNKNOWN: unresolved
-      validate-subscription:
-        call: ca.pdu_session.subscription.validate
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-        'on':
-          COMMITTED: verify-validate-subscription
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-validate-subscription
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-validate-subscription:
-        verify: mas.establishment.subscription_valid
-        'on':
-          PASS: secondary-auth
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-validate-subscription:
-        reconcile: validate-subscription
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      secondary-auth:
-        call: ca.pdu_session.secondary_auth.disposition
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          subscriptionStateRef:
-            from: validate-subscription.output.stateRef
-          required:
-            value: 0
-        'on':
-          COMMITTED: verify-secondary-auth
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-secondary-auth
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-secondary-auth:
-        verify: mas.establishment.secondary_auth_resolved
-        'on':
-          PASS: create-context
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-secondary-auth:
-        reconcile: secondary-auth
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      create-context:
-        call: ca.pdu_session.context.create
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          subscriptionStateRef:
-            from: validate-subscription.output.stateRef
-          authStateRef:
-            from: secondary-auth.output.stateRef
-          subSummary:
-            from: validate-subscription.output.sub_summary
-        'on':
-          COMMITTED: verify-create-context
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-create-context
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-create-context:
-        verify: mas.establishment.context_ready
-        'on':
-          PASS: register-uecm
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-create-context:
-        reconcile: create-context
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      register-uecm:
-        call: ca.pdu_session.uecm.register
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          contextStateRef:
-            from: create-context.output.stateRef
-          sessionKeys:
-            from: create-context.output.session_keys
-        'on':
-          COMMITTED: verify-register-uecm
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-register-uecm
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-register-uecm:
-        verify: mas.establishment.uecm_registered
-        'on':
-          PASS: create-policy
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-register-uecm:
-        reconcile: register-uecm
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      create-policy:
-        call: ca.pdu_session.policy.create
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          contextStateRef:
-            from: create-context.output.stateRef
-          subscriptionStateRef:
-            from: validate-subscription.output.stateRef
-          sessionKeys:
-            from: create-context.output.session_keys
-        'on':
-          COMMITTED: verify-create-policy
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-create-policy
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-create-policy:
-        verify: mas.establishment.policy_created
-        'on':
-          PASS: select-anchor
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-create-policy:
-        reconcile: create-policy
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      select-anchor:
-        call: ca.pdu_session.anchor.select
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          policyStateRef:
-            from: create-policy.output.stateRef
-        'on':
-          COMMITTED: verify-select-anchor
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-select-anchor
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-select-anchor:
-        verify: mas.establishment.anchor_selected
-        'on':
-          PASS: allocate-address
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-select-anchor:
-        reconcile: select-anchor
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      allocate-address:
-        call: ca.pdu_session.address.allocate
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          anchorStateRef:
-            from: select-anchor.output.stateRef
-          allocator:
-            value: "LOCAL_POOL"
-          upAnchor:
-            from: select-anchor.output.up_anchor
-        'on':
-          COMMITTED: verify-allocate-address
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-allocate-address
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-allocate-address:
-        verify: mas.establishment.address_ready
-        'on':
-          PASS: update-policy
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-allocate-address:
-        reconcile: allocate-address
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      update-policy:
-        call: ca.pdu_session.policy.update
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          contextStateRef:
-            from: create-context.output.stateRef
-          policyStateRef:
-            from: create-policy.output.stateRef
-          addressStateRef:
-            from: allocate-address.output.stateRef
-          sessionKeys:
-            from: create-context.output.session_keys
-          ueAddress:
-            from: allocate-address.output.ue_addr
-          policyAssociationId:
-            from: create-policy.output.policy_assoc_id
-        'on':
-          COMMITTED: verify-update-policy
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-update-policy
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-update-policy:
-        verify: mas.establishment.policy_updated
-        'on':
-          PASS: create-charging
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-update-policy:
-        reconcile: update-policy
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      create-charging:
-        call: ca.pdu_session.charging.create
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          updatedPolicyStateRef:
-            from: update-policy.output.stateRef
-          ratingGroupRefs:
-            value: "default"
-        'on':
-          COMMITTED: verify-create-charging
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-create-charging
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-create-charging:
-        verify: mas.establishment.charging_owned
-        'on':
-          PASS: establish-user-plane
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-create-charging:
-        reconcile: create-charging
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      establish-user-plane:
-        call: ca.pdu_session.user_plane.establish
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          updatedPolicyStateRef:
-            from: update-policy.output.stateRef
-          anchorStateRef:
-            from: select-anchor.output.stateRef
-          addressStateRef:
-            from: allocate-address.output.stateRef
-          upIntent:
-            from: update-policy.output.up_intent
-          upAnchor:
-            from: select-anchor.output.up_anchor
-          ueAddress:
-            from: allocate-address.output.ue_addr
-        'on':
-          COMMITTED: verify-establish-user-plane
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-establish-user-plane
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-establish-user-plane:
-        verify: mas.establishment.initial_resources_ready
-        'on':
-          PASS: confirm-address
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-establish-user-plane:
-        reconcile: establish-user-plane
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      confirm-address:
-        call: ca.pdu_session.address.confirm
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          addressStateRef:
-            from: allocate-address.output.stateRef
-          allocator:
-            value: "LOCAL_POOL"
-          ueAddress:
-            from: allocate-address.output.ue_addr
-        'on':
-          COMMITTED: verify-confirm-address
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-confirm-address
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-confirm-address:
-        verify: mas.establishment.address_confirmed
-        'on':
-          PASS: signal-access
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-confirm-address:
-        reconcile: confirm-address
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      signal-access:
-        call: ca.pdu_session.access.signal
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          contextStateRef:
-            from: create-context.output.stateRef
-          addressStateRef:
-            from: confirm-address.output.stateRef
-          userPlaneStateRef:
-            from: establish-user-plane.output.stateRef
-          sessionKeys:
-            from: create-context.output.session_keys
-          ueAddress:
-            from: allocate-address.output.ue_addr
-          n4Seid:
-            from: establish-user-plane.output.n4_seid
-        'on':
-          COMMITTED: verify-signal-access
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-signal-access
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-signal-access:
-        verify: mas.establishment.ran_accepted
-        'on':
-          PASS: activate-forwarding
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-signal-access:
-        reconcile: signal-access
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      activate-forwarding:
-        call: ca.pdu_session.user_plane.activate
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          userPlaneStateRef:
-            from: establish-user-plane.output.stateRef
-          ranStateRef:
-            from: signal-access.output.stateRef
-          anTunnelTeid:
-            from: signal-access.output.an_tunnel_teid
-          anTunnelIp:
-            from: signal-access.output.an_tunnel_ip
-          n4Seid:
-            from: establish-user-plane.output.n4_seid
-        'on':
-          COMMITTED: verify-activate-forwarding
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-activate-forwarding
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-activate-forwarding:
-        verify: mas.establishment.forwarding_ready
-        'on':
-          PASS: emit-events
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-activate-forwarding:
-        reconcile: activate-forwarding
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      emit-events:
-        call: ca.pdu_session.events.emit
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          contextStateRef:
-            from: create-context.output.stateRef
-          forwardingStateRef:
-            from: activate-forwarding.output.stateRef
-          eventName:
-            value: "ESTABLISHED"
-          sessionKeys:
-            from: create-context.output.session_keys
-        'on':
-          COMMITTED: verify-emit-events
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-emit-events
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-emit-events:
-        verify: mas.establishment.events_accounted
-        'on':
-          PASS: finalize-resources
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-emit-events:
-        reconcile: emit-events
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      finalize-resources:
-        call: ca.pdu_session.resources.finalize
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-          eventsStateRef:
-            from: emit-events.output.stateRef
-          forwardingStateRef:
-            from: activate-forwarding.output.stateRef
-        'on':
-          COMMITTED: verify-finalize-resources
-          NOT_COMMITTED: cleanup
-          OUTCOME_UNKNOWN: reconcile-finalize-resources
-          FAILED: cleanup
-          DENIED: cleanup
-      verify-finalize-resources:
-        verify: mas.establishment.resources_managed
-        'on':
-          PASS: done
-          FAIL: cleanup
-          UNKNOWN: unresolved
-      reconcile-finalize-resources:
-        reconcile: finalize-resources
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      cleanup:
-        call: ca.pdu_session.resources.cleanup
-        with:
-          ueRef:
-            from: input.ue
-          ingressRef:
-            from: input.ingress
-          lifecycleRef:
-            from: input.lifecycle
-          pduSessionId:
-            from: input.pduSessionId
-          pti:
-            from: input.pti
-          requestType:
-            from: input.requestType
-          dnn:
-            from: input.dnn
-          sNssai:
-            from: input.sNssai
-          servingPlmn:
-            from: input.servingPlmn
-          requestedPduSessionType:
-            from: input.requestedPduSessionType
-          requestedSscMode:
-            from: input.requestedSscMode
-        'on':
-          COMMITTED: verify-cleanup
-          NOT_COMMITTED: safe-stopped
-          OUTCOME_UNKNOWN: reconcile-cleanup
-          FAILED: safe-stopped
-          DENIED: safe-stopped
-      verify-cleanup:
-        verify: mas.establishment.cleanup_complete
-        'on':
-          PASS: failed
-          FAIL: safe-stopped
-          UNKNOWN: unresolved
-      reconcile-cleanup:
-        reconcile: cleanup
-        'on':
-          COMMITTED: safe-stopped
-          NOT_COMMITTED: safe-stopped
-          UNRESOLVED: unresolved
-      done:
-        terminal: SUCCEEDED
-      failed:
-        terminal: FAILED
-      unresolved:
-        terminal: UNRESOLVED
-      safe-stopped:
-        terminal: SAFE_STOPPED
+# CA-SL 1.6.0 Procedure — establish-pdu-session-mas
+#
+# One static DAG. Every Operation / Observation argument is an explicit SourcePath or a
+# YAML scalar; Owner outputs are bound only through the exact producing node.
+#
+# Terminal note: the frozen Compiler /2 Check surface used for local evidence accepts
+# only SUCCEEDED / FAILED invocation terminals. The author still declares the exact
+# UNKNOWN / OUTCOME_UNKNOWN route keys; they fail closed to FAILED because the
+# UNRESOLVED / SAFE_STOPPED terminal tokens are not accepted by this Compiler build.
+start: admit_request
+inputs:
+  supi: context.request.supi
+  pduSessionId: context.request.pduSessionId
+  dnn: context.request.dnn
+  sNssai: context.request.sNssai
+nodes:
+  admit_request:
+    precondition:
+      predicates:
+        - predicate: pdu.establish.request.admitted
+          arguments:
+            - inputs.supi
+            - inputs.pduSessionId
+            - inputs.dnn
+      routes:
+        PASS: decode_n1
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  # Published Provider v3.0.0 READ: the retained N1 5GSM PDU Session Establishment
+  # Request is decoded from the Host-owned private artifact slot. The raw bytes are never
+  # Skill arguments and the decoded result never replaces Owner commit proof.
+  decode_n1:
+    observation:
+      capability: protocol.nas.5gsm.decode
+      arguments: {}
+      routes:
+        FAILED: FAILED
+        DENIED: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.n1_request_admitted
+          arguments:
+            - decode_n1.observation.output
+            - inputs.dnn
+            - inputs.sNssai.sst
+            - inputs.sNssai.sd
+      routes:
+        PASS: validate_subscription
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  validate_subscription:
+    operation:
+      capability: mas.sc.subscription.validate
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        dnn: inputs.dnn
+        sNssai: inputs.sNssai
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.subscription_valid
+          arguments:
+            - validate_subscription.operation.output
+      routes:
+        PASS: secondary_auth
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  secondary_auth:
+    operation:
+      capability: mas.saa.secondary.auth
+      arguments:
+        ue_identity: inputs.supi
+        required: "0"
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.secondary_auth_disposed
+          arguments:
+            - secondary_auth.operation.output
+      routes:
+        PASS: create_context
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  create_context:
+    operation:
+      capability: mas.sc.context.create
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        dnn: inputs.dnn
+        sNssai: inputs.sNssai
+        subSummary: validate_subscription.operation.output.sub_summary
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.context_ready
+          arguments:
+            - create_context.operation.output
+      routes:
+        PASS: register_uecm
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  register_uecm:
+    operation:
+      capability: mas.sc.uecm.register
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        sessionKeys: create_context.operation.output.session_keys
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.uecm_registered
+          arguments:
+            - register_uecm.operation.output
+      routes:
+        PASS: create_policy
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  # Policy association is created before anchor selection and address allocation.
+  create_policy:
+    operation:
+      capability: mas.pa.sm.policy.create
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        dnn: inputs.dnn
+        sNssai: inputs.sNssai
+        pduSessionType: "IPV4"
+        sessionKeys: create_context.operation.output.session_keys
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.policy_created
+          arguments:
+            - create_policy.operation.output
+      routes:
+        PASS: decide_anchor
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  decide_anchor:
+    operation:
+      capability: mas.ups.anchor.decide
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        dnn: inputs.dnn
+        sNssai: inputs.sNssai
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.anchor_decided
+          arguments:
+            - decide_anchor.operation.output
+      routes:
+        PASS: allocate_address
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  allocate_address:
+    operation:
+      capability: mas.iam.address.allocate
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        dnn: inputs.dnn
+        allocator: "LOCAL_POOL"
+        upAnchorReady: decide_anchor.operation.output.up_anchor
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.address_allocated
+          arguments:
+            - allocate_address.operation.output
+      routes:
+        PASS: update_policy
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  # Same policy association, updated with the actually allocated address.
+  update_policy:
+    operation:
+      capability: mas.pa.sm.policy.update
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        dnn: inputs.dnn
+        sNssai: inputs.sNssai
+        pduSessionType: "IPV4"
+        sessionKeys: create_context.operation.output.session_keys
+        ueAddrAllocated: allocate_address.operation.output.ue_addr
+        policyAssociationId: create_policy.operation.output.policy_assoc_id
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.policy_updated
+          arguments:
+            - update_policy.operation.output
+      routes:
+        PASS: create_charging
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  create_charging:
+    operation:
+      capability: mas.ca.charging.create
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        ratingGroupRefs: "default"
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.charging_created
+          arguments:
+            - create_charging.operation.output
+      routes:
+        PASS: create_user_plane
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  create_user_plane:
+    operation:
+      capability: mas.upn.up.session.create
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        upIntent: update_policy.operation.output.up_intent
+        upAnchorReady: decide_anchor.operation.output.up_anchor
+        ueAddrAllocated: allocate_address.operation.output.ue_addr
+        dnn: inputs.dnn
+        sNssai: inputs.sNssai
+        pduSessionType: "IPV4"
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.user_plane_created
+          arguments:
+            - create_user_plane.operation.output
+      routes:
+        PASS: signal_access
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  signal_access:
+    operation:
+      capability: mas.ssm.ue.an.signal
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        sessionKeys: create_context.operation.output.session_keys
+        ueAddrAllocated: allocate_address.operation.output.ue_addr
+        n4Seid: create_user_plane.operation.output.n4_seid
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.ran_ready
+          arguments:
+            - signal_access.operation.output
+      routes:
+        PASS: activate_forwarding
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  # Forwarding on the same user-plane session using the resulting access tunnel.
+  activate_forwarding:
+    operation:
+      capability: mas.upn.up.session.modify
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        anTunnelTeid: signal_access.operation.output.an_tunnel_teid
+        anTunnelIp: signal_access.operation.output.an_tunnel_ip
+        n4Seid: create_user_plane.operation.output.n4_seid
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.forwarding_ready
+          arguments:
+            - activate_forwarding.operation.output
+      routes:
+        PASS: emit_events
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  emit_events:
+    operation:
+      capability: mas.se.establishment-event.record
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        event: "ESTABLISHED"
+        sessionKeys: create_context.operation.output.session_keys
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.events_recorded
+          arguments:
+            - emit_events.operation.output
+      routes:
+        PASS: confirm_context
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  # Published Provider READ: independent SC context read-back for the final proof.
+  confirm_context:
+    observation:
+      capability: openamsm.smf.mas.context.read
+      arguments:
+        supi: inputs.supi
+        pduSessionId: inputs.pduSessionId
+        contextKind: "sc"
+      routes:
+        FAILED: FAILED
+        DENIED: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.establish.completed
+          arguments:
+            - confirm_context.observation.output
+            - activate_forwarding.operation.output
+            - emit_events.operation.output
+      routes:
+        PASS: SUCCEEDED
+        FAIL: FAILED
+        UNKNOWN: FAILED

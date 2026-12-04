@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:connectionagent:ca:context:pdu-session-release-request:v1",
+  "title": "Host Context view of an admitted UE-requested PDU Session Release request",
+  "description": "CANDIDATE Host Context Schema (TEST_FIXTURE_ONLY); see CANDIDATE-NOTICE.md. Grants no Capability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["supi", "pduSessionId", "entryKind", "trigger", "pti", "requestKind"],
+  "properties": {
+    "supi": { "type": "string", "minLength": 1 },
+    "pduSessionId": { "type": "integer", "minimum": 1, "maximum": 15 },
+    "entryKind": { "type": "string", "const": "UE_INITIATED" },
+    "trigger": { "type": "integer", "minimum": 1, "maximum": 7 },
+    "pti": { "type": "string", "minLength": 1 },
+    "requestKind": { "type": "string", "const": "RELEASE" }
+  }
+}

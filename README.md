@@ -6,22 +6,25 @@ ConnectionAgent Skill Language (CA-SL) describes how a Skill declares its inputs
 
 ## Current release
 
-**CA-SL v1alpha5** (connectionagent.io/v1alpha5) is the current language identifier. The 2026-11-17 release remains the published baseline; a 2026-11-25 same-version refresh proposal adds optional Assurance and contract.when. The [release record](docs/releases/ca-sl-v1alpha5.md) distinguishes the published baseline from the proposed revision.
+**CA-SL 1.6.0** (`connectionagent.io/v1.6.0`) is the only new authoring language. Its source record is [docs/releases/ca-sl-1.6.0.md](docs/releases/ca-sl-1.6.0.md); final tag/asset publication is owned by CI, not this repository state.
 
-- Read the [language specification](docs/skill-language-spec.md) for syntax and semantics.
-- Use the [authoring guide](docs/authoring.md) to write a Skill.
+- Use the [CA-SL 1.6.0 language specification](docs/skill-language-spec.v1.6.0.zh-CN.md), [author profile](contracts/ca-sl-1.6.0/author-profile.json) and [author schemas](contracts/ca-sl-1.6.0/schemas).
 - See the [documentation index](docs/README.md) for schemas, diagnostics, and historical material.
+- The historical **CA-SL v1alpha5** material ([release record](docs/releases/ca-sl-v1alpha5.md)) remains read-only audit evidence. No v1alpha5 compatibility, alias, conversion, fallback or dual-acceptance path exists.
 
-## Examples
+## Active CA-SL 1.6.0 Skills
 
-| Skill | What it shows |
+| Skill | Lifecycle |
 | --- | --- |
-| [Conventional 5G Core PDU Session](examples/skills/establish-pdu-session/SKILL.md) | A UE-requested session with an inbound event wait and an explicit final Postcondition. |
-| [OpenAMSM MAS PDU Session](examples/skills/establish-pdu-session-mas/SKILL.md) | A policy-first session flow based on the OpenAMSM NW Agent plan. |
-| [OpenAMSM MAS Modify](examples/skills/modify-pdu-session-mas/SKILL.md) | A source-aligned Modify Procedure with separate UPN mutation occurrences and Host-classified entry variants. |
-| [OpenAMSM MAS Release](examples/skills/release-pdu-session-mas/SKILL.md) | A source-aligned Release Procedure with explicit numeric trigger mapping and no automatic compensation / replan. |
+| [`establish-pdu-session-mas`](skills/establish-pdu-session-mas/SKILL.md) | Create — policy-first initial PDU Session Establishment through the OpenAMSM SMF MAS Owner transaction. |
+| [`modify-pdu-session-mas`](skills/modify-pdu-session-mas/SKILL.md) | Modify — UE-requested QoS modification, decoded with the published Provider NAS 5GSM Codec READ. |
+| [`release-pdu-session-mas`](skills/release-pdu-session-mas/SKILL.md) | Release — UE-requested Scheme C release with N1/N2 command build and confirmations. |
 
-The [examples](examples/README.md) illustrate v1alpha5 source. Linking and running them requires trusted Owner contracts and deployment bindings. Product qualification is tracked in the release record.
+The three Skills are re-authored CA-SL 1.6.0 YAML-only packages; their coverage, archive location and local Compiler evidence are recorded in [docs/skills/mas-lifecycle-1.6.0.md](docs/skills/mas-lifecycle-1.6.0.md). Local Compiler Check/Build/Verify evidence is **not** Runtime, Owner, Provider, 5GC E2E or Bundle publication.
+
+## Archived v1alpha5 Skill sources
+
+The pre-1.6.0 v1alpha5 Skill sources and their language-specific docs are moved read-only to [archive/v1alpha5/](archive/v1alpha5/README.md): the conventional 5G Core PDU Session, the OpenAMSM MAS PDU Session, Modify and Release examples, and the earlier `skills/establish-pdu-session-mas` package. They are not an active authoring path.
 
 ## Local verification
 

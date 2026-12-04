@@ -125,7 +125,7 @@ class CompilerProjectGateTest(unittest.TestCase):
         expected = "urn:openamsm:mas:tool-contracts"
         for skill_name in MODULE.SKILLS:
             contract = (
-                MODULE.REPO / "examples" / "skills" / skill_name
+                MODULE.REPO / "archive" / "v1alpha5" / "examples" / "skills" / skill_name
                 / "assurance" / "contract.yaml"
             ).read_text(encoding="utf-8")
             aliases = MODULE.dependency_aliases(contract)

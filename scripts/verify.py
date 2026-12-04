@@ -15,9 +15,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_ROOT = ROOT / "skills"
-EXAMPLES_ROOT = ROOT / "examples" / "skills"
-PDU_SKILLS = ("establish-pdu-session", "establish-pdu-session-mas")
+# CA-SL v1alpha5 Skill sources and their language-specific docs are read-only history.
+EXAMPLES_ROOT = ROOT / "archive" / "v1alpha5" / "examples" / "skills"
+PDU_SKILLS = ("establish-pdu-session",)
 MAS_LIFECYCLE_EXAMPLES = ("modify-pdu-session-mas", "release-pdu-session-mas")
+# Active CA-SL 1.6.0 PDU Session lifecycle Skills re-authored for issue #104.
+CA_SL_160_LIFECYCLE_SKILLS = (
+    "establish-pdu-session-mas",
+    "modify-pdu-session-mas",
+    "release-pdu-session-mas",
+)
 ASSURANCE_FILES = ("contract.yaml", "procedure.yaml", "predicates.yaml")
 REQUEST_SCHEMA_RE = re.compile(
     r"""(?m)^[ \t]*requestSchema:[ \t]*(?P<quote>['"]?)(?P<path>[^\s'"#]+)(?P=quote)[ \t]*(?:#.*)?$"""
@@ -178,6 +185,54 @@ def validate_current_skill(skill_name: str, errors: list[str]) -> None:
             errors.append(f"{path.relative_to(ROOT)}: Predicate Script input schemas are derived, not authored")
 
 
+def validate_ca_sl_160_lifecycle_skill(skill_name: str, errors: list[str]) -> None:
+    """Structural source hygiene for an active CA-SL 1.6.0 lifecycle Skill.
+
+    This is not a language/Compiler check. It only proves that the active package is a
+    CA-SL 1.6.0 YAML-only Assurance package and does not smuggle in v1alpha5 syntax,
+    a Python procedure or a second Runtime.
+    """
+    skill = SKILLS_ROOT / skill_name
+    package = skill.relative_to(ROOT)
+    if not skill.is_dir():
+        errors.append(f"{package}: active CA-SL 1.6.0 Skill package is missing")
+        return
+    if not (skill / "SKILL.md").is_file():
+        errors.append(f"{package}: missing SKILL.md")
+        return
+    skill_md = (skill / "SKILL.md").read_text(encoding="utf-8")
+    if "connectionagent.io/v1.6.0" not in skill_md:
+        errors.append(f"{package}/SKILL.md: must state the CA-SL 1.6.0 language target")
+    if re.search(r"(?m)^when\s*:", skill_md.split("---", 2)[1] if skill_md.startswith("---") else ""):
+        errors.append(f"{package}/SKILL.md: when is forbidden in SKILL.md Front Matter")
+
+    assurance = skill / "assurance"
+    for name in ASSURANCE_FILES:
+        if not (assurance / name).is_file():
+            errors.append(f"{package}: missing assurance/{name}")
+    if not (assurance / "contract.yaml").is_file():
+        return
+    contract = (assurance / "contract.yaml").read_text(encoding="utf-8")
+    for forbidden in ("apiVersion:", "kind: SkillContract", "goal:", "entryProcedure:", "allowedResources:", "localTools:"):
+        if re.search(r"(?m)^" + re.escape(forbidden), contract):
+            errors.append(f"{package}/assurance/contract.yaml: v1alpha5 field is forbidden: {forbidden}")
+    if re.search(r"(?m)^when\s*:", contract) and "event.type" not in contract:
+        errors.append(f"{package}/assurance/contract.yaml: when must be a CEL expression over event.type")
+    if not REQUEST_SCHEMA_RE.search(contract):
+        errors.append(f"{package}/assurance/contract.yaml: requestSchema is required for a typed request")
+
+    procedure = assurance / "procedure.yaml"
+    if procedure.is_file():
+        source = procedure.read_text(encoding="utf-8")
+        if re.search(r"(?m)^\s*(tool|wait|await|procedures)\s*:", source):
+            errors.append(f"{package}/assurance/procedure.yaml: unsupported v1alpha5/wait syntax")
+        if re.search(r"(?m)^\s*terminal:\s*", source):
+            errors.append(f"{package}/assurance/procedure.yaml: terminal statuses are route targets, not nodes")
+
+    if (skill / "procedure.py").exists():
+        errors.append(f"{package}: a Python procedure is forbidden; the procedure is assurance/procedure.yaml")
+
+
 def validate_semantic_tokens(errors: list[str]) -> None:
     path = ROOT / "language" / "semantic-tokens.v1.json"
     try:
@@ -235,20 +290,23 @@ def main() -> None:
     for name in PDU_SKILLS:
         validate_current_skill(name, errors)
 
+    for name in CA_SL_160_LIFECYCLE_SKILLS:
+        validate_ca_sl_160_lifecycle_skill(name, errors)
+
     examples = sorted(path for path in EXAMPLES_ROOT.glob("*") if path.is_dir())
     example_names = {path.name for path in examples}
-    for name in PDU_SKILLS:
+    for name in PDU_SKILLS + CA_SL_160_LIFECYCLE_SKILLS:
         if name not in example_names:
-            errors.append(f"examples/skills/{name}: missing example package")
+            errors.append(f"archive/v1alpha5/examples/skills/{name}: missing archived example package")
     for name in MAS_LIFECYCLE_EXAMPLES:
         if name not in example_names:
-            errors.append(f"examples/skills/{name}: missing MAS lifecycle Procedure example")
+            errors.append(f"archive/v1alpha5/examples/skills/{name}: missing archived MAS lifecycle Procedure example")
             continue
         mapping = EXAMPLES_ROOT / name / "references" / "openamsm-operation-mapping.md"
         if not mapping.is_file():
-            errors.append(f"examples/skills/{name}: missing pinned OpenAMSM operation mapping")
+            errors.append(f"archive/v1alpha5/examples/skills/{name}: missing pinned OpenAMSM operation mapping")
         elif "Qualification scenario matrix" not in mapping.read_text(encoding="utf-8"):
-            errors.append(f"examples/skills/{name}: missing explicit qualification scenario matrix")
+            errors.append(f"archive/v1alpha5/examples/skills/{name}: missing explicit qualification scenario matrix")
     for example in examples:
         validate_package_layout(example, errors)
         validate_assurance_references(example, errors)
@@ -265,8 +323,9 @@ def main() -> None:
     fail(errors)
 
     print(f"PACKAGE_LAYOUT_OK ({len(packages)} Skill directories)")
-    print("CURRENT_5GC_SOURCE_OK (2 official packages)")
-    print(f"V1ALPHA5_EXAMPLE_SOURCE_OK ({len(examples)} packages)")
+    print("CURRENT_5GC_SOURCE_OK (1 official v1alpha5 package)")
+    print("CA_SL_160_LIFECYCLE_SOURCE_OK (3 active 1.6.0 packages)")
+    print(f"V1ALPHA5_ARCHIVED_EXAMPLE_SOURCE_OK ({len(examples)} archived packages)")
     print("SCRIPT_CONTRACT_SHAPE_OK")
     print("IMPORTED_TOOL_CATALOG_OK (12 Operations)")
     print("SEMANTIC_TOKEN_REGISTRY_OK (v0.2.0)")

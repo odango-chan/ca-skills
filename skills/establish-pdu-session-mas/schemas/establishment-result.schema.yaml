@@ -1,0 +1,42 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "urn:ca-skills:ca-sl-1.6.0:establish-pdu-session-mas:establishment-result:v1"
+title: Initial PDU Session Establishment result projection (Skill-owned)
+description: >-
+  Shared, documentation-only projection of the verified establishment facts for this
+  exact occurrence. It is a Skill Package shared resource, not a Compiler output
+  contract: a CA-SL 1.6.0 Skill's completion proof is the final Postcondition PASS that
+  routes the Invocation to SUCCEEDED.
+type: object
+additionalProperties: false
+required:
+  - supi
+  - pduSessionId
+  - sessionKeys
+  - ueAddress
+  - n4Seid
+  - forwardingReady
+  - eventRecorded
+  - contextAvailable
+properties:
+  supi:
+    type: string
+    minLength: 1
+  pduSessionId:
+    type: integer
+    minimum: 1
+    maximum: 15
+  sessionKeys:
+    type: string
+    minLength: 1
+  ueAddress:
+    type: string
+    minLength: 1
+  n4Seid:
+    type: string
+    minLength: 1
+  forwardingReady:
+    type: boolean
+  eventRecorded:
+    type: boolean
+  contextAvailable:
+    type: boolean

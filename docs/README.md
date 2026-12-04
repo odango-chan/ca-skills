@@ -14,7 +14,8 @@
 
 - Authoring guide · [English](authoring.md) / [中文](authoring.zh-CN.md)
 - Package structure · [Layout](project-layout.md), [authoring model](authoring-model.md) and [Schema ownership](schema-ownership.md)
-- [Historical v1alpha5 PDU Session examples](../examples/README.md) · 只读旧语言样本，非 1.6.0 合规源码
+- [Active CA-SL 1.6.0 PDU Session lifecycle Skills](skills/mas-lifecycle-1.6.0.md) · Create / Modify / Release re-authored source, archive location and local Compiler evidence
+- [Historical v1alpha5 PDU Session sources](../archive/v1alpha5/README.md) · 只读旧语言样本，非 1.6.0 合规源码
 - [MAS Modify / Release source mapping](mas-lifecycle-source-mapping.md) · pinned OES steps, callable identities and candidate Schemas
 - [MAS Modify / Release Owner contract](mas-lifecycle-owner-contract.md) · mutation outcomes, receipts, Evidence and Scope
 - [MAS Modify / Release acceptance matrix](mas-lifecycle-acceptance-matrix.md) · static regression coverage and unrun runtime cases
@@ -23,8 +24,9 @@
 
 | Path | Contents |
 | --- | --- |
-| [`examples/`](../examples/README.md) | Current-language authoring examples |
-| [`skills/`](../skills/README.md) | Historical source packages used as behavior fixtures |
+| [`archive/v1alpha5/`](../archive/v1alpha5/README.md) | Read-only v1alpha5 Skill sources and language-specific docs (moved by issue #104) |
+| [`skills/`](../skills/README.md) | Active CA-SL 1.6.0 lifecycle packages and the legacy conventional package |
+| [`contracts/ca-sl-1.6.0/`](../contracts/ca-sl-1.6.0/author-profile.json) | 1.6.0 author profile, author schemas and the CANDIDATE host-context fixture |
 | [`lib/`](../lib/README.md) | Imported legacy ToolCatalog snapshot |
 | [`language/`](../language/README.md) and [`spec/`](../spec) | Historical semantic-token registries |
 | [`scripts/`](../scripts) and [`tests/`](../tests) | Source and document verification |

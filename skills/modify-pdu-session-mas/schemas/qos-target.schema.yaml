@@ -1,0 +1,35 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "urn:ca-skills:ca-sl-1.6.0:modify-pdu-session-mas:qos-target:v1"
+title: Normalized requested QoS target of one 5GSM modification flow
+description: >-
+  Closed Skill-owned type of the normalized requested QoS target. Values are the
+  canonical decimal strings of the Owner contract; the Skill never converts, clamps or
+  authorizes them, and the Owner validates them against the authorized session state.
+type: object
+additionalProperties: false
+required:
+  - qfi
+  - five_qi
+  - gfbr_ul
+  - gfbr_dl
+  - mfbr_ul
+  - mfbr_dl
+properties:
+  qfi:
+    type: string
+    minLength: 1
+  five_qi:
+    type: string
+    minLength: 1
+  gfbr_ul:
+    type: string
+    minLength: 1
+  gfbr_dl:
+    type: string
+    minLength: 1
+  mfbr_ul:
+    type: string
+    minLength: 1
+  mfbr_dl:
+    type: string
+    minLength: 1

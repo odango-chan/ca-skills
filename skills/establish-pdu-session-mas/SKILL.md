@@ -1,108 +1,84 @@
 ---
 name: establish-pdu-session-mas
-description: Fulfil an admitted UE-requested initial PDU Session Establishment using governed session-management capabilities backed by SMF MAS.
+description: Fulfil an admitted UE-requested initial PDU Session Establishment through the published OpenAMSM SMF MAS 1.6.0 Owner capabilities.
 ---
 
-# Establish PDU Session through SMF MAS
+# Establish PDU Session through the OpenAMSM SMF MAS (CA-SL 1.6.0)
+
+**Language target:** `connectionagent.io/v1.6.0` only. There is no v1alpha5 compatibility
+path, alias, fallback or migration. The former v1alpha5 source of this Skill is read-only
+history under [`archive/v1alpha5/skills/establish-pdu-session-mas/`](../../../archive/v1alpha5/skills/establish-pdu-session-mas/SKILL.md).
 
 ## When to use
 
-Use this Skill only for one clearly identified, admitted **initial UE-requested PDU
-Session Establishment**. It does not itself execute a generic session
-modification, release or Service Request activation.
+Use this Skill for one clearly identified, admitted **initial UE-requested PDU Session
+Establishment** (`event.type == "nsmf.create-sm-context"`). The admitted profile is a local,
+non-roaming IPv4 session with an explicit DNN, S-NSSAI and **no required secondary
+authentication**.
 
-The first candidate profile is a local, non-roaming IPv4 session with SSC mode
-1, an explicit DNN and S-NSSAI, one default non-GBR flow, and **no required
-secondary authentication**. The request, subscription and active deployment
-facts must all support this profile. The absence of a secondary-authentication
-requirement is not proof that any required no-auth handling has already occurred.
+Do not use it for a generic Service Request, session modification, session release,
+AMF-initiated release, or a late N1/N2 continuation of an earlier occurrence. Do not
+invent a SUPI, PDU Session ID, DNN or S-NSSAI, and do not silently select another profile.
+If the exact UE, PDU Session and request occurrence cannot be established, stop.
 
-Do not reinterpret an unsupported request, invent missing identifiers or silently
-select another profile. If the exact UE, PDU Session, request occurrence,
-session identity or execution ownership cannot be established, stop rather than
-guess.
+## Deterministic source of truth
 
-## Business facts and progression
+The deterministic contract is the CA-SL 1.6.0 Assurance in this package:
+`assurance/contract.yaml`, `assurance/procedure.yaml`, `assurance/predicates.yaml` and the
+Skill-owned `schemas/*.schema.yaml`. There is no Python procedure, no generated
+procedure and no local Script in this package.
 
-The admitted request must first be eligible for this establishment operation,
-including the correct lifecycle, unique execution ownership and usable
-subscription. A subscription validation result must establish that the requested
-DNN, slice, session type and SSC mode are permitted. A protocol acknowledgement
-or a summary without the relevant subscription restrictions is not sufficient.
+## Business semantics
 
-For the MAS **policy-first** establishment profile, the important business
-dependencies are:
+- The normalized request is admitted first and the retained N1 PDU Session Establishment
+  Request (5GSM `0xC1`) is decoded with the published Provider v3.0.0 READ Capability
+  `protocol.nas.5gsm.decode`. A non-CREATE/establishment N1, an unqualified decode, or a
+  DNN / S-NSSAI that disagrees with the request fails closed.
+- Subscription validation must produce the Owner's `sc.subscription-validated` evidence;
+  a protocol acknowledgement without the subscription restriction summary is not enough.
+- Secondary authentication disposition is explicitly settled (the admitted profile skips
+  it under the published Owner contract) before any session context is created.
+- The SM Context, UECM registration and the initial policy association are created in the
+  published Owner order. The policy association is created **before** anchor selection and
+  address allocation; after the address exists the same policy association is updated
+  with the actual allocated address.
+- Anchor decision, address allocation and charging follow using the current authorized
+  policy. The initial N4 session is created on that same session occurrence; the UE/RAN
+  access is signalled and the access tunnel is applied to the same user-plane session
+  (`mas.upn.up.session.modify`).
+- The establishment event is recorded and the final SC context is read back with the
+  published Provider READ Capability `openamsm.smf.mas.context.read`. Completion requires
+  an `AVAILABLE` SC context plus the forwarding and event facts, not merely successful
+  action responses.
 
-- Create the correct SM context from the validated subscription and establish
-  its exact resource identity. Required UE registration and secondary-auth
-  disposition must be accounted for, even if a particular admitted profile may
-  legitimately skip an optional operation.
-- The initial policy association is created **before** user-plane anchor
-  selection and address allocation. Once an address has been allocated, the
-  policy must be updated using that actual address and the same policy
-  association. The current authorized policy, QoS and user-plane intent are the
-  *updated* values, not assumptions from the initial policy result.
-- Select an authorized user-plane anchor, allocate and (when required) confirm
-  the address, then establish charging and initial user-plane resources using
-  the current authorized policy and the same session occurrence.
-- Deliver the authorized UE/RAN setup and wait for the **SMF-adopted RAN
-  result**, not merely a transfer acknowledgement. Activate downlink
-  forwarding on the **same user-plane session instance** using the resulting
-  access tunnel, and account for any required establishment notification.
-
-Each step needs its actual producer and current-session evidence. Do not
-substitute a request value for an observed allocated address; do not substitute
-a previous policy result for an updated one; do not substitute an unrelated N4
-SEID or a stale RAN tunnel for the current session.
-
-The external MAS workflow is not permission to bypass the selected Skill's
-admitted execution or to start a second, competing workflow for this session.
-
-## What must be known
-
-Before progressing beyond a stage, establish the relevant facts from the
-available trusted capabilities and current evidence:
-
-- The exact UE, request, ingress, lifecycle, SM context and session generation
-  belong to this invocation.
-- The subscription and resulting policy authorize the effective DNN, slice,
-  session type, SSC mode, UE address, QoS and user-plane intent.
-- The initial N4 resources exist for this session, and the RAN setup result has
-  actually been adopted by the SMF.
-- The final forwarding update belongs to those same resources and uses the
-  current access tunnel.
-- All created resources and possible late callbacks/results have a known,
-  durable manager or a verifiable release record.
-
-A successful action response is not itself proof of a business postcondition.
-If authoritative evidence is missing, stale, from the wrong producer, or from
-a different session generation, the business fact remains **UNKNOWN**.
+Every step binds the exact producer input and the exact current-session output. A value is
+never copied from a request field where the Owner/Provider must observe it (allocated
+address, N4 SEID, access tunnel), and a previous action response is never used as proof of
+a later business fact.
 
 ## Completion
 
-Completion requires all of the following for this exact establishment
-occurrence:
+For this exact establishment occurrence, completion requires all of the following:
 
-1. The SMF has adopted the relevant RAN setup result.
-2. Downlink forwarding is ready on the same user-plane session.
-3. Resource and late-result responsibility has been durably accounted for.
+1. The Owner recorded forwarding readiness on the same user-plane session (`n3_synced`).
+2. The establishment event marker is recorded.
+3. The SC context read-back is `AVAILABLE`.
 
-These conditions must be independently verified. A model response or a network
-success status alone cannot assert completion.
+A model response, an HTTP status or a single successful Owner outcome cannot assert
+completion. The final aggregate Postcondition PASS is the only route to `SUCCEEDED`.
 
 ## Failure and uncertainty
 
-An explicit, proven business rejection follows the admitted failure handling.
-Only confirmed cleanup or a durable owner handoff can settle created-resource
-responsibility. An external best-effort compensation response is not, by itself,
-proof that every resource was released.
+An explicit, proven business rejection follows the fail-closed route of the failing stage.
+After a mutation may have been sent, timeout, disconnect, malformed response or an
+ambiguous error must not be treated as proof that the mutation did not commit: the
+Procedure routes `OUTCOME_UNKNOWN` to `UNRESOLVED` and never retries the mutation under a
+new identity. `FAILED` and `NOT_COMMITTED` are only used where the Owner proof says no
+side effect occurred; otherwise the run stops `SAFE_STOPPED` with responsibility preserved.
 
-After an action may have been sent, timeout, disconnect, malformed response
-or an ambiguous error must not be treated as proof that the action did not
-commit. Preserve the **original** operation identity for reconciliation. Do not
-blindly retry the mutation under a new identity or infer success from a late,
-unrelated response.
+## Qualification boundary
 
-When the state of a mutation or its resources cannot be established, stop
-safely with responsibility preserved. A later continuation requires fresh
-admission and authoritative state; it does not reuse a guessed outcome.
+This is author source plus static Compiler Check/Build evidence only. It is **not** Runtime,
+Owner, Provider, 5GC E2E or product qualification, and the dependency snapshots used for
+local Compiler evidence are marked CANDIDATE where they are not official Interface
+Packages. See `docs/releases/ca-sl-1.6.0.md` and `docs/skills/mas-lifecycle-1.6.0.md`.

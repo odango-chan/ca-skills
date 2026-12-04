@@ -20,7 +20,7 @@ There is **no** v1alpha5 parser compatibility, alias, migration, fallback, mixed
 
 - [CA-SL v1alpha5 normative source](skill-language-spec.v1alpha5.zh-CN.md) and [historical release record](releases/ca-sl-v1alpha5.md).
 - [CA-SL v1alpha4 baseline](skill-language-spec.v1alpha4.zh-CN.md).
-- The historical `examples/skills/`, Wait/Ingress registries and legacy Compiler v2.0.2 checks remain audit/behavior fixtures; they are **not** CA-SL 1.6.0 authoring or Compiler qualification.
+- The archived read-only `archive/v1alpha5/examples/skills/`, Wait/Ingress registries and legacy Compiler v2.0.2 checks remain audit/behavior fixtures; they are **not** CA-SL 1.6.0 authoring or Compiler qualification.
 
 ## Qualification boundary
 
