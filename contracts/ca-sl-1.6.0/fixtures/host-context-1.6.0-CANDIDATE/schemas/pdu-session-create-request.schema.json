@@ -1,0 +1,40 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "urn:connectionagent:ca:context:pdu-session-create-request:v1"
+title: Host Context view of an admitted initial PDU Session Establishment request
+description: >-
+  CANDIDATE Host Context Schema (TEST_FIXTURE_ONLY). The official 1.6.0 Host Context
+  Publisher package is not released; this Schema mirrors the admitted request fields the
+  Procedure needs so local Compiler Check/Build evidence can be produced. It is never an
+  Owner/Provider contract and grants no Capability.
+type: object
+additionalProperties: false
+required:
+  - supi
+  - pduSessionId
+  - dnn
+  - sNssai
+properties:
+  supi:
+    type: string
+    minLength: 1
+  pduSessionId:
+    type: integer
+    minimum: 1
+    maximum: 15
+  dnn:
+    type: string
+    minLength: 1
+  sNssai:
+    type: object
+    additionalProperties: false
+    required:
+      - sst
+      - sd
+    properties:
+      sst:
+        type: integer
+        minimum: 0
+        maximum: 255
+      sd:
+        type: string
+        minLength: 1

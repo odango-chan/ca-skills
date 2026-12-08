@@ -1,0 +1,35 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "urn:ca-skills:ca-sl-1.6.0:modify-pdu-session-mas:modify-request:v1"
+title: PDU Session Modification request (Skill-owned)
+description: >-
+  Normalized business input of an admitted PDU Session Modification. The raw N1 5GSM
+  0xC9 bytes stay in Host-owned artifact slots and are never Skill request fields. The
+  normalized QoS target is the admitted Host-normalized business input; the Procedure
+  independently decodes the retained N1 with the published Provider READ Capability.
+type: object
+additionalProperties: false
+required:
+  - supi
+  - pduSessionId
+  - entryKind
+  - requestKind
+  - qosTarget
+properties:
+  supi:
+    type: string
+    minLength: 1
+  pduSessionId:
+    type: integer
+    minimum: 1
+    maximum: 15
+  entryKind:
+    type: string
+    enum:
+      - UE_INITIATED
+      - AMF_INITIATED
+      - NETWORK_TRIGGERED
+  requestKind:
+    type: string
+    const: MODIFY
+  qosTarget:
+    $ref: qos-target.schema.yaml

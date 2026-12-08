@@ -1,6 +1,6 @@
 # MAS v1alpha5 source-contract closure register
 
-**Scope:** `ca-skills/examples/skills/establish-pdu-session-mas` only. **Status:** SOURCE_CONTRACT_REVIEW; FORMAL_BUILD_BLOCKED / NOT_LINKABLE / NOT_QUALIFIED. This is a source-to-Owner contract inventory, **not** a ToolCatalog, Evidence publication, or deployment authorization.
+**Scope:** `ca-skills/archive/v1alpha5/examples/skills/establish-pdu-session-mas` only. **Status:** SOURCE_CONTRACT_REVIEW; FORMAL_BUILD_BLOCKED / NOT_LINKABLE / NOT_QUALIFIED. This is a source-to-Owner contract inventory, **not** a ToolCatalog, Evidence publication, or deployment authorization.
 
 ## Ownership and initial-ingress boundary
 
@@ -66,9 +66,9 @@ The graph contains precisely these 13 `mas::` callables, and only their 13 reque
 
 ## Current source references
 
-- [Canonical MAS Skill](../examples/skills/establish-pdu-session-mas/SKILL.md)
+- [Canonical MAS Skill](../archive/v1alpha5/examples/skills/establish-pdu-session-mas/SKILL.md)
 - [Compiler v2.0.1 gate](mas-v1alpha5-compiler-gate.md)
-- [MAS source mapping](../examples/skills/establish-pdu-session-mas/references/openamsm-operation-mapping.md)
+- [MAS source mapping](../archive/v1alpha5/examples/skills/establish-pdu-session-mas/references/openamsm-operation-mapping.md)
 - [ca-client-tools candidate](https://github.com/odango-chan/ca-client-tools/tree/main/contracts/mas-owner-candidate/v0.1.0)
 - [ca-skills #71](https://github.com/odango-chan/ca-skills/issues/71)
 - [ca-agent-demo #215](https://github.com/odango-chan/ca-agent-demo/issues/215)

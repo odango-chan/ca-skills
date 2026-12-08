@@ -1,0 +1,86 @@
+# CA-SL 1.6.0 PredicateSet — modify-pdu-session-mas
+predicates:
+  pdu.modify.request.admitted:
+    parameters:
+      - supi: string
+      - pduSessionId: integer
+      - entryKind: string
+      - qfi: string
+      - five_qi: string
+      - gfbr_ul: string
+      - gfbr_dl: string
+      - mfbr_ul: string
+      - mfbr_dl: string
+    evaluator:
+      type: cel
+      expression: >-
+        size(supi) > 0 &&
+        pduSessionId >= 1 &&
+        pduSessionId <= 15 &&
+        (entryKind == "UE_INITIATED" ||
+         entryKind == "AMF_INITIATED" ||
+         entryKind == "NETWORK_TRIGGERED") &&
+        size(qfi) > 0 &&
+        size(five_qi) > 0 &&
+        size(gfbr_ul) > 0 &&
+        size(gfbr_dl) > 0 &&
+        size(mfbr_ul) > 0 &&
+        size(mfbr_dl) > 0
+
+  # Independent admission of the retained N1 5GSM 0xC9 modification request. The
+  # qualification gate is mandatory: status SUCCESS and qualification.qualified == true.
+  # A requested QoS that carries a 5QI without authorization is never admitted (that 5QI
+  # is not an authorized 5QI source), so requestedQosHasUnauthorizedFiveQi must be absent
+  # or false. The header must be present and its PSI must equal the SBI PDU Session ID.
+  #
+  # BLOCKED (language/contract, see SKILL.md): the frozen CA-SL 1.6.0 CEL profile has no
+  # array element access, no macros, no int<->decimal-string conversion and no cross-type
+  # comparison, and SourcePath cannot address requestedQosFlows[0]. The decoded integer
+  # QFI/GFBR/MFBR therefore cannot be bound to, or compared field-by-field with, the Owner
+  # decimal-string parameters. The apply_qos_delta stage below consequently still consumes
+  # the Host-normalized inputs.qosTarget (unchanged legacy behavior) and a
+  # Decode-to-Operation semantic binding MUST NOT be claimed for this Skill. The required
+  # equality gate is the reported minimal blocker; it is not bypassed by a fallback on
+  # decode failure (a failed or unqualified decode fails closed before this stage).
+  pdu.modify.n1_request_admitted:
+    parameters:
+      - decoded: provider::urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3
+      - pduSessionId: integer
+    evaluator:
+      type: cel
+      expression: >-
+        decoded.protocol == "NAS_5GSM" &&
+        decoded.status == "SUCCESS" &&
+        decoded.messageType == "PDU_SESSION_MODIFICATION_REQUEST" &&
+        decoded.lifecycle == "MODIFY" &&
+        decoded.direction == "UE_TO_NETWORK" &&
+        decoded.qualification.qualified == true &&
+        has(decoded.header) &&
+        decoded.header.pduSessionIdentity == pduSessionId &&
+        has(decoded.projection.requestedQosFlows) &&
+        size(decoded.projection.requestedQosFlows) == 1 &&
+        (!has(decoded.projection.requestedQosHasUnauthorizedFiveQi) ||
+         decoded.projection.requestedQosHasUnauthorizedFiveQi == false)
+
+  pdu.modify.qos_delta_applied:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:upn-modify_qos_delta-output
+      - target: schemas/qos-target.schema.yaml
+    evidence:
+      requires:
+        result:
+          - mas::upn.qos-delta-applied
+    evaluator:
+      type: cel
+      expression: >-
+        ((result.qos_delta_state == "APPLIED" &&
+          has(result.n1n2_dispatched) &&
+          result.n1n2_dispatched == "1") ||
+         (result.qos_delta_state == "ALREADY" &&
+          !has(result.n1n2_dispatched))) &&
+        result.qfi == target.qfi &&
+        result.gfbr_ul == target.gfbr_ul &&
+        result.gfbr_dl == target.gfbr_dl &&
+        result.mfbr_ul == target.mfbr_ul &&
+        result.mfbr_dl == target.mfbr_dl &&
+        (!has(result.five_qi) || result.five_qi == target.five_qi)

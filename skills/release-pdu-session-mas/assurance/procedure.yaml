@@ -1,0 +1,242 @@
+# CA-SL 1.6.0 Procedure — release-pdu-session-mas
+#
+# Terminal note: the frozen Compiler /2 Check surface used for local evidence accepts
+# only SUCCEEDED / FAILED invocation terminals. The exact UNKNOWN / OUTCOME_UNKNOWN route
+# keys are still authored and fail closed to FAILED.
+start: admit_request
+inputs:
+  supi: context.request.supi
+  pduSessionId: context.request.pduSessionId
+  entryKind: context.request.entryKind
+  trigger: context.request.trigger
+  pti: context.request.pti
+nodes:
+  admit_request:
+    precondition:
+      predicates:
+        - predicate: release.request.admitted
+          arguments:
+            - inputs.supi
+            - inputs.pduSessionId
+            - inputs.entryKind
+            - inputs.trigger
+      routes:
+        PASS: decode_n1
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  # Published Provider v3.0.0 READ of the retained N1 5GSM 0xD1 release request.
+  decode_n1:
+    observation:
+      capability: protocol.nas.5gsm.decode
+      arguments: {}
+      routes:
+        FAILED: FAILED
+        DENIED: FAILED
+    postcondition:
+      predicates:
+        - predicate: release.n1_request_admitted
+          arguments:
+            - decode_n1.observation.output
+            - inputs.pduSessionId
+      routes:
+        # NOTE (reported blocker, not a claimed PASS): the frozen CA-SL 1.6.0
+        # language cannot bind or strictly compare the decoded integer PTI with the
+        # Owner decimal-string pti input before mas.ssm.n1.release.build (no
+        # int<->string conversion, no cross-type comparison, and SourcePath cannot
+        # address the optional header). The release steps below therefore keep using
+        # inputs.pti; this is execution-path behavior only and the Decode-to-Operation
+        # PTI binding is NOT claimed until the language/contract gap is closed. The
+        # decode gate above (status/qualified/header/PSI) is mandatory.
+        PASS: build_command
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  # The single PTI binding occurrence; builds N1 0xD3 and the N2 release command.
+  # pti comes from the Host-normalized inputs.pti, not from the decoded N1 header: the
+  # language cannot bind/compare the decoded integer PTI (see predicates.yaml BLOCKED
+  # note). Execution-path only; the decode→Owner PTI binding is NOT claimed.
+  build_command:
+    operation:
+      capability: mas.ssm.n1.release.build
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        release: "1"
+        mode: "build"
+        trigger: inputs.trigger
+        pti: inputs.pti
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: release.command_built
+          arguments:
+            - build_command.operation.output
+      routes:
+        PASS: decode_n2_command
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  # Published Provider v3.0.0 READ: independently confirms the built N2 release command.
+  decode_n2_command:
+    observation:
+      capability: protocol.ngap.n2-sm-transfer.decode
+      arguments: {}
+      routes:
+        FAILED: FAILED
+        DENIED: FAILED
+    postcondition:
+      predicates:
+        - predicate: release.n2_command_built
+          arguments:
+            - decode_n2_command.observation.output
+            - build_command.operation.output
+      routes:
+        PASS: confirm_n1
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  confirm_n1:
+    operation:
+      capability: mas.ssm.n1.release.confirm.n1
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        release_confirm: "n1"
+        release_txn: build_command.operation.output.release_txn
+        release_generation: build_command.operation.output.release_generation
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: release.n1_confirmed
+          arguments:
+            - confirm_n1.operation.output
+      routes:
+        PASS: confirm_n2
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  confirm_n2:
+    operation:
+      capability: mas.ssm.n1.release.confirm.n2
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        release_confirm: "n2"
+        release_txn: build_command.operation.output.release_txn
+        release_generation: build_command.operation.output.release_generation
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: release.n2_confirmed
+          arguments:
+            - confirm_n2.operation.output
+      routes:
+        PASS: delete_policy
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  delete_policy:
+    operation:
+      capability: mas.pa.sm.policy.delete
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        release: "1"
+        trigger: inputs.trigger
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: release.policy_deleted
+          arguments:
+            - delete_policy.operation.output
+      routes:
+        PASS: delete_user_plane
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  delete_user_plane:
+    operation:
+      capability: mas.upn.up.session.delete
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        trigger: inputs.trigger
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: release.user_plane_deleted
+          arguments:
+            - delete_user_plane.operation.output
+      routes:
+        PASS: emit_release_event
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  emit_release_event:
+    operation:
+      capability: mas.se.release-event-marker.write
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        ev: "RELEASED"
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: release.event_marker_written
+          arguments:
+            - emit_release_event.operation.output
+      routes:
+        PASS: release_context
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  release_context:
+    operation:
+      capability: mas.sc.context.release
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        release: "1"
+        finalize: "1"
+        trigger: inputs.trigger
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: release.completed
+          arguments:
+            - release_context.operation.output
+            - confirm_n1.operation.output
+            - confirm_n2.operation.output
+      routes:
+        PASS: SUCCEEDED
+        FAIL: FAILED
+        UNKNOWN: FAILED

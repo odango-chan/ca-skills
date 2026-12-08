@@ -23,7 +23,7 @@ SKILLS = (
     "modify-pdu-session-mas",
     "release-pdu-session-mas",
 )
-SOURCE = REPO / "examples" / "skills" / SKILL
+SOURCE = REPO / "archive" / "v1alpha5" / "examples" / "skills" / SKILL
 VERSION = "skillc v2.0.2"
 TARGET = "connectionagent.io/v1alpha5"
 
@@ -175,10 +175,10 @@ def execute(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, help="artifact output directory; omit for Check/Inspect only")
     args = parser.parse_args(argv)
     skill_name = args.skill
-    source = REPO / "examples" / "skills" / skill_name
+    source = REPO / "archive" / "v1alpha5" / "examples" / "skills" / skill_name
     report: dict = {
         "compilerTarget": TARGET,
-        "source": "ca-skills/examples/skills/" + skill_name,
+        "source": "ca-skills/archive/v1alpha5/examples/skills/" + skill_name,
         "qualification": "NOT_QUALIFIED",
         "stages": [],
     }

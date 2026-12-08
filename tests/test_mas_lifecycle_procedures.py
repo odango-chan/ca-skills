@@ -6,8 +6,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MODIFY = ROOT / "examples/skills/modify-pdu-session-mas"
-RELEASE = ROOT / "examples/skills/release-pdu-session-mas"
+MODIFY = ROOT / "archive/v1alpha5/examples/skills/modify-pdu-session-mas"
+RELEASE = ROOT / "archive/v1alpha5/examples/skills/release-pdu-session-mas"
 
 
 def read(path: Path) -> str:

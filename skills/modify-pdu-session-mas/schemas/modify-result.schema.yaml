@@ -1,0 +1,33 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "urn:ca-skills:ca-sl-1.6.0:modify-pdu-session-mas:modify-result:v1"
+title: PDU Session Modification result projection (Skill-owned)
+description: >-
+  Shared, documentation-only projection of the verified modification facts for this
+  exact occurrence. It is not a Compiler output contract; completion is the final
+  Postcondition PASS that routes the Invocation to SUCCEEDED.
+type: object
+additionalProperties: false
+required:
+  - supi
+  - pduSessionId
+  - qfi
+  - appliedState
+  - targetVerified
+properties:
+  supi:
+    type: string
+    minLength: 1
+  pduSessionId:
+    type: integer
+    minimum: 1
+    maximum: 15
+  qfi:
+    type: string
+    minLength: 1
+  appliedState:
+    type: string
+    enum:
+      - APPLIED
+      - ALREADY
+  targetVerified:
+    type: boolean

@@ -42,7 +42,7 @@ jobs:
           project="$(mktemp -d)"
           trap 'rm -rf "$project" skillc SHA256SUMS compiler-version.txt' EXIT
           mkdir -p "$project/skills"
-          cp -R examples/skills/establish-pdu-session-mas "$project/skills/"
+          cp -R archive/v1alpha5/examples/skills/establish-pdu-session-mas "$project/skills/"
           set +e
           ./skillc check "$project" --skill establish-pdu-session-mas --json > "$project/diagnostics.json"
           check_status=$?
@@ -91,7 +91,7 @@ jobs:
           # The expected failure is the missing trusted Owner/Evidence snapshot, not
           # a YAML parser, identifier, or v1alpha5 grammar error.
           for skill in modify-pdu-session-mas release-pdu-session-mas; do
-            cp -R "examples/skills/$skill" "$project/skills/"
+            cp -R "archive/v1alpha5/examples/skills/$skill" "$project/skills/"
             set +e
             ./skillc check "$project" --skill "$skill" --json > "$project/$skill.diagnostics.json"
             check_status=$?

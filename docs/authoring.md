@@ -4,7 +4,7 @@ This guide follows the [CA-SL v1alpha5 Specification](skill-language-spec.v1alph
 
 ## 1. Source examples
 
-Use the [v1alpha5 PDU Session examples](../examples/README.md) as authoring references for conventional 5GC and OpenAMSM MAS. They require trusted Owner contracts to link. The packages under `skills/` preserve the [legacy 5GC behavior baseline](current-5gc-skill-baseline.md).
+Use the [v1alpha5 PDU Session examples](../archive/v1alpha5/examples/README.md) as authoring references for conventional 5GC and OpenAMSM MAS. They require trusted Owner contracts to link. The packages under `skills/` preserve the [legacy 5GC behavior baseline](current-5gc-skill-baseline.md).
 
 ## 2. Canonical v1alpha5 Skill package
 

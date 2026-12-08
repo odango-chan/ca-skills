@@ -1,0 +1,14 @@
+# CA-SL 1.6.0 Contract — modify-pdu-session-mas
+when: 'event.type == "nsmf.update-sm-context" && input.requestKind == "MODIFY"'
+requestSchema: schemas/modify-request.schema.yaml
+dependencies:
+  host-context: urn:connectionagent:ca:host-context
+  mas: urn:openamsm:mas:tool-contracts
+  provider: urn:wtlab:ca-client-tools:openamsm-sbi-interface
+contexts:
+  request: host-context::urn:connectionagent:ca:context:pdu-session-modify-request:v1
+capabilities:
+  - mas.upn.up.qos.delta
+  - protocol.nas.5gsm.decode
+limits:
+  maxActions: 8

@@ -1,0 +1,35 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "urn:ca-skills:ca-sl-1.6.0:release-pdu-session-mas:release-result:v1"
+title: PDU Session Release result projection (Skill-owned)
+description: >-
+  Shared, documentation-only projection of the verified release facts for this exact
+  occurrence. It is not a Compiler output contract; completion is the final Postcondition
+  PASS that routes the Invocation to SUCCEEDED. It does not claim the UE/AMF observed the
+  command or that user-plane traffic ceased.
+type: object
+additionalProperties: false
+required:
+  - supi
+  - pduSessionId
+  - releaseTxn
+  - n1Confirmed
+  - n2Confirmed
+  - lifecycle
+properties:
+  supi:
+    type: string
+    minLength: 1
+  pduSessionId:
+    type: integer
+    minimum: 1
+    maximum: 15
+  releaseTxn:
+    type: string
+    minLength: 1
+  n1Confirmed:
+    type: boolean
+  n2Confirmed:
+    type: boolean
+  lifecycle:
+    type: string
+    const: RELEASING

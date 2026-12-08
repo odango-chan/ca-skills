@@ -1,0 +1,156 @@
+# CA-SL 1.6.0 PredicateSet — release-pdu-session-mas
+predicates:
+  release.request.admitted:
+    parameters:
+      - supi: string
+      - pduSessionId: integer
+      - entryKind: string
+      - trigger: integer
+    evaluator:
+      type: cel
+      expression: >-
+        size(supi) > 0 &&
+        pduSessionId >= 1 &&
+        pduSessionId <= 15 &&
+        entryKind == "UE_INITIATED" &&
+        trigger == 2
+
+  # Independent admission of the retained N1 5GSM 0xD1 release request: status SUCCESS,
+  # qualification.qualified == true, header present and its PSI equal to the SBI PDU
+  # Session ID.
+  #
+  # BLOCKED (language/contract, see SKILL.md): the decoded PTI is an integer header field
+  # while the Owner mas.ssm.n1.release.build pti input is a decimal string; the frozen
+  # CA-SL 1.6.0 CEL profile has no int<->string conversion or cross-type comparison, and
+  # SourcePath cannot bind the optional header field. The required pre-build PTI
+  # consistency gate is therefore not expressible: build_command below still consumes
+  # inputs.pti, and a Decode-to-Operation PTI binding MUST NOT be claimed. PSI
+  # (integer == integer) is expressible and IS enforced here; a decode failure fails
+  # closed and never falls back to the normalized values.
+  release.n1_request_admitted:
+    parameters:
+      - decoded: provider::urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3
+      - pduSessionId: integer
+    evaluator:
+      type: cel
+      expression: >-
+        decoded.protocol == "NAS_5GSM" &&
+        decoded.status == "SUCCESS" &&
+        decoded.messageType == "PDU_SESSION_RELEASE_REQUEST" &&
+        decoded.lifecycle == "RELEASE" &&
+        decoded.direction == "UE_TO_NETWORK" &&
+        decoded.qualification.qualified == true &&
+        has(decoded.header) &&
+        decoded.header.pduSessionIdentity == pduSessionId
+
+  release.command_built:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:ssm-build_release_command-output
+    evidence:
+      requires:
+        result:
+          - mas::ssm.release-command-built
+    evaluator:
+      type: cel
+      expression: >-
+        result.release_phase == "command_built" &&
+        result.n2_sm_info_type == "PDU_RES_REL_CMD" &&
+        size(result.n1_sm_hex) > 0 &&
+        size(result.n2_sm_hex) > 0 &&
+        size(result.release_txn) > 0 &&
+        size(result.release_generation) > 0
+
+  # The built N2 transfer must independently decode to the release-command root.
+  release.n2_command_built:
+    parameters:
+      - decoded: provider::urn:wtlab:ca-client-tools:openamsm:codec-ngap-n2-sm-transfer-decode-output:v3
+      - command: mas::urn:openamsm:mas:v2:ssm-build_release_command-output
+    evaluator:
+      type: cel
+      expression: >-
+        decoded.protocol == "NGAP_N2_SM_TRANSFER" &&
+        decoded.status == "SUCCESS" &&
+        decoded.root == "PDUSessionResourceReleaseCommandTransfer" &&
+        decoded.lifecycle == "RELEASE" &&
+        decoded.direction == "REQUEST" &&
+        decoded.qualification.qualified == true &&
+        command.n2_sm_info_type == "PDU_RES_REL_CMD"
+
+  release.n1_confirmed:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:ssm-release_confirm_n1-output
+    evidence:
+      requires:
+        result:
+          - mas::ssm.release-n1-confirmed
+    evaluator:
+      type: cel
+      expression: size(result.n1_released) > 0
+
+  release.n2_confirmed:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:ssm-release_confirm_n2-output
+    evidence:
+      requires:
+        result:
+          - mas::ssm.release-n2-confirmed
+    evaluator:
+      type: cel
+      expression: >-
+        size(result.n2_released) > 0 &&
+        size(result.release_ready) > 0
+
+  release.policy_deleted:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:pa-delete_sm_policy_c-output
+    evidence:
+      requires:
+        result:
+          - mas::pa.policy-association-released
+    evaluator:
+      type: cel
+      expression: result.terminated == "1"
+
+  release.user_plane_deleted:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:upn-delete_up_session-output
+    evidence:
+      requires:
+        result:
+          - mas::upn.up-session-released
+    evaluator:
+      type: cel
+      expression: result.released == "1"
+
+  release.event_marker_written:
+    parameters:
+      - result: mas::urn:openamsm:mas:v2:se-emit_release_event_c-output
+    evidence:
+      requires:
+        result:
+          - mas::se.release-event-marker-written
+    evaluator:
+      type: cel
+      expression: result.last_event == "1"
+
+  release.completed:
+    parameters:
+      - context: mas::urn:openamsm:mas:v2:sc-release_sm_context_c-output
+      - n1: mas::urn:openamsm:mas:v2:ssm-release_confirm_n1-output
+      - n2: mas::urn:openamsm:mas:v2:ssm-release_confirm_n2-output
+    evidence:
+      requires:
+        context:
+          - mas::sc.context-release-committed
+        n1:
+          - mas::ssm.release-n1-confirmed
+        n2:
+          - mas::ssm.release-n2-confirmed
+    evaluator:
+      type: cel
+      expression: >-
+        context.lifecycle == "RELEASING" &&
+        context.user_plane_ready == "0" &&
+        size(n1.n1_released) > 0 &&
+        size(n2.n2_released) > 0 &&
+        size(n2.release_ready) > 0

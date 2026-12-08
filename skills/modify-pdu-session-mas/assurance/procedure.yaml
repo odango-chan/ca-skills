@@ -1,0 +1,94 @@
+# CA-SL 1.6.0 Procedure — modify-pdu-session-mas
+#
+# Terminal note: the frozen Compiler /2 Check surface used for local evidence accepts
+# only SUCCEEDED / FAILED invocation terminals. The exact UNKNOWN / OUTCOME_UNKNOWN route
+# keys are still authored and fail closed to FAILED.
+start: admit_request
+inputs:
+  supi: context.request.supi
+  pduSessionId: context.request.pduSessionId
+  entryKind: context.request.entryKind
+  qosTarget: context.request.qosTarget
+nodes:
+  admit_request:
+    precondition:
+      predicates:
+        - predicate: pdu.modify.request.admitted
+          arguments:
+            - inputs.supi
+            - inputs.pduSessionId
+            - inputs.entryKind
+            - inputs.qosTarget.qfi
+            - inputs.qosTarget.five_qi
+            - inputs.qosTarget.gfbr_ul
+            - inputs.qosTarget.gfbr_dl
+            - inputs.qosTarget.mfbr_ul
+            - inputs.qosTarget.mfbr_dl
+      routes:
+        PASS: decode_n1
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  # Published Provider v3.0.0 READ of the retained N1 5GSM 0xC9. Raw bytes stay in the
+  # Host-owned private artifact slot; the decoded result is independent admission
+  # evidence for the single-flow modification request.
+  decode_n1:
+    observation:
+      capability: protocol.nas.5gsm.decode
+      arguments: {}
+      routes:
+        FAILED: FAILED
+        DENIED: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.modify.n1_request_admitted
+          arguments:
+            - decode_n1.observation.output
+            - inputs.pduSessionId
+      routes:
+        # NOTE (reported blocker, not a claimed PASS): the frozen CA-SL 1.6.0
+        # language cannot yet prove field-by-field that the decoded integer QoS values
+        # equal the Owner decimal-string parameters (no array element access, no
+        # int<->string conversion, no cross-type comparison, and SourcePath cannot
+        # address requestedQosFlows[0]). The Owner mutation below therefore still
+        # consumes the Host-normalized inputs.qosTarget; this is execution-path
+        # behavior only and Decode-to-Operation semantic binding is NOT claimed until
+        # the language/contract gap is closed. The decode gate above is mandatory.
+        PASS: apply_qos_delta
+        FAIL: FAILED
+        UNKNOWN: FAILED
+
+  # Owner QoS-delta mutation. The arguments below come from the Host-normalized
+  # inputs.qosTarget, NOT from the decoded N1 projection: the frozen CA-SL 1.6.0 language
+  # cannot bind or compare the decoded integer QoS values with these decimal-string
+  # parameters (see the BLOCKED note in predicates.yaml). This stage is therefore
+  # execution-path only; Decode-to-Operation semantic equality is NOT proven and MUST NOT
+  # be claimed. The Skill never fabricates a QFI, 5QI or bitrate.
+  apply_qos_delta:
+    operation:
+      capability: mas.upn.up.qos.delta
+      arguments:
+        ue_identity: inputs.supi
+        psi: inputs.pduSessionId
+        qos_flows_delta: "1"
+        qfi: inputs.qosTarget.qfi
+        five_qi: inputs.qosTarget.five_qi
+        gfbr_ul: inputs.qosTarget.gfbr_ul
+        gfbr_dl: inputs.qosTarget.gfbr_dl
+        mfbr_ul: inputs.qosTarget.mfbr_ul
+        mfbr_dl: inputs.qosTarget.mfbr_dl
+      routes:
+        FAILED: FAILED
+        NOT_COMMITTED: FAILED
+        DENIED: FAILED
+        OUTCOME_UNKNOWN: FAILED
+    postcondition:
+      predicates:
+        - predicate: pdu.modify.qos_delta_applied
+          arguments:
+            - apply_qos_delta.operation.output
+            - inputs.qosTarget
+      routes:
+        PASS: SUCCEEDED
+        FAIL: FAILED
+        UNKNOWN: FAILED

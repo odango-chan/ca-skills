@@ -3,3 +3,5 @@
 /dist/
 __pycache__/
 *.pyc
+# Generated CA-SL 1.6.0 Compiler /2 evidence (compiler binaries/artifacts are never vendored)
+/artifacts/ca-sl-160/
