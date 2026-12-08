@@ -17,6 +17,15 @@ real 3GPP N1/N2
   -> Owner operation / receipt / commit proof
 ```
 
+Decode input source (never a Skill argument or LLM parameter):
+
+| Procedure | Raw bytes | Provider READ Capability | Output Schema (`$id`) |
+| --- | --- | --- | --- |
+| Create `0xC1` | Host-owned `n1Message` artifact slot, injected as the private `n1_sm` argument | `protocol.nas.5gsm.decode` | `urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3` |
+| Modify `0xC9` | same Host-owned slot / `n1_sm` | `protocol.nas.5gsm.decode` | `urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3` |
+| Release `0xD1` | same Host-owned slot / `n1_sm` | `protocol.nas.5gsm.decode` | `urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3` |
+| Release N2 command | Owner build output `n2_sm_hex` staged by the Host as `n2Message` / `n2_sm` + Host-owned `n2_root` | `protocol.ngap.n2-sm-transfer.decode` | `urn:wtlab:ca-client-tools:openamsm:codec-ngap-n2-sm-transfer-decode-output:v3` |
+
 ## Per-Skill correction
 
 ### establish-pdu-session-mas (0xC1)
@@ -90,6 +99,7 @@ consumed by a Predicate; "Operation" means it would flow into an Owner argument.
 | 12 | Modify 0xC9 | `projection.requestedQosFlows[0].qfi` | integer | — | `qfi` (string) | **BLOCKED** (no array element access, no int→string) |
 | 13 | Modify 0xC9 | `...gfbrUplinkBps` / `gfbrDownlinkBps` / `mfbrUplinkBps` / `mfbrDownlinkBps` | integer (bit/s) | — | `gfbr_ul` / `gfbr_dl` / `mfbr_ul` / `mfbr_dl` (string, bit/s decimal) | **BLOCKED** |
 | 14 | Modify 0xC9 | `projection.requestedQosFlows[0].fiveQiWithoutAuthorization` | integer | — | must never map to `five_qi` | forbidden by design (unauthorized 5QI); a decode carrying it is unqualified |
+| 14b | Modify 0xC9 | `projection.requestedQosFlows[0].operation` (QoS-flow operation code: 1 create / 2 delete / 3 modify) | integer | — | `qos_flows_delta: "1"` (string const) on UPN.MODIFY_QOS_DELTA | **not consumed and NOT expressible as a guard**: the gate cannot read the array element, so a *qualified* single-flow **Delete** request would pass admission and invoke the modify delta. Documented residual semantic risk (no such capture exists; inferred from the Profile and the real producer). |
 | 15 | Release 0xD1 | `protocol` / `status` / `messageType` / `lifecycle` / `direction` | string enums | gate | — | enforced (SUCCESS + release request) |
 | 16 | Release 0xD1 | `qualification.qualified` | boolean | gate | — | enforced (must be true) |
 | 17 | Release 0xD1 | `header.pduSessionIdentity` | integer 1..15 | gate | `psi` (integer) on SSM.BUILD_RELEASE_COMMAND and the cleanup ops | gate enforces `== inputs.pduSessionId`; arguments keep `inputs.pduSessionId` |
@@ -106,8 +116,9 @@ Provider/Owner contract change); none can be fixed inside a Skill:
    strings; the decoder emits integers. CA-SL 1.6.0 has no `string(x)`/`int(x)`
    (`CEL_INVALID`) and no cross-type `==` overload, and an int SourcePath is rejected for a
    string argument (`INPUT_TYPE_MISMATCH`).
-2. **Array element access.** `_[_]` is rejected by the checked CEL, macros are forbidden,
-   and argument/predicate SourcePath cannot address `requestedQosFlows[0]` (an unsupported
+2. **Array element access.** `_[_]` and the list macros (`exists` / `all` / `map`) are
+   rejected by the checked CEL profile (`has()` and `size()` are allowed), and
+   argument/predicate SourcePath cannot address `requestedQosFlows[0]` (an unsupported
    path is silently treated as a string literal and only fails when the target is not a
    string).
 3. **Predicate expression compilation.** Compiler 3.0.0 validates only the evaluator shape
@@ -126,7 +137,11 @@ author-source only.
   `verify` exit 0, zero diagnostics.
 - Host path (ca-agent-next PR #217 runtime): `/2` layout, `import_package`,
   `validate_assurance`, `preflight_compiler2_artifact`, per-capability Owner/Provider
-  binding and `verify_procedure_bindings` — 82/82 checks PASS.
+  binding and `verify_procedure_bindings` — 82/82 checks PASS. Scope of this claim: it
+  validates import / Assurance / preflight / capability-binding only. The Host defines the
+  predicate seam as an injected port and the local park is non-executing, so 82/82 does
+  **not** execute any predicate CEL (see blocker 3). The Host Context and Owner Interface
+  Packages used are CANDIDATE snapshots, not official 1.6.0 publications.
 - Semantic predicate tests (reference CEL runtime `cel-python 0.5.0`) against the real M2
   decode captures: 19 PASS, 0 FAIL, 4 NOT_RUN. The real captured 0xC9 is
   `NOT_QUALIFIED` with `requestedQosHasUnauthorizedFiveQi = true`, so the corrected gate
@@ -134,6 +149,29 @@ author-source only.
   Owner-built N2 command pass. NOT_RUN items are exactly the blocked bindings above plus
   the Create positive case (no captured 0xC1 decode; Host-driven Create not executed —
   no protocol field fabricated).
+
+## Product consequence (must be stated for reviewers)
+
+The only real captured `0xC9` request in the M2 evidence carries a 5QI, so the Provider
+marks it `NOT_QUALIFIED` **by design** (`fiveQiWithoutAuthorization` +
+`requestedQosHasUnauthorizedFiveQi`). With the corrected gate there is therefore currently
+**no passing real Modify path for any 5QI-carrying request** (the only real capture we
+have): it fails closed at `decode_n1` before any Owner call. A request that omits the 5QI
+parameter could in principle be qualified, but no such real capture exists, so that path is
+`NOT_RUN` rather than proven. The earlier M2 Host-driven Modify run (which reached a COMMITTED Owner receipt
+while this decode was `NOT_QUALIFIED`) is **superseded** by this gate decision: it proved
+the execution path, not decode-semantic compliance. Create/Release admission gates do not
+have this problem (their real captures are qualified), but their decode→Owner value
+binding is the separate blocked row set above.
+
+## Reproducibility
+
+The semantic predicate tests and their real decode captures are committed under
+`tests/decode-semantic/` (`captures/`, `semantic_predicate_tests.py`, `README.md`) and run
+against the reference `cel-python` CEL runtime; the Compiler evidence is reproduced by
+`scripts/build_ca_sl_160_bundles.py` with the released `skillc2 v3.0.0`. The Host
+82-check validation requires the ca-agent-next PR #217 worktree and is therefore recorded
+as an environment-dependent result, not as a repository-only artifact.
 
 ## Boundaries
 

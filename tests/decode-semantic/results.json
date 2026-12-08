@@ -1,0 +1,226 @@
+{
+  "summary": {
+    "total": 24,
+    "pass": 20,
+    "fail": 0,
+    "notRun": 4
+  },
+  "cases": [
+    {
+      "skill": "establish-pdu-session-mas",
+      "predicate": "pdu.establish.n1_request_admitted",
+      "case": "real-0xc1-positive",
+      "expected": null,
+      "actual": null,
+      "ok": false,
+      "note": "NOT_RUN: no captured 0xC1 decode exists (Host-driven Create not executed); a positive would require inventing protocol fields"
+    },
+    {
+      "skill": "establish-pdu-session-mas",
+      "predicate": "pdu.establish.n1_request_admitted",
+      "case": "real-0xc9-as-create",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "a real 0xC9 capture must not satisfy the Create admission predicate"
+    },
+    {
+      "skill": "modify-pdu-session-mas",
+      "predicate": "pdu.modify.n1_request_admitted",
+      "case": "real-0xc9-capture",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "real capture is NOT_QUALIFIED / qualified=false / unauthorized 5QI -> FAIL"
+    },
+    {
+      "skill": "modify-pdu-session-mas",
+      "predicate": "pdu.modify.n1_request_admitted",
+      "case": "psi-mismatch",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "SBI PSI differs from the decoded header PSI -> FAIL"
+    },
+    {
+      "skill": "modify-pdu-session-mas",
+      "predicate": "pdu.modify.n1_request_admitted",
+      "case": "missing-header",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "missing 5GSM header -> FAIL"
+    },
+    {
+      "skill": "modify-pdu-session-mas",
+      "predicate": "pdu.modify.n1_request_admitted",
+      "case": "status-invalid",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "status INVALID -> FAIL"
+    },
+    {
+      "skill": "modify-pdu-session-mas",
+      "predicate": "pdu.modify.n1_request_admitted",
+      "case": "status-partial",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "status PARTIAL -> FAIL"
+    },
+    {
+      "skill": "modify-pdu-session-mas",
+      "predicate": "pdu.modify.n1_request_admitted",
+      "case": "qualified-false",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "qualification.qualified false -> FAIL"
+    },
+    {
+      "skill": "modify-pdu-session-mas",
+      "predicate": "pdu.modify.n1_request_admitted",
+      "case": "unauthorized-fiveqi-flag",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "unauthorized-5QI marker set -> FAIL (5QI never treated as authorized)"
+    },
+    {
+      "skill": "modify-pdu-session-mas",
+      "predicate": "pdu.modify.n1_request_admitted",
+      "case": "two-requested-flows",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "more than one requested QoS flow -> FAIL"
+    },
+    {
+      "skill": "modify-pdu-session-mas",
+      "predicate": "pdu.modify.n1_request_admitted",
+      "case": "decode-owner-equality",
+      "expected": null,
+      "actual": null,
+      "ok": false,
+      "note": "NOT_RUN: CA-SL 1.6.0 cannot express decoded integer QoS == Owner decimal-string parameter (no array indexing, no conversion, no cross-type compare)"
+    },
+    {
+      "skill": "modify-pdu-session-mas",
+      "predicate": "pdu.modify.n1_request_admitted",
+      "case": "real-qualified-0xc9",
+      "expected": null,
+      "actual": null,
+      "ok": false,
+      "note": "NOT_RUN: no real qualified 0xC9 capture exists; no field fabricated"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n1_request_admitted",
+      "case": "real-0xd1-positive",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "note": "real 0xD1 capture: SUCCESS, qualified, header PSI 6"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n1_request_admitted",
+      "case": "psi-mismatch",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "SBI PSI differs from the decoded header PSI -> FAIL"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n1_request_admitted",
+      "case": "missing-header",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "missing 5GSM header -> FAIL"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n1_request_admitted",
+      "case": "status-partial",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "non-SUCCESS status -> FAIL"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n1_request_admitted",
+      "case": "qualified-false",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "qualification.qualified false -> FAIL"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n1_request_admitted",
+      "case": "real-0xc9-as-release",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "a real 0xC9 capture must not satisfy the Release admission predicate"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n1_request_admitted",
+      "case": "decode-pti-binding",
+      "expected": null,
+      "actual": null,
+      "ok": false,
+      "note": "NOT_RUN: decoded integer PTI cannot be bound/compared with the Owner decimal-string pti (optional-header SourcePath + no conversion)"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n2_command_built",
+      "case": "real-n2-command-positive",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "note": "real Owner-built N2 release command decodes to the release root and is qualified"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n2_command_built",
+      "case": "wrong-root",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "non-release N2 root -> FAIL"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n2_command_built",
+      "case": "status-invalid",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "status INVALID -> FAIL"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n2_command_built",
+      "case": "qualified-false",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "qualification.qualified false -> FAIL"
+    },
+    {
+      "skill": "release-pdu-session-mas",
+      "predicate": "release.n2_command_built",
+      "case": "owner-command-mismatch",
+      "expected": false,
+      "actual": false,
+      "ok": true,
+      "note": "Owner build output n2_sm_info_type mismatch -> FAIL"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "establish-pdu-session-mas": {
+    "pdu.establish.n1_request_admitted": {
+      "expression": "decoded.protocol == \"NAS_5GSM\" && decoded.status == \"SUCCESS\" && decoded.messageType == \"PDU_SESSION_ESTABLISHMENT_REQUEST\" && decoded.lifecycle == \"CREATE\" && decoded.direction == \"UE_TO_NETWORK\" && decoded.qualification.qualified == true && has(decoded.header) && decoded.header.pduSessionIdentity == pduSessionId && has(decoded.projection.pduSessionType) && decoded.projection.pduSessionType == 1",
+      "parameters": [
+        "{'decoded': 'provider::urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3'}",
+        "{'pduSessionId': 'integer'}"
+      ]
+    }
+  },
+  "modify-pdu-session-mas": {
+    "pdu.modify.n1_request_admitted": {
+      "expression": "decoded.protocol == \"NAS_5GSM\" && decoded.status == \"SUCCESS\" && decoded.messageType == \"PDU_SESSION_MODIFICATION_REQUEST\" && decoded.lifecycle == \"MODIFY\" && decoded.direction == \"UE_TO_NETWORK\" && decoded.qualification.qualified == true && has(decoded.header) && decoded.header.pduSessionIdentity == pduSessionId && has(decoded.projection.requestedQosFlows) && size(decoded.projection.requestedQosFlows) == 1 && (!has(decoded.projection.requestedQosHasUnauthorizedFiveQi) ||\n decoded.projection.requestedQosHasUnauthorizedFiveQi == false)",
+      "parameters": [
+        "{'decoded': 'provider::urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3'}",
+        "{'pduSessionId': 'integer'}"
+      ]
+    }
+  },
+  "release-pdu-session-mas": {
+    "release.n1_request_admitted": {
+      "expression": "decoded.protocol == \"NAS_5GSM\" && decoded.status == \"SUCCESS\" && decoded.messageType == \"PDU_SESSION_RELEASE_REQUEST\" && decoded.lifecycle == \"RELEASE\" && decoded.direction == \"UE_TO_NETWORK\" && decoded.qualification.qualified == true && has(decoded.header) && decoded.header.pduSessionIdentity == pduSessionId",
+      "parameters": [
+        "{'decoded': 'provider::urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3'}",
+        "{'pduSessionId': 'integer'}"
+      ]
+    },
+    "release.n2_command_built": {
+      "expression": "decoded.protocol == \"NGAP_N2_SM_TRANSFER\" && decoded.status == \"SUCCESS\" && decoded.root == \"PDUSessionResourceReleaseCommandTransfer\" && decoded.lifecycle == \"RELEASE\" && decoded.direction == \"REQUEST\" && decoded.qualification.qualified == true && command.n2_sm_info_type == \"PDU_RES_REL_CMD\"",
+      "parameters": [
+        "{'decoded': 'provider::urn:wtlab:ca-client-tools:openamsm:codec-ngap-n2-sm-transfer-decode-output:v3'}",
+        "{'command': 'mas::urn:openamsm:mas:v2:ssm-build_release_command-output'}"
+      ]
+    }
+  }
+}

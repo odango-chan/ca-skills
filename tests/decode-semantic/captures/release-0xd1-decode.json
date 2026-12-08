@@ -1,0 +1,35 @@
+{
+  "diagnostics": [
+    {
+      "code": "RAW_BYTES_PRESERVED",
+      "message": "raw_bytes_preserved"
+    }
+  ],
+  "direction": "UE_TO_NETWORK",
+  "header": {
+    "extendedProtocolDiscriminator": 46,
+    "pduSessionIdentity": 6,
+    "procedureTransactionIdentity": 1
+  },
+  "ies": [],
+  "lifecycle": "RELEASE",
+  "messageType": "PDU_SESSION_RELEASE_REQUEST",
+  "messageTypeCode": 209,
+  "projection": {},
+  "protocol": "NAS_5GSM",
+  "qualification": {
+    "complete": true,
+    "consumedBits": 32,
+    "extensionRisk": false,
+    "ieToDo": [],
+    "projectionValid": true,
+    "qualified": true,
+    "rawPreserved": true,
+    "reencodeEligible": true,
+    "reencodeVerified": true,
+    "structuralParse": true,
+    "totalBits": 32
+  },
+  "rawLength": 4,
+  "status": "SUCCESS"
+}

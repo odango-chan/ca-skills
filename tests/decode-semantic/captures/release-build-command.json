@@ -1,0 +1,8 @@
+{
+  "n1_sm_hex": "2e0601d324",
+  "n2_sm_hex": "10",
+  "n2_sm_info_type": "PDU_RES_REL_CMD",
+  "release_generation": "1",
+  "release_phase": "command_built",
+  "release_txn": "hostrel-2bab8bc57f9de2fa"
+}

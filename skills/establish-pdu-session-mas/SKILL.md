@@ -32,8 +32,11 @@ procedure and no local Script in this package.
 
 - The normalized request is admitted first and the retained N1 PDU Session Establishment
   Request (5GSM `0xC1`) is decoded with the published Provider v3.0.0 READ Capability
-  `protocol.nas.5gsm.decode`. A non-CREATE/establishment N1, an unqualified decode, or a
-  DNN / S-NSSAI that disagrees with the request fails closed.
+  `protocol.nas.5gsm.decode`. A non-CREATE/establishment N1, an unqualified decode, a
+  missing 5GSM header, a header PSI that differs from the SBI PDU Session ID, or a
+  decoded PDU session type that is not IPv4 fails closed. DNN and S-NSSAI are **not**
+  part of this N1 message and are never read from the decode; they stay SBI
+  `PostSmContexts` inputs.
 - Subscription validation must produce the Owner's `sc.subscription-validated` evidence;
   a protocol acknowledgement without the subscription restriction summary is not enough.
 - Secondary authentication disposition is explicitly settled (the admitted profile skips

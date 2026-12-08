@@ -1,0 +1,40 @@
+{
+  "diagnostics": [
+    {
+      "code": "RAW_BYTES_PRESERVED",
+      "message": "raw_bytes_preserved"
+    }
+  ],
+  "direction": "REQUEST",
+  "ies": [
+    {
+      "name": "Cause",
+      "projected": true,
+      "status": "DECODED"
+    }
+  ],
+  "lifecycle": "RELEASE",
+  "projection": {
+    "cause": {
+      "choice": "CauseNas",
+      "value": 0
+    }
+  },
+  "protocol": "NGAP_N2_SM_TRANSFER",
+  "qualification": {
+    "complete": true,
+    "consumedBits": 8,
+    "extensionRisk": false,
+    "ieToDo": [],
+    "projectionValid": true,
+    "qualified": true,
+    "rawPreserved": true,
+    "reencodeEligible": true,
+    "reencodeVerified": true,
+    "structuralParse": true,
+    "totalBits": 8
+  },
+  "rawLength": 1,
+  "root": "PDUSessionResourceReleaseCommandTransfer",
+  "status": "SUCCESS"
+}

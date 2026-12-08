@@ -20,9 +20,9 @@ must not be coerced into this Skill.
 ## Deterministic source of truth
 
 The deterministic contract is this package's CA-SL 1.6.0 Assurance:
-`assurance/contract.yaml`, `assurance/procedure.yaml`, `assurance/predicates.yaml`, the
-Skill-owned `schemas/*.schema.yaml` and the single local transform script registered in
-`scripts/manifest.yaml`. There is no Python procedure and no second Runtime.
+`assurance/contract.yaml`, `assurance/procedure.yaml`, `assurance/predicates.yaml` and the
+Skill-owned `schemas/*.schema.yaml`. There is no transform script, no Python procedure and
+no second Runtime: the Owner callable consumes the Host-normalized typed request directly.
 
 ## Business semantics
 
@@ -37,25 +37,36 @@ Skill-owned `schemas/*.schema.yaml` and the single local transform script regist
   SBI PDU Session ID. A missing header is a FAIL, not a pass.
 - A Requested QoS that carries a 5QI parameter is **unqualified by design**. The Provider
   preserves that value only as `fiveQiWithoutAuthorization` and sets
-  `requestedQosHasUnauthorizedFiveQi`; this Skill never treats it as an authorized 5QI
-  and never forwards it as the Owner `five_qi`. The Owner `five_qi` comes from the
-  policy/context side of the normalized target. `five_qi` is never fabricated.
+  `requestedQosHasUnauthorizedFiveQi`; this Skill never reads
+  `fiveQiWithoutAuthorization` and never forwards it as the Owner `five_qi`.
+  `inputs.qosTarget.five_qi` is Host-supplied: its provenance and authorization are
+  **outside this Skill and unverified** (in the evidenced M2 run it happened to equal the
+  decoded unauthorized value, which is exactly why the value equality must not be assumed).
 - BLOCKED (CA-SL 1.6.0 language/contract): the decoded integer QFI/GFBR/MFBR fields
   cannot be bound to, or field-by-field compared with, the Owner decimal-string
-  parameters. The frozen CEL profile has no array element access, no macros, no
-  int<->decimal-string conversion and no cross-type comparison; argument SourcePath
+  parameters. The frozen CEL profile has no array element indexing (and no list macros),
+  no int<->decimal-string conversion and no cross-type comparison; argument SourcePath
   cannot address `requestedQosFlows[0]`. The Owner mutation therefore still consumes the
-  Host-normalized `inputs.qosTarget` values. This is **execution-path behavior only**;
-  Decode-to-Operation semantic binding is NOT claimed. See "Decode semantic consumption"
-  below for the exact minimal language extension required.
+  Host-normalized `inputs.qosTarget` values, and the admission gate never receives that
+  target, so a *qualified* 0xC9 whose requested values differ from `inputs.qosTarget`
+  would still reach the Owner call. This is **execution-path behavior only**;
+  Decode-to-Operation semantic binding and the required value-equality gate are NOT
+  claimed and NOT met. See "Decode semantic consumption" below for the exact minimal
+  language extension required and for the resulting product consequence.
 
 ## Completion
 
 Completion for this exact occurrence requires a final aggregate Postcondition PASS over:
 
-1. the single decoded N1 target (`qfi`, `five_qi`, `gfbr_*`, `mfbr_*`), and
-2. the Owner applied result reporting the same target, with `APPLIED` + N1/N2 dispatched
-   or the authoritative `ALREADY`.
+1. the Owner applied result reporting the same target as the Host-normalized
+   `inputs.qosTarget`, with `APPLIED` + N1/N2 dispatched or the authoritative `ALREADY`;
+   and
+2. the decode admission gate above.
+
+The Postcondition compares the Owner result with `inputs.qosTarget` only. It does **not**
+compare the decoded N1 requested QoS with either, because CA-SL 1.6.0 cannot express that
+comparison (see the BLOCKED note). Completion must therefore not be read as
+"decoded N1 == Owner execution parameters".
 
 `PFCP_APPLIED_N1N2_FAILED`, a missing field, a different target or an unknown state cannot
 satisfy completion. The final Postcondition PASS is the only route to `SUCCEEDED`.
