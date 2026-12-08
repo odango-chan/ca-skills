@@ -36,9 +36,12 @@ predicates:
   # BLOCKED (language/contract, see SKILL.md): the frozen CA-SL 1.6.0 CEL profile has no
   # array element access, no macros, no int<->decimal-string conversion and no cross-type
   # comparison, and SourcePath cannot address requestedQosFlows[0]. The decoded integer
-  # QFI/GFBR/MFBR therefore cannot be compared with the Owner decimal-string parameters;
-  # per the correction rules the Owner mutation is not reachable for this Skill until the
-  # language/contract can express that field-by-field equality.
+  # QFI/GFBR/MFBR therefore cannot be bound to, or compared field-by-field with, the Owner
+  # decimal-string parameters. The apply_qos_delta stage below consequently still consumes
+  # the Host-normalized inputs.qosTarget (unchanged legacy behavior) and a
+  # Decode-to-Operation semantic binding MUST NOT be claimed for this Skill. The required
+  # equality gate is the reported minimal blocker; it is not bypassed by a fallback on
+  # decode failure (a failed or unqualified decode fails closed before this stage).
   pdu.modify.n1_request_admitted:
     parameters:
       - decoded: provider::urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3

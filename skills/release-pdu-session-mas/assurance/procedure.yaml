@@ -53,6 +53,9 @@ nodes:
         UNKNOWN: FAILED
 
   # The single PTI binding occurrence; builds N1 0xD3 and the N2 release command.
+  # pti comes from the Host-normalized inputs.pti, not from the decoded N1 header: the
+  # language cannot bind/compare the decoded integer PTI (see predicates.yaml BLOCKED
+  # note). Execution-path only; the decode→Owner PTI binding is NOT claimed.
   build_command:
     operation:
       capability: mas.ssm.n1.release.build

@@ -22,10 +22,11 @@ predicates:
   # BLOCKED (language/contract, see SKILL.md): the decoded PTI is an integer header field
   # while the Owner mas.ssm.n1.release.build pti input is a decimal string; the frozen
   # CA-SL 1.6.0 CEL profile has no int<->string conversion or cross-type comparison, and
-  # SourcePath cannot bind the optional header field. The PTI binding/equality required
-  # before build is therefore not expressible, so the Owner release steps are not
-  # reachable for this Skill until that gap is closed. PSI (integer == integer) is
-  # expressible and is enforced here.
+  # SourcePath cannot bind the optional header field. The required pre-build PTI
+  # consistency gate is therefore not expressible: build_command below still consumes
+  # inputs.pti, and a Decode-to-Operation PTI binding MUST NOT be claimed. PSI
+  # (integer == integer) is expressible and IS enforced here; a decode failure fails
+  # closed and never falls back to the normalized values.
   release.n1_request_admitted:
     parameters:
       - decoded: provider::urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3

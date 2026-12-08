@@ -58,8 +58,12 @@ nodes:
         FAIL: FAILED
         UNKNOWN: FAILED
 
-  # Owner QoS-delta mutation. The target is the admitted normalized request target; the
-  # Skill never fabricates a QFI, 5QI or bitrate.
+  # Owner QoS-delta mutation. The arguments below come from the Host-normalized
+  # inputs.qosTarget, NOT from the decoded N1 projection: the frozen CA-SL 1.6.0 language
+  # cannot bind or compare the decoded integer QoS values with these decimal-string
+  # parameters (see the BLOCKED note in predicates.yaml). This stage is therefore
+  # execution-path only; Decode-to-Operation semantic equality is NOT proven and MUST NOT
+  # be claimed. The Skill never fabricates a QFI, 5QI or bitrate.
   apply_qos_delta:
     operation:
       capability: mas.upn.up.qos.delta
