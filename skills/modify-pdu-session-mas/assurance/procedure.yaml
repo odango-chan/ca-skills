@@ -46,6 +46,14 @@ nodes:
             - decode_n1.observation.output
             - inputs.pduSessionId
       routes:
+        # NOTE (reported blocker, not a claimed PASS): the frozen CA-SL 1.6.0
+        # language cannot yet prove field-by-field that the decoded integer QoS values
+        # equal the Owner decimal-string parameters (no array element access, no
+        # int<->string conversion, no cross-type comparison, and SourcePath cannot
+        # address requestedQosFlows[0]). The Owner mutation below therefore still
+        # consumes the Host-normalized inputs.qosTarget; this is execution-path
+        # behavior only and Decode-to-Operation semantic binding is NOT claimed until
+        # the language/contract gap is closed. The decode gate above is mandatory.
         PASS: apply_qos_delta
         FAIL: FAILED
         UNKNOWN: FAILED

@@ -15,6 +15,17 @@ predicates:
         entryKind == "UE_INITIATED" &&
         trigger == 2
 
+  # Independent admission of the retained N1 5GSM 0xD1 release request: status SUCCESS,
+  # qualification.qualified == true, header present and its PSI equal to the SBI PDU
+  # Session ID.
+  #
+  # BLOCKED (language/contract, see SKILL.md): the decoded PTI is an integer header field
+  # while the Owner mas.ssm.n1.release.build pti input is a decimal string; the frozen
+  # CA-SL 1.6.0 CEL profile has no int<->string conversion or cross-type comparison, and
+  # SourcePath cannot bind the optional header field. The PTI binding/equality required
+  # before build is therefore not expressible, so the Owner release steps are not
+  # reachable for this Skill until that gap is closed. PSI (integer == integer) is
+  # expressible and is enforced here.
   release.n1_request_admitted:
     parameters:
       - decoded: provider::urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3
@@ -23,13 +34,13 @@ predicates:
       type: cel
       expression: >-
         decoded.protocol == "NAS_5GSM" &&
+        decoded.status == "SUCCESS" &&
         decoded.messageType == "PDU_SESSION_RELEASE_REQUEST" &&
         decoded.lifecycle == "RELEASE" &&
         decoded.direction == "UE_TO_NETWORK" &&
-        decoded.status != "INVALID" &&
-        decoded.status != "UNSUPPORTED_MESSAGE" &&
-        (!has(decoded.header) ||
-         decoded.header.pduSessionIdentity == pduSessionId)
+        decoded.qualification.qualified == true &&
+        has(decoded.header) &&
+        decoded.header.pduSessionIdentity == pduSessionId
 
   release.command_built:
     parameters:

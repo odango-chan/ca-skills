@@ -82,3 +82,21 @@ This is author source plus static Compiler Check/Build evidence only. It is **no
 Owner, Provider, 5GC E2E or product qualification, and the dependency snapshots used for
 local Compiler evidence are marked CANDIDATE where they are not official Interface
 Packages. See `docs/releases/ca-sl-1.6.0.md` and `docs/skills/mas-lifecycle-1.6.0.md`.
+
+## Decode semantic consumption (CA-SL 1.6.0)
+
+Real 3GPP N1 (retained `0xC1`) → Provider Codec Decode (`protocol.nas.5gsm.decode`) →
+business gate → Owner Receipt / Commit Proof.
+
+| Decoded field | Source | Used by | Status |
+| --- | --- | --- | --- |
+| `protocol`, `status`, `messageType`, `lifecycle`, `direction` | N1 5GSM header | `pdu.establish.n1_request_admitted` | enforced (SUCCESS, establishment request, CREATE, UE→network) |
+| `qualification.qualified` | Provider Codec | `pdu.establish.n1_request_admitted` | enforced (must be true) |
+| `header.pduSessionIdentity` | N1 5GSM header | `pdu.establish.n1_request_admitted` | enforced (present + equal to SBI PDU Session ID) |
+| `projection.pduSessionType` | N1 PDU session type IE | `pdu.establish.n1_request_admitted` | enforced == 1 (IPv4) before any Owner `pduSessionType: "IPV4"` |
+| `projection.dnn`, `projection.snssai` | — (not in 0xC1) | — | **never read**: DNN / S-NSSAI are SBI `PostSmContexts` JSON inputs (`inputs.dnn`, `inputs.sNssai`) |
+| `projection.integrityProtectionMaxDataRate`, `capability5GSM`, `maxSupportedPacketFilters`, `alwaysOnRequested`, `sscMode` | N1 IEs | — | not consumed: not required by the Owner 1.6.0 create operations and outside this Goal (IPv4-only); no implicit use |
+
+The create path performs no decode→Owner numeric conversion; the only decode-derived
+Owner decision is the IPv4 constraint above (integer == integer literal, expressible).
+DNN and S-NSSAI keep their SBI provenance and are passed to the Owner unchanged.

@@ -40,6 +40,14 @@ nodes:
             - decode_n1.observation.output
             - inputs.pduSessionId
       routes:
+        # NOTE (reported blocker, not a claimed PASS): the frozen CA-SL 1.6.0
+        # language cannot bind or strictly compare the decoded integer PTI with the
+        # Owner decimal-string pti input before mas.ssm.n1.release.build (no
+        # int<->string conversion, no cross-type comparison, and SourcePath cannot
+        # address the optional header). The release steps below therefore keep using
+        # inputs.pti; this is execution-path behavior only and the Decode-to-Operation
+        # PTI binding is NOT claimed until the language/contract gap is closed. The
+        # decode gate above (status/qualified/header/PSI) is mandatory.
         PASS: build_command
         FAIL: FAILED
         UNKNOWN: FAILED

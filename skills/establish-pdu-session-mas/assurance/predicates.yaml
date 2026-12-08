@@ -17,14 +17,17 @@ predicates:
         pduSessionId <= 15 &&
         size(dnn) > 0
 
-  # The Provider decoded the retained N1 5GSM 0xC1 establishment request and the decode
-  # is qualified; the request DNN and S-NSSAI must agree with the decoded projection.
+  # The Provider decoded the retained N1 5GSM 0xC1 establishment request. Only fields
+  # that belong to that N1 message are consumed: the 5GSM Header (PSI) and the PDU
+  # session type. DNN and S-NSSAI are SBI PostSmContexts JSON fields and are deliberately
+  # NOT read from the NAS projection (the Provider v3 profile-field-ownership declares
+  # them only for the network-to-UE Establishment Accept, never for the 0xC1 request).
+  # This Goal supports IPv4 only, so the decoded PDU session type must be IPv4 (value 1)
+  # before any Owner operation may declare pduSessionType "IPV4".
   pdu.establish.n1_request_admitted:
     parameters:
       - decoded: provider::urn:wtlab:ca-client-tools:openamsm:codec-nas-5gsm-decode-output:v3
-      - dnn: string
-      - sst: integer
-      - sd: string
+      - pduSessionId: integer
     evaluator:
       type: cel
       expression: >-
@@ -34,11 +37,10 @@ predicates:
         decoded.lifecycle == "CREATE" &&
         decoded.direction == "UE_TO_NETWORK" &&
         decoded.qualification.qualified == true &&
-        has(decoded.projection.dnn) &&
-        decoded.projection.dnn == dnn &&
-        has(decoded.projection.snssai) &&
-        decoded.projection.snssai.sst == sst &&
-        decoded.projection.snssai.sd == sd
+        has(decoded.header) &&
+        decoded.header.pduSessionIdentity == pduSessionId &&
+        has(decoded.projection.pduSessionType) &&
+        decoded.projection.pduSessionType == 1
 
   pdu.establish.subscription_valid:
     parameters:

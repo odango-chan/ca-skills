@@ -30,6 +30,9 @@ nodes:
   # Published Provider v3.0.0 READ: the retained N1 5GSM PDU Session Establishment
   # Request is decoded from the Host-owned private artifact slot. The raw bytes are never
   # Skill arguments and the decoded result never replaces Owner commit proof.
+  # The decoded N1 contributes exactly two business facts: the 5GSM header PSI (must be
+  # the SBI PDU Session ID) and the IPv4 PDU session type that authorizes the Owner
+  # pduSessionType "IPV4" used below. DNN / S-NSSAI stay SBI inputs.
   decode_n1:
     observation:
       capability: protocol.nas.5gsm.decode
@@ -42,9 +45,7 @@ nodes:
         - predicate: pdu.establish.n1_request_admitted
           arguments:
             - decode_n1.observation.output
-            - inputs.dnn
-            - inputs.sNssai.sst
-            - inputs.sNssai.sd
+            - inputs.pduSessionId
       routes:
         PASS: validate_subscription
         FAIL: FAILED
