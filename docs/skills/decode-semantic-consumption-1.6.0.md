@@ -68,6 +68,58 @@ real 3GPP N1/N2
   transaction ids exist only in the Owner build output and are carried into the confirm
   operations.
 
+## Consolidated decode field -> business parameter matrix
+
+Types are the real Provider v3 codec output types against the real Owner MAS 1.6.0 input
+types (Owner QoS numerics are decimal strings, minLength 1). "Gate" means the field is
+consumed by a Predicate; "Operation" means it would flow into an Owner argument.
+
+| # | Procedure | Decode field (Provider v3) | Decode type | Consumed by | Owner parameter (type) | Binding status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Create 0xC1 | `protocol` / `status` / `messageType` / `lifecycle` / `direction` | string enums | gate | — | enforced (message identity) |
+| 2 | Create 0xC1 | `qualification.qualified` | boolean | gate | — | enforced (must be true) |
+| 3 | Create 0xC1 | `header.pduSessionIdentity` | integer 1..15 | gate | — (SBI PDU Session ID is the same value) | enforced: `== inputs.pduSessionId` |
+| 4 | Create 0xC1 | `projection.pduSessionType` | integer (no bounds) | gate | `pduSessionType` (string const `"IPV4"`) on PA.CREATE_SM_POLICY / PA.UPDATE_SM_POLICY / UPN.CREATE_UP_SESSION | enforced as `== 1` (IPv4) before the Owner literal `"IPV4"` is used; direct binding impossible (int vs string, plus code→literal mapping) |
+| 5 | Create 0xC1 | `projection.dnn`, `projection.snssai` | — | — | `dnn`, `sNssai` | **absent from the 0xC1 profile**; sourced from SBI PostSmContexts JSON only |
+| 6 | Create 0xC1 | `projection.sscMode`, `capability5GSM`, `maxSupportedPacketFilters`, `alwaysOnRequested`, `integrityProtectionMaxDataRate` | mixed | — | — | not consumed: not required by Owner 1.6.0 create ops and outside the IPv4-only Goal |
+| 7 | Modify 0xC9 | `protocol` / `status` / `messageType` / `lifecycle` / `direction` | string enums | gate | — | enforced (SUCCESS + modification request) |
+| 8 | Modify 0xC9 | `qualification.qualified` | boolean | gate | — | enforced (must be true) |
+| 9 | Modify 0xC9 | `header.pduSessionIdentity` | integer 1..15 | gate | `psi` (integer 1..15) on UPN.MODIFY_QOS_DELTA | gate enforces `== inputs.pduSessionId`; argument still uses `inputs.pduSessionId` (header is optional, so it is not a SourcePath) |
+| 10 | Modify 0xC9 | `projection.requestedQosFlows` size | integer | gate | — | enforced `== 1` |
+| 11 | Modify 0xC9 | `projection.requestedQosHasUnauthorizedFiveQi` | boolean (optional) | gate | — | enforced absent-or-false |
+| 12 | Modify 0xC9 | `projection.requestedQosFlows[0].qfi` | integer | — | `qfi` (string) | **BLOCKED** (no array element access, no int→string) |
+| 13 | Modify 0xC9 | `...gfbrUplinkBps` / `gfbrDownlinkBps` / `mfbrUplinkBps` / `mfbrDownlinkBps` | integer (bit/s) | — | `gfbr_ul` / `gfbr_dl` / `mfbr_ul` / `mfbr_dl` (string, bit/s decimal) | **BLOCKED** |
+| 14 | Modify 0xC9 | `projection.requestedQosFlows[0].fiveQiWithoutAuthorization` | integer | — | must never map to `five_qi` | forbidden by design (unauthorized 5QI); a decode carrying it is unqualified |
+| 15 | Release 0xD1 | `protocol` / `status` / `messageType` / `lifecycle` / `direction` | string enums | gate | — | enforced (SUCCESS + release request) |
+| 16 | Release 0xD1 | `qualification.qualified` | boolean | gate | — | enforced (must be true) |
+| 17 | Release 0xD1 | `header.pduSessionIdentity` | integer 1..15 | gate | `psi` (integer) on SSM.BUILD_RELEASE_COMMAND and the cleanup ops | gate enforces `== inputs.pduSessionId`; arguments keep `inputs.pduSessionId` |
+| 18 | Release 0xD1 | `header.procedureTransactionIdentity` (PTI) | integer 0..254 | — | `pti` (string) on SSM.BUILD_RELEASE_COMMAND | **BLOCKED** (int→string, and optional header is not a SourcePath) |
+| 19 | Release (N2 command) | `root` / `lifecycle` / `direction` / `status` / `qualification.qualified` | enums/boolean | gate | — | enforced (release-command transfer, RELEASE, REQUEST, SUCCESS, qualified) |
+| 20 | Release (N2 command) | transaction identifiers (`psi`, `pti`, `release_txn`, `release_generation`) | — | — | `release_txn` / `release_generation` on the confirm ops | **not provided by the N2 Codec Schema**; they exist only in the Owner build output (`build_command.operation.output.*`), which the confirms already bind |
+
+### Minimal blockers for the three binding rows (12, 13, 18)
+
+All three need an extension of the frozen CA-SL 1.6.0 language/Profile (or a coordinated
+Provider/Owner contract change); none can be fixed inside a Skill:
+
+1. **Canonical decimal-string projection or conversion.** Owner QoS numeric inputs are
+   strings; the decoder emits integers. CA-SL 1.6.0 has no `string(x)`/`int(x)`
+   (`CEL_INVALID`) and no cross-type `==` overload, and an int SourcePath is rejected for a
+   string argument (`INPUT_TYPE_MISMATCH`).
+2. **Array element access.** `_[_]` is rejected by the checked CEL, macros are forbidden,
+   and argument/predicate SourcePath cannot address `requestedQosFlows[0]` (an unsupported
+   path is silently treated as a string literal and only fails when the target is not a
+   string).
+3. **Predicate expression compilation.** Compiler 3.0.0 validates only the evaluator shape
+   (expression vs script); predicate CEL bodies are neither parsed nor type-checked, so
+   the mandated equality gate cannot even be statically proven today. The local semantic
+   tests therefore evaluate the authored CEL with the reference `cel-python` runtime.
+
+A Provider-side alternative also closes rows 12/13/18 (the Codec projects canonical
+decimal strings); an Owner-side alternative is an Owner callable that exposes the
+normalized target for comparison. Neither was implemented here: this correction is
+author-source only.
+
 ## Validation (author source, local)
 
 - Compiler `v3.0.0` (`sha256:65e9ffd8…1342`): all three Skills `check` / `build` /
